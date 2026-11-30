@@ -428,7 +428,7 @@ export default function App() {
         </div>
 
         <footer>
-          <span>© 2025 РОЛЬФ Идентити</span>
+          <span>© 2026 РОЛЬФ Идентити</span>
           <div><button>Конфиденциальность</button><button>Безопасность</button></div>
         </footer>
       </section>
