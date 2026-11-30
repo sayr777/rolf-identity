@@ -121,8 +121,8 @@ function Brand() {
         <span />
       </div>
       <div>
-        <p className="text-[15px] font-semibold tracking-[0.2em] text-white">NEXUS</p>
-        <p className="text-[8px] font-medium tracking-[0.22em] text-slate-500">IDENTITY PLATFORM</p>
+        <p className="text-[15px] font-semibold tracking-[0.12em] text-white">РОЛЬФ</p>
+        <p className="text-[8px] font-medium tracking-[0.18em] text-slate-500">ИДЕНТИТИ</p>
       </div>
     </div>
   );
@@ -203,10 +203,10 @@ export default function App() {
           </label>
           <div className="flex items-center justify-between text-[13px]">
             <label className="flex cursor-pointer items-center gap-2 text-slate-500">
-              <input type="checkbox" defaultChecked className="accent-violet-600" />
+              <input type="checkbox" defaultChecked className="accent-red-600" />
               Запомнить меня
             </label>
-            <button type="button" className="font-medium text-violet-700 hover:text-violet-900">
+            <button type="button" className="font-medium text-red-700 hover:text-red-900">
               Забыли пароль?
             </button>
           </div>
@@ -259,7 +259,7 @@ export default function App() {
             <div className="phone-icon"><Icon name="otp" size={28} /></div>
             <div>
               <p className="text-sm font-semibold text-slate-800">Подтвердите вход</p>
-              <p className="mt-1 text-xs text-slate-500">Код отправлен в Nexus Authenticator</p>
+              <p className="mt-1 text-xs text-slate-500">Код отправлен в РОЛЬФ Идентити</p>
             </div>
           </div>
           <div className="my-6 flex justify-center gap-2">
@@ -329,7 +329,7 @@ export default function App() {
           </div>
           <div className="key-card">
             <div className="key-chip" />
-            <span>NEXUS KEY</span>
+            <span>РОЛЬФ KEY</span>
           </div>
         </div>
         <p className="text-sm font-semibold text-slate-800">Вставьте NFC-ключ в reader</p>
@@ -350,7 +350,7 @@ export default function App() {
           <h1>Добро пожаловать,<br />Алекс Морган</h1>
           <p>Аутентификация успешно выполнена через <strong>{active.label}</strong>. Токен Keycloak получен.</p>
           <div className="session-info">
-            <div><span>Realm</span><strong>nexus-demo</strong></div>
+            <div><span>Realm</span><strong>rolf-identity-demo</strong></div>
             <div><span>Протокол</span><strong>OpenID Connect</strong></div>
             <div><span>Уровень доступа</span><strong>Employee</strong></div>
           </div>
@@ -385,7 +385,7 @@ export default function App() {
       <section className="auth-area">
         <header>
           <div className="mobile-brand"><Brand /></div>
-          <div className="demo-status"><span /> DEMO REALM · NEXUS</div>
+          <div className="demo-status"><span /> DEMO REALM · РОЛЬФ ИДЕНТИТИ</div>
           <button className="help-button"><Icon name="help" size={18} /> Помощь</button>
         </header>
 
@@ -428,7 +428,7 @@ export default function App() {
         </div>
 
         <footer>
-          <span>© 2025 Nexus Identity</span>
+          <span>© 2025 РОЛЬФ Идентити</span>
           <div><button>Конфиденциальность</button><button>Безопасность</button></div>
         </footer>
       </section>
