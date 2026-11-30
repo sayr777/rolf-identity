@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useState } from "react";
 
 type MethodId = "password" | "qr" | "otp" | "face" | "fingerprint" | "nfc";
 
@@ -16,7 +16,7 @@ type IconName =
 
 const methods: { id: MethodId; label: string; description: string }[] = [
   { id: "password", label: "Логин и пароль", description: "Классический вход" },
-  { id: "qr", label: "QR-код", description: "Веб-камера" },
+  { id: "qr", label: "QR-код", description: "USB / Bluetooth сканер" },
   { id: "otp", label: "Мобильный 2FA", description: "Одноразовый код" },
   { id: "face", label: "Face ID", description: "Web и Mobile" },
   { id: "fingerprint", label: "Отпечаток", description: "Мобильное устройство" },
@@ -150,17 +150,9 @@ export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [statusText, setStatusText] = useState("");
-  const [cameraOn, setCameraOn] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [scannerCode, setScannerCode] = useState("");
 
   const active = methods.find((method) => method.id === activeMethod)!;
-
-  useEffect(() => {
-    return () => {
-      const stream = videoRef.current?.srcObject as MediaStream | null;
-      stream?.getTracks().forEach((track) => track.stop());
-    };
-  }, []);
 
   const authenticate = (message = "Проверяем данные в Keycloak…") => {
     setProcessing(true);
@@ -174,18 +166,6 @@ export default function App() {
   const handleLogin = (event: FormEvent) => {
     event.preventDefault();
     authenticate();
-  };
-
-  const enableCamera = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-      setCameraOn(true);
-      window.setTimeout(() => {
-        if (videoRef.current) videoRef.current.srcObject = stream;
-      });
-    } catch {
-      setStatusText("Доступ к камере не предоставлен. Можно продолжить в демо-режиме.");
-    }
   };
 
   const switchMethod = (id: MethodId) => {
@@ -237,24 +217,38 @@ export default function App() {
 
     if (activeMethod === "qr") {
       return (
-        <div className="text-center">
-          <div className="mx-auto mb-5 grid w-fit grid-cols-[auto_auto] items-center gap-4 rounded-2xl bg-slate-50 p-4">
-            <div className="rounded-xl bg-white p-2 shadow-sm"><QrCode /></div>
-            <div className="max-w-32 text-left">
-              <p className="text-sm font-semibold text-slate-800">Сканируйте код</p>
-              <p className="mt-1 text-[11px] leading-4 text-slate-500">или покажите QR-код вашей веб-камере</p>
+        <form
+          className="text-center"
+          onSubmit={(event) => {
+            event.preventDefault();
+            authenticate("Проверяем данные QR-кода в Keycloak…");
+          }}
+        >
+          <div className="scanner-scene">
+            <div className="scanner-device">
+              <div className="scanner-window"><Icon name="qr" size={27} /></div>
+              <div className="scanner-handle" />
+              <span className="scanner-beam" />
             </div>
+            <div className="rounded-xl bg-white p-2 shadow-sm"><QrCode /></div>
           </div>
-          <button
-            type="button"
-            onClick={cameraOn ? () => authenticate("Сверяем QR-код с сессией…") : enableCamera}
-            className="secondary-button"
-          >
+          <p className="text-sm font-semibold text-slate-800">Отсканируйте QR-код</p>
+          <p className="mx-auto mt-1 max-w-72 text-[11px] leading-4 text-slate-500">
+            Поднесите код к подключенному USB- или Bluetooth-сканеру
+          </p>
+          <input
+            autoFocus
+            value={scannerCode}
+            onChange={(event) => setScannerCode(event.target.value)}
+            className="scanner-input"
+            placeholder="Ожидание данных от сканера…"
+            aria-label="Данные QR-сканера"
+          />
+          <button type="submit" className="secondary-button" disabled={processing}>
             <Icon name="qr" size={18} />
-            {cameraOn ? "Считать QR-код" : "Включить веб-камеру"}
+            {scannerCode ? "Подтвердить сканирование" : "Эмулировать сканирование"}
           </button>
-          {cameraOn && <video ref={videoRef} autoPlay muted playsInline className="camera-preview" />}
-        </div>
+        </form>
       );
     }
 
