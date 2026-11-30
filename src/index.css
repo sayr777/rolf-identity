@@ -373,6 +373,10 @@
 .primary-button:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(185,17,30,.27); }
 .primary-button:disabled { cursor: wait; opacity: .7; transform: none; }
 
+.primary-button:disabled {
+  cursor: not-allowed;
+}
+
 .secondary-button {
   border: 1px solid #f0cdd0;
   color: #bc1724;
@@ -595,6 +599,45 @@
 .fingerprint-sensor.is-active {
   color: #b9111e;
   box-shadow: 0 0 0 10px #fff1f2, 0 0 30px rgba(203,31,44,.22);
+}
+
+.fingerprint-sensor:disabled {
+  cursor: not-allowed;
+  color: #b8a7a9;
+  filter: grayscale(.5);
+  opacity: .65;
+  box-shadow: 0 0 0 10px #f5f3f3;
+}
+
+.biometric-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 15px;
+  border: 1px solid #eedadd;
+  border-radius: 9px;
+  padding: 10px;
+  color: #666b78;
+  background: #fff9f9;
+  text-align: left;
+  font-size: 9px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.biometric-consent input {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  accent-color: #c71927;
+}
+
+.biometric-consent small {
+  display: block;
+  margin-top: 3px;
+  color: #a4a6ae;
+  font-size: 8px;
 }
 
 .nfc-visual {

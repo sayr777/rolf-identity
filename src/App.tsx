@@ -151,6 +151,7 @@ export default function App() {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
+  const [biometricConsent, setBiometricConsent] = useState(false);
 
   const active = methods.find((method) => method.id === activeMethod)!;
 
@@ -297,7 +298,12 @@ export default function App() {
             {processing && <span className="scan-line" />}
           </div>
           <p className="mb-5 text-xs leading-5 text-slate-500">Расположите лицо по центру кадра.<br />Работает на web и в мобильном приложении.</p>
-          <button className="primary-button" onClick={() => authenticate("Выполняем биометрическую проверку…")}>
+          <BiometricConsent checked={biometricConsent} onChange={setBiometricConsent} />
+          <button
+            className="primary-button"
+            disabled={!biometricConsent || processing}
+            onClick={() => authenticate("Выполняем биометрическую проверку…")}
+          >
             Начать распознавание <Icon name="face" size={18} />
           </button>
         </div>
@@ -311,11 +317,13 @@ export default function App() {
             className={`fingerprint-sensor ${processing ? "is-active" : ""}`}
             onClick={() => authenticate("Ожидаем подтверждение на устройстве…")}
             aria-label="Сканировать отпечаток"
+            disabled={!biometricConsent || processing}
           >
             <Icon name="fingerprint" size={66} />
           </button>
           <p className="text-sm font-semibold text-slate-800">Коснитесь сенсора</p>
           <p className="mx-auto mt-2 max-w-64 text-xs leading-5 text-slate-500">Подтвердите вход отпечатком пальца на привязанном мобильном устройстве</p>
+          <BiometricConsent checked={biometricConsent} onChange={setBiometricConsent} />
         </div>
       );
     }
@@ -442,5 +450,28 @@ function PrimaryButton({ processing }: { processing: boolean }) {
       {processing ? "Проверка…" : "Войти в систему"}
       {!processing && <Icon name="arrow" size={17} />}
     </button>
+  );
+}
+
+function BiometricConsent({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label className="biometric-consent">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(event) => onChange(event.target.checked)}
+      />
+      <span>
+        Я даю согласие на передачу и обработку моих биометрических данных для
+        подтверждения личности в РОЛЬФ Идентити.
+        <small>Согласие можно отозвать в настройках профиля.</small>
+      </span>
+    </label>
   );
 }
