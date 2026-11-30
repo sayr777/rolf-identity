@@ -1,3 +1,452 @@
+import { FormEvent, useEffect, useRef, useState } from "react";
+
+type MethodId = "password" | "qr" | "otp" | "face" | "fingerprint" | "nfc";
+
+type IconName =
+  | MethodId
+  | "arrow"
+  | "check"
+  | "chevron"
+  | "close"
+  | "eye"
+  | "help"
+  | "lock"
+  | "logout"
+  | "shield";
+
+const methods: { id: MethodId; label: string; description: string }[] = [
+  { id: "password", label: "Логин и пароль", description: "Классический вход" },
+  { id: "qr", label: "QR-код", description: "Веб-камера" },
+  { id: "otp", label: "Мобильный 2FA", description: "Одноразовый код" },
+  { id: "face", label: "Face ID", description: "Web и Mobile" },
+  { id: "fingerprint", label: "Отпечаток", description: "Мобильное устройство" },
+  { id: "nfc", label: "NFC-ключ", description: "Аппаратный ключ" },
+];
+
+const iconPaths: Record<IconName, React.ReactNode> = {
+  password: (
+    <>
+      <rect x="4" y="10" width="16" height="10" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+    </>
+  ),
+  qr: (
+    <>
+      <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" />
+      <path d="M15 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2" />
+    </>
+  ),
+  otp: (
+    <>
+      <rect x="6" y="2.5" width="12" height="19" rx="3" />
+      <path d="M9.5 6h5M11 18h2" />
+      <circle cx="9" cy="12" r=".8" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="12" r=".8" fill="currentColor" stroke="none" />
+    </>
+  ),
+  face: (
+    <>
+      <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+      <path d="M9 10v1M15 10v1M9 15c1.8 1.4 4.2 1.4 6 0" />
+    </>
+  ),
+  fingerprint: (
+    <>
+      <path d="M8.5 5.2A7.5 7.5 0 0 1 19 12c0 3-.7 5.7-2 8M5.3 8A7.5 7.5 0 0 0 5 15" />
+      <path d="M8 18c.8-1.7 1-3.6.8-5.5A3.2 3.2 0 0 1 12 9a3 3 0 0 1 3.2 3c.2 3-.5 6-1.8 8.5M11 21c1.1-2.8 1.5-5.6 1.1-8.5" />
+    </>
+  ),
+  nfc: (
+    <>
+      <path d="M6 8.5a5 5 0 0 1 0 7M9 5a10 10 0 0 1 0 14M13 2.5a14 14 0 0 1 0 19" />
+      <path d="M4.5 12h.01" />
+    </>
+  ),
+  arrow: <path d="M5 12h14M14 7l5 5-5 5" />,
+  check: <path d="m5 12 4 4L19 6" />,
+  chevron: <path d="m9 18 6-6-6-6" />,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
+  eye: (
+    <>
+      <path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </>
+  ),
+  help: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.7 9a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.3.9-1.3 1.9M12 16.5h.01" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10" width="14" height="10" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </>
+  ),
+  logout: <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M14 8l4 4-4 4M9 12h9" />,
+  shield: (
+    <>
+      <path d="M12 3 5 6v5c0 4.7 2.8 8.1 7 10 4.2-1.9 7-5.3 7-10V6l-7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+};
+
+function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {iconPaths[name]}
+    </svg>
+  );
+}
+
+function Brand() {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="brand-mark">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div>
+        <p className="text-[15px] font-semibold tracking-[0.2em] text-white">NEXUS</p>
+        <p className="text-[8px] font-medium tracking-[0.22em] text-slate-500">IDENTITY PLATFORM</p>
+      </div>
+    </div>
+  );
+}
+
+function QrCode() {
+  return (
+    <div className="qr-grid" aria-label="Демонстрационный QR-код">
+      {Array.from({ length: 121 }).map((_, index) => {
+        const x = index % 11;
+        const y = Math.floor(index / 11);
+        const finder =
+          ((x < 3 || x > 7) && y < 3) || (x < 3 && y > 7);
+        const random = ((x * 7 + y * 5 + x * y) % 4 === 0 || (x + y) % 7 === 0);
+        return <span key={index} className={finder || random ? "on" : ""} />;
+      })}
+    </div>
+  );
+}
+
 export default function App() {
-  return <div className="min-h-screen flex items-center justify-center"></div>
+  const [activeMethod, setActiveMethod] = useState<MethodId>("password");
+  const [showPassword, setShowPassword] = useState(false);
+  const [processing, setProcessing] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [statusText, setStatusText] = useState("");
+  const [cameraOn, setCameraOn] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const active = methods.find((method) => method.id === activeMethod)!;
+
+  useEffect(() => {
+    return () => {
+      const stream = videoRef.current?.srcObject as MediaStream | null;
+      stream?.getTracks().forEach((track) => track.stop());
+    };
+  }, []);
+
+  const authenticate = (message = "Проверяем данные в Keycloak…") => {
+    setProcessing(true);
+    setStatusText(message);
+    window.setTimeout(() => {
+      setProcessing(false);
+      setAuthenticated(true);
+    }, 1100);
+  };
+
+  const handleLogin = (event: FormEvent) => {
+    event.preventDefault();
+    authenticate();
+  };
+
+  const enableCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      setCameraOn(true);
+      window.setTimeout(() => {
+        if (videoRef.current) videoRef.current.srcObject = stream;
+      });
+    } catch {
+      setStatusText("Доступ к камере не предоставлен. Можно продолжить в демо-режиме.");
+    }
+  };
+
+  const switchMethod = (id: MethodId) => {
+    setActiveMethod(id);
+    setStatusText("");
+    setProcessing(false);
+  };
+
+  const renderMethod = () => {
+    if (activeMethod === "password") {
+      return (
+        <form onSubmit={handleLogin} className="space-y-4">
+          <label className="field-label">
+            <span>Логин</span>
+            <input required defaultValue="alex.morgan" placeholder="name@company.com" />
+          </label>
+          <label className="field-label">
+            <span>Пароль</span>
+            <div className="relative">
+              <input
+                required
+                type={showPassword ? "text" : "password"}
+                defaultValue="securepass"
+                className="pr-12"
+              />
+              <button
+                type="button"
+                className="eye-button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label="Показать пароль"
+              >
+                <Icon name="eye" size={18} />
+              </button>
+            </div>
+          </label>
+          <div className="flex items-center justify-between text-[13px]">
+            <label className="flex cursor-pointer items-center gap-2 text-slate-500">
+              <input type="checkbox" defaultChecked className="accent-violet-600" />
+              Запомнить меня
+            </label>
+            <button type="button" className="font-medium text-violet-700 hover:text-violet-900">
+              Забыли пароль?
+            </button>
+          </div>
+          <PrimaryButton processing={processing} />
+        </form>
+      );
+    }
+
+    if (activeMethod === "qr") {
+      return (
+        <div className="text-center">
+          <div className="mx-auto mb-5 grid w-fit grid-cols-[auto_auto] items-center gap-4 rounded-2xl bg-slate-50 p-4">
+            <div className="rounded-xl bg-white p-2 shadow-sm"><QrCode /></div>
+            <div className="max-w-32 text-left">
+              <p className="text-sm font-semibold text-slate-800">Сканируйте код</p>
+              <p className="mt-1 text-[11px] leading-4 text-slate-500">или покажите QR-код вашей веб-камере</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={cameraOn ? () => authenticate("Сверяем QR-код с сессией…") : enableCamera}
+            className="secondary-button"
+          >
+            <Icon name="qr" size={18} />
+            {cameraOn ? "Считать QR-код" : "Включить веб-камеру"}
+          </button>
+          {cameraOn && <video ref={videoRef} autoPlay muted playsInline className="camera-preview" />}
+        </div>
+      );
+    }
+
+    if (activeMethod === "otp") {
+      return (
+        <div>
+          <div className="method-visual">
+            <div className="phone-icon"><Icon name="otp" size={28} /></div>
+            <div>
+              <p className="text-sm font-semibold text-slate-800">Подтвердите вход</p>
+              <p className="mt-1 text-xs text-slate-500">Код отправлен в Nexus Authenticator</p>
+            </div>
+          </div>
+          <div className="my-6 flex justify-center gap-2">
+            {otp.map((digit, index) => (
+              <input
+                key={index}
+                aria-label={`Цифра ${index + 1}`}
+                inputMode="numeric"
+                maxLength={1}
+                value={digit}
+                onChange={(event) => {
+                  const next = [...otp];
+                  next[index] = event.target.value.replace(/\D/g, "");
+                  setOtp(next);
+                }}
+                className="otp-input"
+              />
+            ))}
+          </div>
+          <button className="primary-button" onClick={() => authenticate("Проверяем одноразовый код…")}>
+            Подтвердить код <Icon name="arrow" size={17} />
+          </button>
+        </div>
+      );
+    }
+
+    if (activeMethod === "face") {
+      return (
+        <div className="text-center">
+          <div className={`face-frame ${processing ? "is-scanning" : ""}`}>
+            <div className="face-head" />
+            <div className="face-body" />
+            <i className="corner c1" /><i className="corner c2" />
+            <i className="corner c3" /><i className="corner c4" />
+            {processing && <span className="scan-line" />}
+          </div>
+          <p className="mb-5 text-xs leading-5 text-slate-500">Расположите лицо по центру кадра.<br />Работает на web и в мобильном приложении.</p>
+          <button className="primary-button" onClick={() => authenticate("Выполняем биометрическую проверку…")}>
+            Начать распознавание <Icon name="face" size={18} />
+          </button>
+        </div>
+      );
+    }
+
+    if (activeMethod === "fingerprint") {
+      return (
+        <div className="text-center">
+          <button
+            className={`fingerprint-sensor ${processing ? "is-active" : ""}`}
+            onClick={() => authenticate("Ожидаем подтверждение на устройстве…")}
+            aria-label="Сканировать отпечаток"
+          >
+            <Icon name="fingerprint" size={66} />
+          </button>
+          <p className="text-sm font-semibold text-slate-800">Коснитесь сенсора</p>
+          <p className="mx-auto mt-2 max-w-64 text-xs leading-5 text-slate-500">Подтвердите вход отпечатком пальца на привязанном мобильном устройстве</p>
+        </div>
+      );
+    }
+
+    return (
+      <div className="text-center">
+        <div className={`nfc-visual ${processing ? "is-active" : ""}`}>
+          <div className="reader">
+            <div className="reader-light" />
+            <Icon name="nfc" size={38} />
+          </div>
+          <div className="key-card">
+            <div className="key-chip" />
+            <span>NEXUS KEY</span>
+          </div>
+        </div>
+        <p className="text-sm font-semibold text-slate-800">Вставьте NFC-ключ в reader</p>
+        <p className="mx-auto mt-2 max-w-64 text-xs leading-5 text-slate-500">Не извлекайте ключ до завершения безопасной проверки</p>
+        <button className="secondary-button mt-5" onClick={() => authenticate("Считываем сертификат NFC-ключа…")}>
+          Проверить подключение
+        </button>
+      </div>
+    );
+  };
+
+  if (authenticated) {
+    return (
+      <main className="success-page">
+        <div className="success-card">
+          <div className="success-icon"><Icon name="check" size={28} /></div>
+          <div className="status-pill"><span /> Сессия активна</div>
+          <h1>Добро пожаловать,<br />Алекс Морган</h1>
+          <p>Аутентификация успешно выполнена через <strong>{active.label}</strong>. Токен Keycloak получен.</p>
+          <div className="session-info">
+            <div><span>Realm</span><strong>nexus-demo</strong></div>
+            <div><span>Протокол</span><strong>OpenID Connect</strong></div>
+            <div><span>Уровень доступа</span><strong>Employee</strong></div>
+          </div>
+          <button className="primary-button" onClick={() => setAuthenticated(false)}>
+            <Icon name="logout" size={18} /> Завершить демо-сессию
+          </button>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="app-shell">
+      <aside className="sidebar">
+        <Brand />
+        <div className="sidebar-copy">
+          <div className="secure-badge"><Icon name="shield" size={13} /> ЕДИНЫЙ ВХОД</div>
+          <h1>Безопасный доступ.<br /><span>На любом устройстве.</span></h1>
+          <p>Современная мультиплатформенная аутентификация на базе Keycloak.</p>
+        </div>
+        <div className="security-note">
+          <div className="note-icon"><Icon name="lock" size={17} /></div>
+          <div>
+            <strong>Защищено Keycloak</strong>
+            <span>OpenID Connect · OAuth 2.0</span>
+          </div>
+        </div>
+        <div className="orb orb-one" />
+        <div className="orb orb-two" />
+      </aside>
+
+      <section className="auth-area">
+        <header>
+          <div className="mobile-brand"><Brand /></div>
+          <div className="demo-status"><span /> DEMO REALM · NEXUS</div>
+          <button className="help-button"><Icon name="help" size={18} /> Помощь</button>
+        </header>
+
+        <div className="auth-layout">
+          <nav className="method-nav" aria-label="Способы входа">
+            <p>СПОСОБ ВХОДА</p>
+            {methods.map((method) => (
+              <button
+                key={method.id}
+                className={activeMethod === method.id ? "active" : ""}
+                onClick={() => switchMethod(method.id)}
+              >
+                <span className="method-icon"><Icon name={method.id} size={19} /></span>
+                <span className="method-label"><strong>{method.label}</strong><small>{method.description}</small></span>
+                <Icon name="chevron" size={15} />
+              </button>
+            ))}
+          </nav>
+
+          <div className="auth-card">
+            <div className="card-heading">
+              <span className="heading-icon"><Icon name={activeMethod} size={22} /></span>
+              <div>
+                <h2>{activeMethod === "password" ? "Войти в аккаунт" : active.label}</h2>
+                <p>{activeMethod === "password" ? "Используйте корпоративные данные" : active.description}</p>
+              </div>
+            </div>
+            <div className="card-content">{renderMethod()}</div>
+            {(processing || statusText) && (
+              <div className={`process-status ${processing ? "loading" : ""}`}>
+                <span className="status-spinner" />
+                {statusText}
+              </div>
+            )}
+            <div className="card-footer">
+              <Icon name="lock" size={12} />
+              Ваши данные зашифрованы и защищены
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <span>© 2025 Nexus Identity</span>
+          <div><button>Конфиденциальность</button><button>Безопасность</button></div>
+        </footer>
+      </section>
+    </main>
+  );
+}
+
+function PrimaryButton({ processing }: { processing: boolean }) {
+  return (
+    <button type="submit" className="primary-button" disabled={processing}>
+      {processing ? "Проверка…" : "Войти в систему"}
+      {!processing && <Icon name="arrow" size={17} />}
+    </button>
+  );
 }
