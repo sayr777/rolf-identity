@@ -151,7 +151,7 @@ export default function App() {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
-  const [biometricConsent, setBiometricConsent] = useState(false);
+  const [biometricConsent, setBiometricConsent] = useState(true);
 
   const active = methods.find((method) => method.id === activeMethod)!;
 
