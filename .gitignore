@@ -3,12 +3,16 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
 *-debug.log*
 logs/
 *.log
+persons.json
+__pycache__/
+*.pyc
 .claude-replay.*
 .tmp-*
 /.figma/design-context/

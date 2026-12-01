@@ -1,4 +1,6 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+
+import Auth from "./auth";
 
 type MethodId = "password" | "qr" | "otp" | "face" | "fingerprint" | "nfc";
 
@@ -13,6 +15,17 @@ type IconName =
   | "lock"
   | "logout"
   | "shield";
+
+type ApiProfile = {
+  subject: string;
+  username?: string;
+  name?: string;
+  email?: string;
+  roles: string[];
+  groups: string[];
+  permissions: { permission: string; allowed: boolean }[];
+  expiresAt?: number;
+};
 
 const methods: { id: MethodId; label: string; mobileLabel: string; description: string }[] = [
   { id: "password", label: "Логин и пароль", mobileLabel: "Пароль", description: "Классический вход" },
@@ -145,10 +158,9 @@ function QrCode() {
 
 export default function App() {
   const [activeMethod, setActiveMethod] = useState<MethodId>("password");
-  const [showPassword, setShowPassword] = useState(false);
   const [processing, setProcessing] = useState(false);
-  const [authenticated, setAuthenticated] = useState(false);
-  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [authState, setAuthState] = useState<"loading" | "anonymous" | "authenticated" | "error">("loading");
+  const [apiProfile, setApiProfile] = useState<ApiProfile | null>(null);
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
   const [biometricConsent, setBiometricConsent] = useState(true);
@@ -156,18 +168,55 @@ export default function App() {
 
   const active = methods.find((method) => method.id === activeMethod)!;
 
-  const authenticate = (message = "Проверяем данные в Keycloak…") => {
+  useEffect(() => {
+    let mounted = true;
+    Auth.init()
+      .then(async (authenticated) => {
+        if (!mounted) return;
+        if (!authenticated) {
+          setAuthState("anonymous");
+          return;
+        }
+        setAuthState("authenticated");
+        try {
+          const profile = await Auth.api<ApiProfile>("/api/me");
+          if (mounted) setApiProfile(profile);
+        } catch (error) {
+          console.error(error);
+          if (mounted) setStatusText("Сессия Keycloak активна, но backend API недоступен.");
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+        if (mounted) {
+          setAuthState("error");
+          setStatusText("Keycloak недоступен. Запустите сервисы через Docker Compose.");
+        }
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const authenticate = async (
+    message = "Перенаправляем на защищённую страницу Keycloak…",
+    loginHint?: string,
+  ) => {
     setProcessing(true);
     setStatusText(message);
-    window.setTimeout(() => {
+    try {
+      await Auth.login(loginHint);
+    } catch (error) {
+      console.error(error);
       setProcessing(false);
-      setAuthenticated(true);
-    }, 1100);
+      setStatusText("Не удалось начать вход через Keycloak.");
+    }
   };
 
   const handleLogin = (event: FormEvent) => {
     event.preventDefault();
-    authenticate();
+    const form = new FormData(event.currentTarget as HTMLFormElement);
+    void authenticate(undefined, String(form.get("username") || ""));
   };
 
   const switchMethod = (id: MethodId) => {
@@ -182,27 +231,17 @@ export default function App() {
         <form onSubmit={handleLogin} className="space-y-4">
           <label className="field-label">
             <span>Логин</span>
-            <input required defaultValue="user.demo" placeholder="name@company.com" />
+            <input
+              name="username"
+              required
+              defaultValue="demo-user"
+              placeholder="name@company.com"
+              autoComplete="username"
+            />
           </label>
-          <label className="field-label">
-            <span>Пароль</span>
-            <div className="relative">
-              <input
-                required
-                type={showPassword ? "text" : "password"}
-                defaultValue="securepass"
-                className="pr-12"
-              />
-              <button
-                type="button"
-                className="eye-button"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label="Показать пароль"
-              >
-                <Icon name="eye" size={18} />
-              </button>
-            </div>
-          </label>
+          <p className="credential-note">
+            Пароль вводится только на защищённой странице Keycloak и не передаётся этому приложению.
+          </p>
           <div className="flex items-center justify-between text-[13px]">
             <label className="flex cursor-pointer items-center gap-2 text-slate-500">
               <input type="checkbox" defaultChecked className="accent-red-600" />
@@ -223,7 +262,7 @@ export default function App() {
           className="text-center"
           onSubmit={(event) => {
             event.preventDefault();
-            authenticate("Проверяем данные QR-кода в Keycloak…");
+            void authenticate("Передаём QR-сессию в Keycloak…");
           }}
         >
           <div className="scanner-scene">
@@ -257,42 +296,18 @@ export default function App() {
     if (activeMethod === "otp") {
       return (
         <div>
-          <label className="field-label mb-4">
-            <span>Номер телефона</span>
-            <input
-              type="tel"
-              inputMode="tel"
-              defaultValue="+7 999 123-45-67"
-              placeholder="+7 000 000-00-00"
-              autoComplete="tel"
-            />
-          </label>
           <div className="method-visual">
             <div className="phone-icon"><Icon name="otp" size={28} /></div>
             <div>
-              <p className="text-sm font-semibold text-slate-800">Подтвердите вход</p>
-              <p className="mt-1 text-xs text-slate-500">Код отправлен в РОЛЬФ Идентити</p>
+              <p className="text-sm font-semibold text-slate-800">Мобильный 2FA</p>
+              <p className="mt-1 text-xs text-slate-500">TOTP настраивается и проверяется в Keycloak</p>
             </div>
           </div>
-          <div className="my-6 flex justify-center gap-2">
-            {otp.map((digit, index) => (
-              <input
-                key={index}
-                aria-label={`Цифра ${index + 1}`}
-                inputMode="numeric"
-                maxLength={1}
-                value={digit}
-                onChange={(event) => {
-                  const next = [...otp];
-                  next[index] = event.target.value.replace(/\D/g, "");
-                  setOtp(next);
-                }}
-                className="otp-input"
-              />
-            ))}
-          </div>
-          <button className="primary-button" onClick={() => authenticate("Проверяем одноразовый код…")}>
-            Подтвердить код <Icon name="arrow" size={17} />
+          <p className="credential-note my-6">
+            Приложение не принимает одноразовые коды напрямую. Проверка выполняется сервером идентификации.
+          </p>
+          <button className="primary-button" onClick={() => void authenticate()}>
+            Продолжить в Keycloak <Icon name="arrow" size={17} />
           </button>
         </div>
       );
@@ -313,7 +328,7 @@ export default function App() {
           <button
             className="primary-button"
             disabled={!biometricConsent || processing}
-            onClick={() => authenticate("Выполняем биометрическую проверку…")}
+            onClick={() => void authenticate("Открываем WebAuthn-проверку Keycloak…")}
           >
             Начать распознавание <Icon name="face" size={18} />
           </button>
@@ -326,7 +341,7 @@ export default function App() {
         <div className="text-center">
           <button
             className={`fingerprint-sensor ${processing ? "is-active" : ""}`}
-            onClick={() => authenticate("Ожидаем подтверждение на устройстве…")}
+            onClick={() => void authenticate("Открываем WebAuthn-проверку Keycloak…")}
             aria-label="Сканировать отпечаток"
             disabled={!biometricConsent || processing}
           >
@@ -378,7 +393,7 @@ export default function App() {
         <button
           className="secondary-button mt-5"
           onClick={() =>
-            authenticate(
+            void authenticate(
               nfcMode === "web"
                 ? "Проверяем NFC-ключ в веб-ридере…"
                 : "Ожидаем касание NFC-ключа…",
@@ -391,21 +406,46 @@ export default function App() {
     );
   };
 
-  if (authenticated) {
+  if (authState === "loading") {
+    return (
+      <main className="success-page">
+        <div className="success-card">
+          <div className="status-spinner loading-spinner" />
+          <h1>Проверяем сессию</h1>
+          <p>Подключаемся к Keycloak и backend API…</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (authState === "authenticated") {
+    const identity = Auth.profile;
+    const displayName =
+      apiProfile?.name || identity.name || identity.preferred_username || "Пользователь";
+    const roles = apiProfile?.roles || identity.realm_access?.roles || [];
+    const allowed = apiProfile?.permissions.filter((permission) => permission.allowed) || [];
     return (
       <main className="success-page">
         <div className="success-card">
           <div className="success-icon"><Icon name="check" size={28} /></div>
-          <div className="status-pill"><span /> Сессия активна</div>
-          <h1>Добро пожаловать,<br />Алекс Морган</h1>
-          <p>Аутентификация успешно выполнена через <strong>{active.label}</strong>. Токен Keycloak получен.</p>
+          <div className="status-pill"><span /> Keycloak + API</div>
+          <h1>Добро пожаловать,<br />{displayName}</h1>
+          <p>
+            Токен Keycloak проверен backend-сервисом
+            {apiProfile ? " — подпись, issuer и authorized party подтверждены." : "."}
+          </p>
           <div className="session-info">
-            <div><span>Realm</span><strong>rolf-identity-demo</strong></div>
+            <div><span>Realm</span><strong>auth-sandbox</strong></div>
             <div><span>Протокол</span><strong>OpenID Connect</strong></div>
-            <div><span>Уровень доступа</span><strong>Employee</strong></div>
+            <div><span>Роли</span><strong>{roles.join(", ") || "—"}</strong></div>
+            <div><span>Разрешения API</span><strong>{allowed.length}</strong></div>
           </div>
-          <button className="primary-button" onClick={() => setAuthenticated(false)}>
-            <Icon name="logout" size={18} /> Завершить демо-сессию
+          {statusText && <p className="api-warning">{statusText}</p>}
+          <button className="secondary-button mb-3" onClick={() => void Auth.account()}>
+            Настроить методы входа
+          </button>
+          <button className="primary-button" onClick={() => void Auth.logout()}>
+            <Icon name="logout" size={18} /> Завершить сессию
           </button>
         </div>
       </main>
@@ -441,7 +481,7 @@ export default function App() {
         >
           <div className="mobile-brand"><Brand /></div>
           <div className="demo-status"><span /> DEMO REALM · РОЛЬФ ИДЕНТИТИ</div>
-          <button className="help-button"><Icon name="help" size={18} /> Помощь</button>
+          <a className="help-button" href="/wiki/"><Icon name="help" size={18} /> Помощь</a>
         </header>
 
         <div className="auth-layout">

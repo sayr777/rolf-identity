@@ -207,7 +207,9 @@
   display: flex;
   align-items: center;
   gap: 7px;
+  color: inherit;
   font-size: 11px;
+  text-decoration: none;
 }
 
 .auth-layout {
@@ -343,6 +345,16 @@
   box-shadow: 0 0 0 3px rgba(220,44,57,.1);
 }
 
+.credential-note {
+  border: 1px solid #ebecef;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: #777d8c;
+  background: #f8f8fa;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
 .eye-button {
   position: absolute;
   top: 50%;
@@ -420,6 +432,18 @@
 }
 
 .loading .status-spinner { animation: spin .7s linear infinite; }
+
+.loading-spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 18px;
+  animation: spin .7s linear infinite;
+}
+
+.api-warning {
+  margin: -12px 0 18px;
+  color: #a45b28 !important;
+}
 
 .qr-grid {
   display: grid;
