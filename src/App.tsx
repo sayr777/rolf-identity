@@ -403,7 +403,7 @@ export default function App() {
           <div className="success-icon"><Icon name="check" size={28} /></div>
           <div className="status-pill"><span /> Сессия активна</div>
           <h1>Добро пожаловать,<br />Рольф Рольфович</h1>
-          <p>Аутентификация успешно выполнена через <strong>{active.label}</strong>. Токен Keycloak получен.</p>
+          <p>Аутентификация успешно выполнена через <strong>{active.label}</strong>.</p>
           <div className="session-info">
             <div><span>Realm</span><strong>rolf-identity-demo</strong></div>
             <div><span>Протокол</span><strong>OpenID Connect</strong></div>
