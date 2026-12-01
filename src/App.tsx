@@ -391,7 +391,12 @@ export default function App() {
       </aside>
 
       <section className="auth-area">
-        <header>
+        <header
+          style={{
+            minHeight: "calc(88px + env(safe-area-inset-top, 0px))",
+            paddingTop: "max(24px, env(safe-area-inset-top, 0px))",
+          }}
+        >
           <div className="mobile-brand"><Brand /></div>
           <div className="demo-status"><span /> DEMO REALM · РОЛЬФ ИДЕНТИТИ</div>
           <button className="help-button"><Icon name="help" size={18} /> Помощь</button>
