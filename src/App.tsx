@@ -182,7 +182,7 @@ export default function App() {
         <form onSubmit={handleLogin} className="space-y-4">
           <label className="field-label">
             <span>Логин</span>
-            <input required defaultValue="alex.morgan" placeholder="name@company.com" />
+            <input required defaultValue="user.demo" placeholder="name@company.com" />
           </label>
           <label className="field-label">
             <span>Пароль</span>
