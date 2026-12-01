@@ -414,7 +414,7 @@ export default function App() {
             ))}
           </nav>
 
-          <div className="auth-card">
+          <div className="auth-card" style={{ minHeight: 540 }}>
             <div className="card-heading">
               <span className="heading-icon"><Icon name={activeMethod} size={22} /></span>
               <div>
