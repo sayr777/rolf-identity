@@ -87,7 +87,7 @@
   padding: 7px 11px;
   color: #ff7a83;
   background: rgba(227, 38, 54, .1);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .15em;
 }
@@ -108,7 +108,7 @@
   max-width: 390px;
   margin-top: 24px;
   color: #8f96aa;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -136,8 +136,8 @@
   display: block;
 }
 
-.security-note strong { color: #d6d8e3; font-size: 11px; font-weight: 600; }
-.security-note span { margin-top: 3px; color: #646b80; font-size: 9px; }
+.security-note strong { color: #d6d8e3; font-size: 13px; font-weight: 600; }
+.security-note span { margin-top: 4px; color: #7b8296; font-size: 10px; }
 
 .orb {
   position: absolute;
@@ -189,7 +189,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .12em;
 }
@@ -207,7 +207,8 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .auth-layout {
@@ -225,7 +226,7 @@
   margin-bottom: 14px;
   padding-left: 14px;
   color: #a4a9b5;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .13em;
 }
@@ -239,7 +240,7 @@
   margin-bottom: 5px;
   border: 1px solid transparent;
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 11px 12px;
   color: #a7acb8;
   text-align: left;
   transition: .2s ease;
@@ -247,14 +248,15 @@
 
 .method-nav button:hover {
   color: #b91c28;
-  background: #fff0f1;
+  background: linear-gradient(120deg, #fff5f5, #fff0f1);
+  transform: translateX(2px);
 }
 
 .method-nav button.active {
   border-color: #f4c9cd;
   color: #c71927;
-  background: #fdebed;
-  box-shadow: 0 4px 16px rgba(160,25,36,.07);
+  background: linear-gradient(120deg, #fff1f2, #fce5e7);
+  box-shadow: 0 7px 20px rgba(160,25,36,.1);
 }
 
 .method-icon {
@@ -278,8 +280,8 @@
   display: block;
 }
 
-.method-label strong { color: #3a4050; font-size: 11px; font-weight: 700; }
-.method-label small { margin-top: 2px; color: #a1a6b0; font-size: 9px; }
+.method-label strong { color: #3a4050; font-size: 13px; font-weight: 700; }
+.method-label small { margin-top: 3px; color: #9298a5; font-size: 10px; }
 .active .method-label strong { color: #a91622; }
 .active .method-label small { color: #b9767c; }
 .mobile-method-label { display: none; }
@@ -287,10 +289,10 @@
 .auth-card {
   align-self: center;
   overflow: hidden;
-  border: 1px solid #e3e4e9;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 22px 55px rgba(30, 34, 52, .08);
+  border: 1px solid rgba(213, 31, 46, .12);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fff 0%, #fff 75%, #fdfcfc 100%);
+  box-shadow: 0 28px 70px rgba(30, 34, 52, .1), 0 8px 24px rgba(177, 20, 32, .05);
 }
 
 .card-heading {
@@ -298,42 +300,59 @@
   align-items: center;
   gap: 13px;
   border-bottom: 1px solid #ececf0;
-  padding: 22px 27px;
+  padding: 25px 27px;
+  background: linear-gradient(110deg, #fff 45%, #fff7f7);
 }
 
 .heading-icon {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   place-items: center;
-  border-radius: 11px;
+  border-radius: 13px;
   color: #d51f2e;
-  background: #fff0f1;
+  background: linear-gradient(145deg, #fff1f2, #fde4e6);
+  box-shadow: 0 7px 16px rgba(190, 20, 33, .1);
 }
 
-.card-heading h2 { color: #242b3d; font-size: 16px; font-weight: 700; }
-.card-heading p { margin-top: 3px; color: #9b9faa; font-size: 10px; }
+.card-heading h2 { color: #202638; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.card-heading p { margin-top: 4px; color: #8c919e; font-size: 12px; }
 .card-content { min-height: 290px; padding: 25px 27px 22px; }
+
+.card-content .text-sm {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.card-content .text-xs {
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.card-content .text-\[11px\] {
+  font-size: 12px;
+  line-height: 1.55;
+}
 
 .field-label {
   display: block;
   color: #596071;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
-.field-label > span { display: block; margin-bottom: 7px; }
+.field-label > span { display: block; margin-bottom: 8px; }
 
 .field-label input {
   width: 100%;
-  height: 44px;
+  height: 48px;
   border: 1px solid #dfe1e6;
   border-radius: 9px;
-  padding: 0 13px;
+  padding: 0 14px;
   outline: none;
   color: #31384a;
   background: #fafbfc;
-  font-size: 12px;
+  font-size: 14px;
   transition: .2s ease;
 }
 
@@ -355,12 +374,12 @@
 .secondary-button {
   display: flex;
   width: 100%;
-  height: 43px;
+  height: 48px;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border-radius: 9px;
-  font-size: 11px;
+  border-radius: 11px;
+  font-size: 13px;
   font-weight: 700;
   transition: .2s ease;
 }
@@ -368,7 +387,7 @@
 .primary-button {
   color: #fff;
   background: linear-gradient(110deg, #df2635, #b9111e);
-  box-shadow: 0 9px 20px rgba(185,17,30,.2);
+  box-shadow: 0 11px 24px rgba(185,17,30,.22);
 }
 
 .primary-button:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(185,17,30,.27); }
@@ -392,10 +411,10 @@
   justify-content: center;
   gap: 6px;
   border-top: 1px solid #ececf0;
-  padding: 13px;
+  padding: 15px;
   color: #a4a8b1;
   background: #fafafb;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .process-status {
@@ -407,7 +426,7 @@
   padding: 9px 11px;
   color: #76575a;
   background: #fff3f4;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .status-spinner {
@@ -492,7 +511,7 @@
 
 .scanner-input {
   width: 100%;
-  height: 38px;
+  height: 42px;
   margin: 14px 0 10px;
   border: 1px dashed #ebcdd0;
   border-radius: 8px;
@@ -501,7 +520,7 @@
   color: #6f4549;
   background: #fffafa;
   text-align: center;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .scanner-input:focus {
@@ -538,7 +557,7 @@
   color: #b31320;
   background: #fbfbfc;
   text-align: center;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -621,7 +640,7 @@
   color: #666b78;
   background: #fff9f9;
   text-align: left;
-  font-size: 9px;
+  font-size: 10.5px;
   line-height: 1.45;
   cursor: pointer;
 }
@@ -638,7 +657,7 @@
   display: block;
   margin-top: 3px;
   color: #a4a6ae;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .nfc-visual {
@@ -662,7 +681,7 @@
   min-height: 30px;
   border-radius: 7px;
   color: #8a8e99;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   transition: .2s ease;
 }
@@ -765,7 +784,7 @@
   padding: 6px 10px;
   color: #23865c;
   background: #e9f8f1;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -774,13 +793,13 @@
 .success-card h1 {
   margin: 18px 0 12px;
   color: #20263a;
-  font-size: 29px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -.035em;
 }
 
-.success-card > p { color: #828898; font-size: 12px; line-height: 1.7; }
+.success-card > p { color: #777e8f; font-size: 14px; line-height: 1.7; }
 
 .session-info {
   margin: 27px 0;
@@ -790,7 +809,7 @@
   text-align: left;
 }
 
-.session-info div { display: flex; justify-content: space-between; padding: 11px 14px; border-bottom: 1px solid #ececf0; font-size: 10px; }
+.session-info div { display: flex; justify-content: space-between; padding: 13px 14px; border-bottom: 1px solid #ececf0; font-size: 12px; }
 .session-info div:last-child { border: 0; }
 .session-info span { color: #9a9eaa; }
 .session-info strong { color: #484e60; font-weight: 600; }
@@ -888,7 +907,7 @@
   .mobile-method-label {
     display: block;
     color: #5f6470;
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 700;
     line-height: 1;
   }
@@ -900,7 +919,8 @@
   .auth-card {
     max-width: 480px;
     margin: 0 auto;
-    border-radius: 16px;
+    border-radius: 19px;
+    box-shadow: 0 18px 45px rgba(30, 34, 52, .1), 0 6px 18px rgba(177, 20, 32, .05);
   }
 
   .card-heading {
@@ -915,7 +935,7 @@
   }
 
   .card-heading h2 {
-    font-size: 15px;
+    font-size: 18px;
   }
 
   .card-content {
@@ -956,7 +976,7 @@
 
   .biometric-consent {
     padding: 11px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .process-status {
@@ -981,7 +1001,7 @@
   }
 
   .success-card h1 {
-    font-size: 25px;
+    font-size: 27px;
   }
 }
 
