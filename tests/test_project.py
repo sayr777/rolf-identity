@@ -14,6 +14,7 @@ class IdentityDemoTests(unittest.TestCase):
             (ROOT / "keycloak/realm/auth-sandbox-realm.json").read_text(encoding="utf-8")
         )
         self.assertEqual(realm["realm"], "auth-sandbox")
+        self.assertEqual(realm["loginTheme"], "rolf")
         client = next(item for item in realm["clients"] if item["clientId"] == "web-client")
         self.assertTrue(client["publicClient"])
         self.assertTrue(client["standardFlowEnabled"])
@@ -26,6 +27,9 @@ class IdentityDemoTests(unittest.TestCase):
         )
         self.assertEqual(mapper["config"]["access.token.claim"], "true")
         self.assertEqual(mapper["config"]["id.token.claim"], "true")
+        self.assertTrue(
+            (ROOT / "keycloak/themes/rolf/login/login.ftl").is_file()
+        )
 
     def test_react_client_uses_keycloak_and_backend(self):
         app = (ROOT / "src/App.tsx").read_text(encoding="utf-8")
