@@ -648,6 +648,31 @@
   margin: 0 auto 12px;
 }
 
+.nfc-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 4px;
+  border-radius: 9px;
+  padding: 4px;
+  background: #f3f3f5;
+}
+
+.nfc-mode-switch button {
+  min-height: 30px;
+  border-radius: 7px;
+  color: #8a8e99;
+  font-size: 9px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.nfc-mode-switch button.active {
+  color: #b51724;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(42, 30, 32, .08);
+}
+
 .reader {
   position: absolute;
   right: 18px;

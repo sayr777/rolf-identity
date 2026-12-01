@@ -152,6 +152,7 @@ export default function App() {
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
   const [biometricConsent, setBiometricConsent] = useState(true);
+  const [nfcMode, setNfcMode] = useState<"web" | "mobile">("web");
 
   const active = methods.find((method) => method.id === activeMethod)!;
 
@@ -340,6 +341,22 @@ export default function App() {
 
     return (
       <div className="text-center">
+        <div className="nfc-mode-switch" role="group" aria-label="Режим NFC-аутентификации">
+          <button
+            type="button"
+            className={nfcMode === "web" ? "active" : ""}
+            onClick={() => setNfcMode("web")}
+          >
+            Web-ридер
+          </button>
+          <button
+            type="button"
+            className={nfcMode === "mobile" ? "active" : ""}
+            onClick={() => setNfcMode("mobile")}
+          >
+            Мобильный NFC
+          </button>
+        </div>
         <div className={`nfc-visual ${processing ? "is-active" : ""}`}>
           <div className="reader">
             <div className="reader-light" />
@@ -350,10 +367,25 @@ export default function App() {
             <span>РОЛЬФ KEY</span>
           </div>
         </div>
-        <p className="text-sm font-semibold text-slate-800">Вставьте NFC-ключ в reader</p>
-        <p className="mx-auto mt-2 max-w-64 text-xs leading-5 text-slate-500">Не извлекайте ключ до завершения безопасной проверки</p>
-        <button className="secondary-button mt-5" onClick={() => authenticate("Считываем сертификат NFC-ключа…")}>
-          Проверить подключение
+        <p className="text-sm font-semibold text-slate-800">
+          {nfcMode === "web" ? "Вставьте NFC-ключ в ридер" : "Приложите NFC-ключ к смартфону"}
+        </p>
+        <p className="mx-auto mt-2 max-w-72 text-xs leading-5 text-slate-500">
+          {nfcMode === "web"
+            ? "Не извлекайте ключ до завершения сессии."
+            : "Коснитесь ключом NFC-зоны устройства. После подтверждения ключ можно убрать."}
+        </p>
+        <button
+          className="secondary-button mt-5"
+          onClick={() =>
+            authenticate(
+              nfcMode === "web"
+                ? "Проверяем NFC-ключ в веб-ридере…"
+                : "Ожидаем касание NFC-ключа…",
+            )
+          }
+        >
+          {nfcMode === "web" ? "Проверить подключение" : "Начать считывание"}
         </button>
       </div>
     );
