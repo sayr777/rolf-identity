@@ -1,13 +1,13 @@
 ---
-title: Сессии, токены и credentials в Keycloak
+title: Sessions, Tokens, and Credentials in Keycloak
 date: 2026-12-01
 tags: [keycloak, sessions, tokens, credentials]
 ---
 
-# Сессии, токены и credentials
+# Sessions, Tokens, and Credentials
 
-Эти сущности связаны, но решают разные задачи: credential доказывает личность,
-session хранит состояние входа, token передает проверяемые утверждения.
+These entities are related but serve different purposes: a credential proves
+identity, a session stores login state, and a token carries verifiable claims.
 
 ## Credentials
 
@@ -15,42 +15,43 @@ session хранит состояние входа, token передает пр�
 - OTP secret;
 - WebAuthn credential/public key;
 - recovery codes;
-- Kerberos или внешний provider.
+- Kerberos or an external provider.
 
-Пароль не должен попадать в SPA или backend приложения. Keycloak хранит не
-открытый пароль, а credential-данные согласно настроенной политике.
+A password must not reach the SPA or application backend. Keycloak stores
+credential data according to policy rather than storing the plaintext password.
 
-## Сессии
+## Sessions
 
-- **User session** — SSO-сессия пользователя в realm.
-- **Client session** — участие клиента в user session.
-- **Offline session** — долгоживущая сессия для offline token.
-- **Authentication session** — временное состояние незавершенного flow.
+- **User session** — the user's SSO session in a realm.
+- **Client session** — a client's participation in a user session.
+- **Offline session** — a long-lived session for an offline token.
+- **Authentication session** — temporary state for an unfinished flow.
 
-Logout может завершить одну client session или всю SSO-сессию.
+Logout can end one client session or the complete SSO session.
 
-## OIDC tokens
+## OIDC Tokens
 
-| Token | Получатель | Назначение |
+| Token | Recipient | Purpose |
 |---|---|---|
-| ID token | Client | Результат аутентификации |
-| Access token | Resource server | Авторизация API |
-| Refresh token | Client | Получение новых токенов |
-| Offline token | Доверенный client | Долгий доступ без активного входа |
+| ID token | Client | Authentication result |
+| Access token | Resource server | API authorization |
+| Refresh token | Client | Obtain new tokens |
+| Offline token | Trusted client | Long-lived access without active login |
 
-JWT access token содержит `iss`, `sub`, `exp`, `azp`/audience и claims. API
-проверяет подпись по JWKS, issuer, срок и предназначение токена.
+A JWT access token contains `iss`, `sub`, `exp`, `azp`/audience, and claims.
+The API validates its JWKS signature, issuer, expiry, and intended use.
 
-## Время жизни
+## Lifetimes
 
-Realm и client задают SSO idle/max, access token lifespan, client session
-idle/max и offline session параметры. Короткий access token ограничивает ущерб,
-а refresh token требует безопасного хранения и rotation/revocation стратегии.
+Realm and client settings define SSO idle/max, access token lifespan, client
+session idle/max, and offline session limits. Short access tokens limit damage;
+refresh tokens require secure storage and a rotation/revocation strategy.
 
-## Связи
+## Relationships
 
-Claims формируют [[keycloak-client-scopes-mappers]], а роли поступают из
-[[keycloak-roles]]. События входа и logout видны в [[keycloak-events-audit]].
+[[keycloak-client-scopes-mappers]] produce claims, while
+[[keycloak-roles]] provide roles. Login and logout events appear in
+[[keycloak-events-audit]].
 
-**Документация:** [Managing user sessions](https://www.keycloak.org/docs/latest/server_admin/#_user-session-management)
+**Documentation:** [Managing user sessions](https://www.keycloak.org/docs/latest/server_admin/#_user-session-management)
 

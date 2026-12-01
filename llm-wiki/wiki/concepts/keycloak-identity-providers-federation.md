@@ -1,57 +1,58 @@
 ---
-title: Identity providers и user federation в Keycloak
+title: Identity Providers and User Federation in Keycloak
 date: 2026-12-01
 tags: [keycloak, identity-brokering, federation, ldap]
 ---
 
-# Identity providers и user federation
+# Identity Providers and User Federation
 
-Keycloak подключает внешние источники личности двумя разными механизмами.
+Keycloak connects external identity sources through two different mechanisms.
 
-## Identity provider
+## Identity Provider
 
-**Identity brokering** перенаправляет браузер во внешний OIDC/SAML IdP:
-корпоративный IdP, социальную сеть или другой Keycloak.
+**Identity brokering** redirects the browser to an external OIDC/SAML IdP, such
+as a corporate IdP, social network, or another Keycloak instance.
 
-Связанные сущности:
+Related entities include:
 
 - identity provider configuration;
 - first broker login flow;
 - identity provider mappers;
-- federated identity пользователя;
-- link/unlink внешней учетной записи.
+- the user's federated identity;
+- linking and unlinking an external account.
 
-Mapper переносит внешние claims в username, email, attributes, группы или роли.
+A mapper transfers external claims into username, email, attributes, groups,
+or roles.
 
-## User federation
+## User Federation
 
-**User federation** подключает каталог пользователей, обычно LDAP или Kerberos.
-Keycloak ищет пользователей через provider, при необходимости импортирует или
-кэширует их и синхронизирует атрибуты.
+**User federation** connects a user directory, usually LDAP or Kerberos.
+Keycloak looks users up through a provider and can import or cache them and
+synchronize attributes.
 
-Связанные сущности:
+Related entities include:
 
 - storage provider/component;
 - LDAP mappers;
-- sync configuration;
-- edit mode: read-only, writable или unsynced;
+- synchronization configuration;
+- read-only, writable, or unsynced edit modes;
 - cache policy.
 
-## Различие
+## Difference
 
 | Identity provider | User federation |
 |---|---|
-| Внешний IdP выполняет вход | Keycloak проверяет каталог/credential provider |
+| An external IdP performs login | Keycloak checks a directory/credential provider |
 | Browser redirect | Storage lookup |
-| OIDC или SAML | LDAP, Kerberos, custom SPI |
+| OIDC or SAML | LDAP, Kerberos, or a custom SPI |
 | Federated identity link | Federated user/storage link |
 
-## Практика
+## Recommended Practice
 
-- Использовать стабильный внешний идентификатор, не только email.
-- Документировать правила mapper-ов и конфликтов.
-- Минимизировать синхронизацию чувствительных атрибутов.
-- Тестировать disable/delete пользователя во внешней системе.
+- Use a stable external identifier, not only email.
+- Document mapper and conflict rules.
+- Minimize synchronization of sensitive attributes.
+- Test external user disable and deletion behavior.
 
-**Документация:** [Identity brokering](https://www.keycloak.org/docs/latest/server_admin/#_identity_broker) и [User storage federation](https://www.keycloak.org/docs/latest/server_admin/#_user-storage-federation)
+**Documentation:** [Identity brokering](https://www.keycloak.org/docs/latest/server_admin/#_identity_broker) and [User storage federation](https://www.keycloak.org/docs/latest/server_admin/#_user-storage-federation)
 

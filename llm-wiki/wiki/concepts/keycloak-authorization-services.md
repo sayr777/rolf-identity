@@ -1,61 +1,63 @@
 ---
-title: Authorization Services в Keycloak
+title: Authorization Services in Keycloak
 date: 2026-12-01
 tags: [keycloak, authorization-services, policies, permissions]
 ---
 
-# Authorization Services в Keycloak
+# Authorization Services in Keycloak
 
-Authorization Services — дополнительный механизм fine-grained authorization
-для confidential OIDC-клиентов. Он не равен обычным [[keycloak-roles|ролям]].
+Authorization Services provide optional fine-grained authorization for
+confidential OIDC clients. They are not the same as ordinary
+[[keycloak-roles|roles]].
 
-## Сущности
+## Entities
 
 ### Resource
 
-Защищаемый объект: документ, API, счет или набор URI. Может иметь owner,
-attributes, type и связанные scopes.
+A protected object such as a document, API, account, or URI set. It can have an
+owner, attributes, type, and associated scopes.
 
-### Authorization scope
+### Authorization Scope
 
-Действие над ресурсом: `view`, `edit`, `delete`. Не путать с OIDC client scope.
+An action on a resource, such as `view`, `edit`, or `delete`. This is not an
+OIDC client scope.
 
 ### Policy
 
-Условие принятия решения. Варианты включают role, group, user, client, time и
-агрегированные policies.
+A decision condition. Available types include role, group, user, client, time,
+and aggregated policies.
 
 ### Permission
 
-Связывает resources/scopes с policies:
+Connects resources/scopes to policies:
 
 - resource-based permission;
 - scope-based permission.
 
-### Decision strategy
+### Decision Strategy
 
-Определяет агрегацию policy results: unanimous, affirmative или consensus в
-поддерживаемом контексте.
+Controls aggregation of policy results, such as unanimous, affirmative, or
+consensus where supported.
 
-## Поток решения
+## Decision Flow
 
 ```text
-Запрос → resource/scope → permission → policies → решение
+Request → resource/scope → permission → policies → decision
 ```
 
-Клиент может использовать entitlement/UMA-механизмы, но API всё равно обязан
-применить результат решения.
+A client can use entitlement or UMA mechanisms, but the API must still enforce
+the decision.
 
-## Когда использовать
+## When to Use It
 
-Подходит для централизованных динамических политик. Для простого API часто
-достаточно проверенных JWT claims и серверной policy-функции. Сложность
-Authorization Services должна быть оправдана моделью доступа.
+It fits centralized dynamic policies. For a simple API, validated JWT claims
+and a server-side policy function are often sufficient. The complexity of
+Authorization Services should be justified by the access model.
 
-## В стенде
+## In This Demo
 
-Стенд не включает Authorization Services. Backend применяет небольшую
-детерминированную матрицу roles/groups → permissions, покрытую тестами.
+The demo does not enable Authorization Services. The backend applies a small,
+deterministic roles/groups-to-permissions matrix covered by tests.
 
-**Документация:** [Authorization Services Guide](https://www.keycloak.org/docs/latest/authorization_services/)
+**Documentation:** [Authorization Services Guide](https://www.keycloak.org/docs/latest/authorization_services/)
 

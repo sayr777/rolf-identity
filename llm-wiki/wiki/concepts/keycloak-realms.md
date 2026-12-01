@@ -1,63 +1,63 @@
 ---
-title: Realms в Keycloak
+title: Realms in Keycloak
 date: 2026-12-01
 tags: [keycloak, realm, isolation]
 ---
 
-# Realms в Keycloak
+# Realms in Keycloak
 
-**Realm** — верхняя граница изоляции в Keycloak. Он содержит пользователей,
-группы, роли, клиентов, методы входа, сессии, ключи и политики.
+A **realm** is the top-level isolation boundary in Keycloak. It contains users,
+groups, roles, clients, authentication methods, sessions, keys, and policies.
 
-## Что изолирует realm
+## What a Realm Isolates
 
-- пользователей, credentials и активные сессии;
-- роли realm и роли клиентов;
-- OIDC/SAML-клиенты и redirect URI;
-- authentication flows, identity providers и user federation;
-- темы, локализацию, SMTP и события;
-- signing keys и OIDC issuer.
+- users, credentials, and active sessions;
+- realm roles and client roles;
+- OIDC/SAML clients and redirect URIs;
+- authentication flows, identity providers, and user federation;
+- themes, localization, SMTP, and events;
+- signing keys and the OIDC issuer.
 
-Issuer включает имя realm:
+The issuer includes the realm name:
 
 ```text
 http://localhost:8080/auth/realms/auth-sandbox
 ```
 
-Токен одного realm нельзя автоматически считать действительным в другом.
+A token from one realm must not automatically be trusted in another.
 
-## `master` и прикладные realms
+## `master` and Application Realms
 
-`master` управляет самим сервером и административными учетными записями.
-Прикладные пользователи должны находиться в отдельных realms. В стенде:
+The `master` realm manages the server itself and its administrative accounts.
+Application users should live in separate realms. In this demo:
 
-- `master` — вход в Admin Console;
-- `auth-sandbox` — демо-пользователи и клиент `web-client`.
+- `master` provides access to the Admin Console;
+- `auth-sandbox` contains demo users and the `web-client`.
 
-## Важные настройки
+## Important Settings
 
-| Настройка | Назначение |
+| Setting | Purpose |
 |---|---|
-| Realm enabled | Разрешает вход в realm |
-| Login settings | Регистрация, email как логин, reset password |
-| Token settings | Срок жизни access/refresh token и сессий |
-| Keys | Подпись и шифрование токенов |
-| Email | SMTP для reset password и verification |
-| Security defenses | Brute force detection, headers |
-| Themes | Login, Account, Admin и Email |
+| Realm enabled | Allows authentication in the realm |
+| Login settings | Registration, email login, password reset |
+| Token settings | Access/refresh token and session lifetimes |
+| Keys | Token signing and encryption |
+| Email | SMTP for password reset and verification |
+| Security defenses | Brute-force detection and security headers |
+| Themes | Login, Account, Admin, and Email presentation |
 
-## Связи
+## Relationships
 
-Realm содержит [[keycloak-users]], [[keycloak-groups]], [[keycloak-roles]] и
-[[keycloak-clients]]. Вход задают [[keycloak-authentication-flows]], а действия
-фиксируются в [[keycloak-events-audit]].
+A realm contains [[keycloak-users]], [[keycloak-groups]], [[keycloak-roles]],
+and [[keycloak-clients]]. [[keycloak-authentication-flows]] define login, while
+[[keycloak-events-audit]] records activity.
 
-## Практика
+## Recommended Practice
 
-- Не использовать `master` для пользователей приложения.
-- Разделять realms только при необходимости строгой изоляции.
-- Не считать realm заменой tenant-модели без анализа общих пользователей и SSO.
-- Экспортировать конфигурацию и хранить её как код.
+- Do not place application users in `master`.
+- Create separate realms only when strong isolation is required.
+- Do not treat a realm as a tenant model without analyzing shared users and SSO.
+- Export configuration and keep it as code.
 
-**Документация:** [Configuring realms](https://www.keycloak.org/docs/latest/server_admin/#configuring-realms)
+**Documentation:** [Configuring realms](https://www.keycloak.org/docs/latest/server_admin/#configuring-realms)
 

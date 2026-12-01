@@ -1,59 +1,59 @@
 ---
-title: Роли в Keycloak
+title: Roles in Keycloak
 date: 2026-12-01
 tags: [keycloak, roles, rbac]
 ---
 
-# Роли в Keycloak
+# Roles in Keycloak
 
-**Role** — именованное полномочие в модели [[concept-rbac|RBAC]]. Keycloak
-поддерживает realm roles, client roles и composite roles.
+A **role** is a named authority in the [[concept-rbac|RBAC]] model. Keycloak
+supports realm roles, client roles, and composite roles.
 
-## Виды ролей
+## Role Types
 
-### Realm role
+### Realm Role
 
-Принадлежит всему [[keycloak-realms|realm]] и подходит для полномочий, общих
-нескольким приложениям: `sandbox-admin`, `manager`.
+Belongs to the entire [[keycloak-realms|realm]] and is suitable for authority
+shared by several applications, such as `sandbox-admin` or `manager`.
 
-### Client role
+### Client Role
 
-Принадлежит конкретному [[keycloak-clients|клиенту]]. Подходит для
-application-specific доступа: `orders-view`, `orders-edit`.
+Belongs to a specific [[keycloak-clients|client]]. It is suitable for
+application-specific access such as `orders-view` or `orders-edit`.
 
-### Composite role
+### Composite Role
 
-Включает другие роли. Назначение composite role дает все вложенные effective
-roles. Циклы и чрезмерно глубокая композиция усложняют аудит.
+Includes other roles. Assigning a composite grants all nested effective roles.
+Cycles and deeply nested compositions make auditing difficult.
 
-## Назначение
+## Assignment
 
-Роли назначаются пользователю напрямую или через [[keycloak-groups|группу]].
-В токене realm roles обычно находятся в `realm_access.roles`, client roles —
-в `resource_access.<client>.roles`.
+Roles are assigned directly to users or through [[keycloak-groups|groups]].
+Realm roles usually appear in `realm_access.roles`; client roles appear in
+`resource_access.<client>.roles`.
 
-## Роль и permission
+## Roles and Permissions
 
-Роль — входной сигнал авторизации, а не готовая серверная permission. Backend
-должен сопоставить проверенный token claim с разрешением на конкретную операцию.
-Интерфейс может скрывать кнопку, но защита всегда выполняется API.
+A role is an authorization input, not a complete server-side permission. The
+backend must map validated token claims to permission for a specific operation.
+The UI may hide controls, but the API must always enforce protection.
 
-## В стенде
+## In This Demo
 
-| Realm role | Назначение |
+| Realm role | Purpose |
 |---|---|
-| `sandbox-admin` | Все демонстрационные разрешения |
-| `manager` | Чтение пользователей и отчетов |
-| `analyst` | Чтение отчетов |
-| `operator` | Выполнение операций |
-| `viewer` | Чтение собственного профиля |
+| `sandbox-admin` | All demonstration permissions |
+| `manager` | Read users and reports |
+| `analyst` | Read reports |
+| `operator` | Execute operations |
+| `viewer` | Read the user's own profile |
 
-## Практика
+## Recommended Practice
 
-- Давать ролям устойчивые технические имена.
-- Не кодировать персональные данные в имени роли.
-- Разделять роли и оргструктуру.
-- Проверять effective roles, а не только прямые назначения.
+- Use stable technical role names.
+- Do not encode personal data in role names.
+- Keep roles separate from organizational structure.
+- Check effective roles, not only direct assignments.
 
-**Документация:** [Assigning permissions using roles and groups](https://www.keycloak.org/docs/latest/server_admin/#assigning-permissions-using-roles-and-groups)
+**Documentation:** [Assigning permissions using roles and groups](https://www.keycloak.org/docs/latest/server_admin/#assigning-permissions-using-roles-and-groups)
 

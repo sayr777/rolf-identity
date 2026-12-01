@@ -1,50 +1,51 @@
 ---
-title: Organizations в Keycloak
+title: Organizations in Keycloak
 date: 2026-12-01
 tags: [keycloak, organizations, b2b, multitenancy]
 ---
 
-# Organizations в Keycloak
+# Organizations in Keycloak
 
-**Organization** моделирует B2B-контрагента внутри realm: компанию, ее
-участников, домены и связанные identity providers.
+An **organization** models a B2B customer inside a realm: a company, its
+members, domains, and associated identity providers.
 
-## Основные объекты
+## Main Objects
 
-- organization с именем, alias, enabled и attributes;
-- members — [[keycloak-users|пользователи]] realm;
+- organization with name, alias, enabled status, and attributes;
+- members who are [[keycloak-users|realm users]];
 - verified domains;
-- identity providers, связанные с организацией;
-- invitations и onboarding в поддерживаемых сценариях.
+- identity providers linked to the organization;
+- invitations and onboarding in supported scenarios.
 
-## Назначение
+## Purpose
 
-Organizations помогают:
+Organizations help:
 
-- выбирать корпоративный IdP по email-домену;
-- показывать пользователю доступные организации;
-- связывать одну личность с B2B-контекстом;
-- управлять onboarding участников.
+- select a corporate IdP by email domain;
+- show users their available organizations;
+- connect one identity to a B2B context;
+- manage member onboarding.
 
-## Не полная tenant-изоляция
+## Not Complete Tenant Isolation
 
-Участники организаций остаются пользователями одного [[keycloak-realms|realm]].
-Организация сама по себе не создает отдельные signing keys, issuer, admin
-boundary или хранилище. Строгая изоляция может требовать отдельных realms или
-отдельных инсталляций.
+Organization members remain users in one [[keycloak-realms|realm]]. An
+organization does not create separate signing keys, issuer, administrative
+boundary, or storage. Strong isolation may require separate realms or
+installations.
 
-## Сравнение
+## Comparison
 
-| Сущность | Основной смысл |
+| Entity | Primary meaning |
 |---|---|
-| Group | Иерархия и массовое назначение ролей |
-| Organization | B2B membership, domains и IdP |
-| Realm | Граница identity/security configuration |
+| Group | Hierarchy and bulk role assignment |
+| Organization | B2B membership, domains, and IdP |
+| Realm | Identity and security configuration boundary |
 
-## В стенде
+## In This Demo
 
-Organizations не включены. Команды представлены [[keycloak-groups|группами]],
-что достаточно для демонстрационной RBAC/ABAC-политики.
+Organizations are not enabled. Teams are represented by
+[[keycloak-groups|groups]], which is sufficient for the demonstration
+RBAC/ABAC policy.
 
-**Документация:** [Managing organizations](https://www.keycloak.org/docs/latest/server_admin/#_managing_organizations)
+**Documentation:** [Managing organizations](https://www.keycloak.org/docs/latest/server_admin/#_managing_organizations)
 

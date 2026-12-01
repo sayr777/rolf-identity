@@ -1,38 +1,38 @@
 ---
-title: Authentication flows и required actions в Keycloak
+title: Authentication Flows and Required Actions in Keycloak
 date: 2026-12-01
 tags: [keycloak, authentication, flows, required-actions]
 ---
 
-# Authentication flows и required actions
+# Authentication Flows and Required Actions
 
-**Authentication flow** определяет последовательность и условия проверки
-пользователя. Flow состоит из executions: authenticator-ов и вложенных subflow.
+An **authentication flow** defines the sequence and conditions for verifying a
+user. A flow consists of executions: authenticators and nested subflows.
 
-## Основные flows
+## Main Flows
 
-- Browser — интерактивный вход;
-- Registration — самостоятельная регистрация;
-- Direct Grant — password grant, обычно отключается;
-- Reset Credentials — восстановление доступа;
-- First Broker Login — первый вход через внешний IdP;
-- Client Authentication — аутентификация confidential client.
+- Browser — interactive login;
+- Registration — self-registration;
+- Direct Grant — password grant, normally disabled;
+- Reset Credentials — account recovery;
+- First Broker Login — first login through an external IdP;
+- Client Authentication — confidential client authentication.
 
-## Требования execution
+## Execution Requirements
 
-| Requirement | Смысл |
+| Requirement | Meaning |
 |---|---|
-| Required | Шаг должен завершиться успешно |
-| Alternative | Достаточно одного подходящего alternative |
-| Conditional | Subflow выполняется при условии |
-| Disabled | Шаг отключен |
+| Required | The step must succeed |
+| Alternative | One suitable alternative is sufficient |
+| Conditional | A subflow runs when its condition matches |
+| Disabled | The step does not run |
 
-Неверное сочетание requirements может сделать flow недоступным или ослабить MFA.
+An incorrect combination can make a flow unusable or weaken MFA.
 
-## Required actions
+## Required Actions
 
-Required action запускается после основной аутентификации, пока пользователь не
-выполнит действие:
+A required action runs after primary authentication and must be completed
+before login finishes:
 
 - Update Password;
 - Configure OTP;
@@ -41,21 +41,21 @@ Required action запускается после основной аутент�
 - WebAuthn Register;
 - Terms and Conditions.
 
-Действие можно назначить конкретному [[keycloak-users|пользователю]] или сделать
+An action can be assigned to a specific [[keycloak-users|user]] or enabled as a
 default action.
 
-## MFA и WebAuthn
+## MFA and WebAuthn
 
-OTP, WebAuthn и recovery codes конфигурируются на стороне Keycloak. Браузерное
-приложение не должно самостоятельно проверять пароль или TOTP. WebAuthn не
-сообщает приложению, использовалось лицо, отпечаток или PIN.
+OTP, WebAuthn, and recovery codes are configured in Keycloak. Browser
+applications must not validate passwords or TOTP themselves. WebAuthn does not
+tell the application whether a face, fingerprint, or PIN was used.
 
-## Практика
+## Recommended Practice
 
-- Копировать встроенный flow перед изменением.
-- Версионировать экспорт realm.
-- Проверять вход, reset, broker login и service accounts отдельно.
-- Оставлять Direct Access Grants выключенным для SPA.
+- Copy a built-in flow before modifying it.
+- Version the realm export.
+- Test login, reset, broker login, and service accounts separately.
+- Keep Direct Access Grants disabled for SPAs.
 
-**Документация:** [Configuring authentication](https://www.keycloak.org/docs/latest/server_admin/#configuring-authentication_server_administration_guide)
+**Documentation:** [Configuring authentication](https://www.keycloak.org/docs/latest/server_admin/#configuring-authentication_server_administration_guide)
 

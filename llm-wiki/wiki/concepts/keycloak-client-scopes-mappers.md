@@ -1,34 +1,34 @@
 ---
-title: Client scopes и protocol mappers в Keycloak
+title: Client Scopes and Protocol Mappers in Keycloak
 date: 2026-12-01
 tags: [keycloak, client-scopes, protocol-mappers, tokens]
 ---
 
-# Client scopes и protocol mappers
+# Client Scopes and Protocol Mappers
 
-**Client scope** — переиспользуемый набор настроек протокола и claims.
-**Protocol mapper** преобразует данные пользователя, ролей, групп или сессии в
-OIDC token/UserInfo либо SAML assertion.
+A **client scope** is a reusable set of protocol settings and claims. A
+**protocol mapper** transforms user, role, group, or session data into an OIDC
+token/UserInfo response or SAML assertion.
 
-## Client scopes
+## Client Scopes
 
-- **Default** — применяются автоматически.
-- **Optional** — запрашиваются через параметр `scope`.
-- **Dedicated scope** — настройки, принадлежащие одному клиенту.
+- **Default** scopes are applied automatically.
+- **Optional** scopes are requested with the `scope` parameter.
+- A **dedicated scope** belongs to one client.
 
-Стандартные OIDC scopes включают `profile`, `email`, `roles` и `web-origins`.
+Standard OIDC scopes include `profile`, `email`, `roles`, and `web-origins`.
 
-## Protocol mappers
+## Protocol Mappers
 
-Mapper определяет:
+A mapper defines:
 
-- источник значения;
-- имя claim;
-- JSON-тип;
-- добавление в access token, ID token и UserInfo;
-- multivalued и другие параметры.
+- the value source;
+- the claim name;
+- the JSON type;
+- inclusion in access tokens, ID tokens, and UserInfo;
+- multivalued and other settings.
 
-Типичные mapper-ы:
+Common mapper types:
 
 - user attribute;
 - group membership;
@@ -37,22 +37,22 @@ Mapper определяет:
 - hardcoded claim;
 - session note.
 
-## Риски
+## Risks
 
-- Избыточные claims увеличивают токен и раскрывают данные.
-- ID token предназначен клиенту, access token — API.
-- Изменение имени или типа claim ломает потребителей.
-- Mapper не заменяет серверную проверку JWT.
+- Excessive claims enlarge tokens and disclose data.
+- The ID token is for the client; the access token is for the API.
+- Changing a claim name or type breaks consumers.
+- A mapper does not replace server-side JWT validation.
 
-## В стенде
+## In This Demo
 
-Mapper `groups` добавляет полные пути групп в access token, ID token и UserInfo.
-Backend получает их после проверки токена и вычисляет permissions.
+The `groups` mapper adds full group paths to the access token, ID token, and
+UserInfo. The backend uses them only after validating the token.
 
-## Связи
+## Relationships
 
-Scopes назначаются [[keycloak-clients|клиентам]], а значения mapper-ов часто
-берутся из [[keycloak-users]], [[keycloak-groups]] и [[keycloak-roles]].
+Scopes are assigned to [[keycloak-clients|clients]], while mapper values often
+come from [[keycloak-users]], [[keycloak-groups]], and [[keycloak-roles]].
 
-**Документация:** [Client scopes](https://www.keycloak.org/docs/latest/server_admin/#_client_scopes)
+**Documentation:** [Client scopes](https://www.keycloak.org/docs/latest/server_admin/#_client_scopes)
 

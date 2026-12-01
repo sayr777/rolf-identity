@@ -1,59 +1,59 @@
 ---
-title: Клиенты в Keycloak
+title: Clients in Keycloak
 date: 2026-12-01
 tags: [keycloak, clients, oidc, saml]
 ---
 
-# Клиенты в Keycloak
+# Clients in Keycloak
 
-**Client** — приложение или сервис, который доверяет Keycloak как identity
-provider. Клиент использует OpenID Connect или SAML.
+A **client** is an application or service that trusts Keycloak as an identity
+provider. Clients use OpenID Connect or SAML.
 
-## Типы по способности хранить секрет
+## Types by Secret Storage Capability
 
-| Тип | Пример | Настройка |
+| Type | Example | Configuration |
 |---|---|---|
-| Public | SPA, mobile app | Без client secret, PKCE обязателен |
-| Confidential | Backend/server app | Client authentication и secret/private key |
-| Bearer-only pattern | Resource server | Проверяет access token, не начинает browser login |
+| Public | SPA, mobile app | No client secret; PKCE is required |
+| Confidential | Backend/server app | Client authentication and secret/private key |
+| Bearer-only pattern | Resource server | Validates access tokens and does not start browser login |
 
-Современная конфигурация выражается через client authentication, capability
-settings и разрешенные flows.
+Modern Keycloak expresses these differences through client authentication,
+capability settings, and enabled flows.
 
-## Ключевые поля
+## Key Fields
 
 - `clientId`;
 - protocol;
-- root/base URL;
+- root and base URLs;
 - valid redirect URIs;
 - web origins;
-- Authorization Code, Device, Client Credentials и другие flows;
-- client scopes и protocol mappers;
+- Authorization Code, Device, Client Credentials, and other flows;
+- client scopes and protocol mappers;
 - client roles;
-- session и token overrides.
+- session and token overrides.
 
-## Redirect URI
+## Redirect URIs
 
-Keycloak возвращает authorization code только на разрешенный URI. Широкие
-wildcard-адреса увеличивают риск перехвата. Production должен использовать
-HTTPS и точный список адресов.
+Keycloak returns an authorization code only to an allowed URI. Broad wildcard
+addresses increase interception risk. Production should use HTTPS and an exact
+list of addresses.
 
 ## Public SPA
 
-Для SPA:
+For a SPA:
 
-- Authorization Code Flow;
-- PKCE `S256`;
-- без client secret;
-- без implicit flow;
-- без Direct Access Grants;
-- access token передается backend API как Bearer token.
+- use Authorization Code Flow;
+- require PKCE `S256`;
+- do not use a client secret;
+- disable implicit flow;
+- disable Direct Access Grants;
+- send the access token to the backend API as a Bearer token.
 
-## В стенде
+## In This Demo
 
-`web-client` — public OIDC client с PKCE. Redirect URI:
-`http://localhost:3000/*`. [[keycloak-client-scopes-mappers|Mapper]] добавляет
-groups claim, а backend проверяет `iss`, подпись, срок и `azp`.
+`web-client` is a public OIDC client with PKCE. Its redirect URI is
+`http://localhost:3000/*`. A [[keycloak-client-scopes-mappers|mapper]] adds the
+groups claim, while the backend validates `iss`, signature, expiry, and `azp`.
 
-**Документация:** [Managing OpenID Connect clients](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-clients_server_administration_guide)
+**Documentation:** [Managing OpenID Connect clients](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-clients_server_administration_guide)
 

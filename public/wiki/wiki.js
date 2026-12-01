@@ -142,9 +142,9 @@ function renderMarkdown(markdown) {
 }
 
 function renderNavigation(filter = "") {
-  const query = filter.trim().toLocaleLowerCase("ru");
+  const query = filter.trim().toLocaleLowerCase("en");
   const visible = pages.filter((page) =>
-    `${page.title} ${page.slug} ${page.section}`.toLocaleLowerCase("ru").includes(query)
+    `${page.title} ${page.slug} ${page.section}`.toLocaleLowerCase("en").includes(query)
   );
   const sections = new Map();
   for (const page of visible) {
@@ -158,7 +158,7 @@ function renderNavigation(filter = "") {
         `<a href="#${encodeURIComponent(page.slug)}" data-slug="${escapeHtml(page.slug)}">${escapeHtml(page.title)}</a>`
       ).join("")}
     </section>
-  `).join("") || '<p class="empty">Ничего не найдено</p>';
+  `).join("") || '<p class="empty">No pages found</p>';
   markActivePage();
 }
 
@@ -174,19 +174,19 @@ async function openPage() {
   const page = pages.find((item) => item.slug === requested) || pages[0];
   if (!page) return;
 
-  content.innerHTML = '<p class="loading">Загрузка страницы…</p>';
+  content.innerHTML = '<p class="loading">Loading page…</p>';
   markActivePage();
   try {
     const response = await fetch(`content/${page.path}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     content.innerHTML = renderMarkdown(await response.text());
-    document.title = `${page.title} — База знаний`;
+    document.title = `${page.title} — Knowledge Base`;
     content.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (error) {
     content.innerHTML = `
-      <h1>Страница недоступна</h1>
-      <p>Не удалось загрузить <code>${escapeHtml(page.path)}</code>.</p>
+      <h1>Page unavailable</h1>
+      <p>Could not load <code>${escapeHtml(page.path)}</code>.</p>
       <p class="error">${escapeHtml(error.message)}</p>
     `;
   }
@@ -200,7 +200,7 @@ async function initialize() {
     renderNavigation();
     await openPage();
   } catch (error) {
-    content.innerHTML = `<h1>Вики недоступна</h1><p class="error">${escapeHtml(error.message)}</p>`;
+    content.innerHTML = `<h1>Wiki unavailable</h1><p class="error">${escapeHtml(error.message)}</p>`;
   }
 }
 

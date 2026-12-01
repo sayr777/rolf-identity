@@ -1,15 +1,16 @@
 ---
-title: Карта сущностей Keycloak
+title: Keycloak Entity Map
 date: 2026-12-01
 tags: [keycloak, architecture, navigation]
 ---
 
-# Карта сущностей Keycloak
+# Keycloak Entity Map
 
-Keycloak хранит конфигурацию и состояние в иерархии. Верхняя граница изоляции —
-[[keycloak-realms|realm]]. Почти все остальные объекты принадлежат конкретному realm.
+Keycloak stores configuration and state in a hierarchy. The top-level isolation
+boundary is a [[keycloak-realms|realm]]. Almost every other object belongs to a
+specific realm.
 
-## Карта связей
+## Relationship Map
 
 ```text
 Realm
@@ -26,32 +27,32 @@ Realm
 └── Themes ── Login, Account, Admin, Email
 ```
 
-## Основные статьи
+## Main Articles
 
-- [[keycloak-realms]] — изоляция конфигурации и пользователей.
-- [[keycloak-users]] — цифровые личности и их профиль.
-- [[keycloak-groups]] — иерархическое объединение пользователей.
-- [[keycloak-roles]] — роли realm, клиентов и composite roles.
-- [[keycloak-clients]] — приложения и сервисы, доверяющие Keycloak.
-- [[keycloak-client-scopes-mappers]] — состав токенов и claims.
-- [[keycloak-identity-providers-federation]] — внешние IdP, LDAP и Kerberos.
-- [[keycloak-authentication-flows]] — этапы входа и required actions.
-- [[keycloak-sessions-tokens-credentials]] — состояние входа и секреты.
-- [[keycloak-authorization-services]] — ресурсы, политики и permissions.
-- [[keycloak-organizations]] — B2B-организации, участники и домены.
-- [[keycloak-events-audit]] — аудит входов и административных изменений.
-- [[keycloak-themes]] — оформление экранов и писем.
+- [[keycloak-realms]] — configuration and user isolation.
+- [[keycloak-users]] — digital identities and their profiles.
+- [[keycloak-groups]] — hierarchical user collections.
+- [[keycloak-roles]] — realm, client, and composite roles.
+- [[keycloak-clients]] — applications and services that trust Keycloak.
+- [[keycloak-client-scopes-mappers]] — token composition and claims.
+- [[keycloak-identity-providers-federation]] — external IdPs, LDAP, and Kerberos.
+- [[keycloak-authentication-flows]] — login stages and required actions.
+- [[keycloak-sessions-tokens-credentials]] — login state and secrets.
+- [[keycloak-authorization-services]] — resources, policies, and permissions.
+- [[keycloak-organizations]] — B2B organizations, members, and domains.
+- [[keycloak-events-audit]] — login and administrative auditing.
+- [[keycloak-themes]] — page and email presentation.
 
-## Realm стенда
+## Demo Realm
 
-В `auth-sandbox` клиент `web-client` запускает Authorization Code Flow с PKCE.
-Пользователь входит в Keycloak, получает роли и группы, а
-[[keycloak-client-scopes-mappers|protocol mapper]] добавляет группы в JWT.
-Backend проверяет подпись токена и вычисляет разрешения.
+In `auth-sandbox`, the `web-client` initiates Authorization Code Flow with PKCE.
+The user signs in to Keycloak and receives roles and groups, while a
+[[keycloak-client-scopes-mappers|protocol mapper]] adds groups to the JWT. The
+backend validates the token signature and calculates permissions.
 
-## Граница каталога
+## Catalog Boundary
 
-Каталог описывает публичные административные сущности Keycloak, а не внутренние
-таблицы базы данных, JPA-модели или объекты Infinispan. Внутреннее хранилище
-считается деталью реализации и не должно использоваться как API.
+This catalog describes Keycloak's public administrative entities, not internal
+database tables, JPA models, or Infinispan objects. Internal storage is an
+implementation detail and must not be used as an API.
 

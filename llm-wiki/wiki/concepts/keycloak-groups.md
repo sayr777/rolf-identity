@@ -1,55 +1,56 @@
 ---
-title: Группы в Keycloak
+title: Groups in Keycloak
 date: 2026-12-01
 tags: [keycloak, groups, hierarchy]
 ---
 
-# Группы в Keycloak
+# Groups in Keycloak
 
-**Group** — иерархическое объединение [[keycloak-users|пользователей]]. Группа
-помогает назначать общие роли и атрибуты не каждому пользователю отдельно.
+A **group** is a hierarchical collection of [[keycloak-users|users]]. Groups
+make it possible to assign shared roles and attributes without configuring each
+user separately.
 
-## Возможности
+## Capabilities
 
-- вложенные группы и полный путь, например `/teams/data`;
-- membership пользователя в одной или нескольких группах;
-- role mappings на уровне группы;
+- nested groups and full paths such as `/teams/data`;
+- membership in one or more groups;
+- role mappings at group level;
 - group attributes;
-- default groups для новых пользователей.
+- default groups for new users.
 
-## Группа не равна роли
+## A Group Is Not a Role
 
-| Группа | Роль |
+| Group | Role |
 |---|---|
-| Описывает принадлежность | Описывает полномочие |
-| Может иметь иерархию | Может быть composite |
-| Несет общие attributes | Попадает в effective roles |
-| Назначает роли участникам | Проверяется приложением |
+| Describes membership | Describes authority |
+| Can be hierarchical | Can be composite |
+| Carries shared attributes | Appears in effective roles |
+| Assigns roles to members | Is evaluated by applications |
 
-Практичный шаблон: группы описывают оргструктуру, а [[keycloak-roles|роли]] —
-разрешенные действия.
+A practical pattern is to use groups for organizational structure and
+[[keycloak-roles|roles]] for permitted actions.
 
-## Наследование
+## Inheritance
 
-Пользователь наследует role mappings группы. Вложенность групп не следует
-автоматически трактовать как бизнес-иерархию без проверки effective roles.
-Поведение атрибутов и наследования нужно тестировать для используемой версии.
+A user inherits group role mappings. Group nesting should not automatically be
+treated as a business hierarchy without checking effective roles. Attribute and
+inheritance behavior should be tested for the deployed Keycloak version.
 
-## Claims в токене
+## Token Claims
 
-Группы добавляются в JWT через
-[[keycloak-client-scopes-mappers|protocol mapper]]. Можно передавать полный путь
-или только имя. Полный путь предотвращает неоднозначность одинаковых имен.
+Groups are added to JWTs through a
+[[keycloak-client-scopes-mappers|protocol mapper]]. A mapper can emit either
+the full path or only the name. Full paths avoid ambiguity between equal names.
 
-## В стенде
+## In This Demo
 
 - `/teams/platform`;
 - `/teams/data`;
 - `/teams/operations`;
 - `/external/demo`.
 
-Backend использует группы вместе с ролями: `/teams/data` дает
-`reports:read`, а `/teams/operations` — `operations:execute`.
+The backend combines groups and roles: `/teams/data` grants `reports:read`,
+while `/teams/operations` grants `operations:execute`.
 
-**Документация:** [Groups](https://www.keycloak.org/docs/latest/server_admin/#proc-managing-groups_server_administration_guide)
+**Documentation:** [Groups](https://www.keycloak.org/docs/latest/server_admin/#proc-managing-groups_server_administration_guide)
 

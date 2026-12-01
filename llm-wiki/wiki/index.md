@@ -39,20 +39,20 @@ Catalog of all pages in the wiki. Updated on every ingest.
 
 ## Keycloak
 
-- [[keycloak-entity-map]] — карта сущностей и их связей
-- [[keycloak-realms]] — realms и границы изоляции
-- [[keycloak-users]] — пользователи, профиль и lifecycle
-- [[keycloak-groups]] — группы, membership и иерархия
-- [[keycloak-roles]] — realm, client и composite roles
-- [[keycloak-clients]] — OIDC/SAML приложения и сервисы
-- [[keycloak-client-scopes-mappers]] — client scopes, mappers и claims
-- [[keycloak-identity-providers-federation]] — identity brokering, LDAP и Kerberos
-- [[keycloak-authentication-flows]] — flows, executions и required actions
-- [[keycloak-sessions-tokens-credentials]] — credentials, sessions и tokens
-- [[keycloak-authorization-services]] — resources, scopes, policies и permissions
-- [[keycloak-organizations]] — B2B organizations, members и domains
-- [[keycloak-events-audit]] — user/admin events и аудит
-- [[keycloak-themes]] — темы Login, Account, Admin и Email
+- [[keycloak-entity-map]] — entity map and relationships
+- [[keycloak-realms]] — realms and isolation boundaries
+- [[keycloak-users]] — users, profiles, and lifecycle
+- [[keycloak-groups]] — groups, membership, and hierarchy
+- [[keycloak-roles]] — realm, client, and composite roles
+- [[keycloak-clients]] — OIDC/SAML applications and services
+- [[keycloak-client-scopes-mappers]] — client scopes, mappers, and claims
+- [[keycloak-identity-providers-federation]] — identity brokering, LDAP, and Kerberos
+- [[keycloak-authentication-flows]] — flows, executions, and required actions
+- [[keycloak-sessions-tokens-credentials]] — credentials, sessions, and tokens
+- [[keycloak-authorization-services]] — resources, scopes, policies, and permissions
+- [[keycloak-organizations]] — B2B organizations, members, and domains
+- [[keycloak-events-audit]] — user/admin events and auditing
+- [[keycloak-themes]] — Login, Account, Admin, and Email themes
 
 ## Analyses
 

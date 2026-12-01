@@ -1,61 +1,61 @@
 ---
-title: Пользователи в Keycloak
+title: Users in Keycloak
 date: 2026-12-01
 tags: [keycloak, users, identity]
 ---
 
-# Пользователи в Keycloak
+# Users in Keycloak
 
-**User** — цифровая личность внутри [[keycloak-realms|realm]]. Пользователь
-может быть локальным, импортированным из внешнего каталога или связанным с
-внешним identity provider.
+A **user** is a digital identity inside a [[keycloak-realms|realm]]. A user can
+be local, imported from an external directory, or linked to an external
+identity provider.
 
-## Состав пользователя
+## User Data
 
-- стабильный внутренний `id`;
-- `username`, имя, фамилия, email и статус email verification;
-- произвольные attributes;
-- membership в [[keycloak-groups|группах]];
-- role mappings из [[keycloak-roles|ролей]];
-- credentials и required actions;
+- a stable internal `id`;
+- `username`, first name, last name, email, and email verification status;
+- custom attributes;
+- membership in [[keycloak-groups|groups]];
+- role mappings from [[keycloak-roles|roles]];
+- credentials and required actions;
 - federated identities;
-- активные [[keycloak-sessions-tokens-credentials|сессии]].
+- active [[keycloak-sessions-tokens-credentials|sessions]].
 
-## Credentials и профиль
+## Credentials and Profile
 
-Пароль, OTP и WebAuthn credential не являются обычными атрибутами профиля.
-Они хранятся и управляются отдельно. Приложение не должно получать пароль:
-форму обрабатывает Keycloak.
+Passwords, OTP, and WebAuthn credentials are not ordinary profile attributes.
+They are stored and managed separately. An application must not receive the
+password; Keycloak processes the form.
 
-User Profile определяет схему атрибутов, обязательность, валидацию и право
-пользователя или администратора на чтение и изменение.
+User Profile defines the attribute schema, required fields, validation, and
+whether users or administrators may read and edit each field.
 
-## Назначение доступа
+## Access Assignment
 
-Пользователь получает роли:
+A user receives roles:
 
-1. напрямую;
-2. через группу;
-3. через composite role;
-4. через default roles нового пользователя.
+1. directly;
+2. through a group;
+3. through a composite role;
+4. through default roles for new users.
 
-Эффективные роли могут отличаться от прямых role mappings.
+Effective roles can differ from direct role mappings.
 
-## Жизненный цикл
+## Lifecycle
 
-1. создание или первый вход через IdP;
-2. заполнение профиля и required actions;
-3. назначение групп и ролей;
-4. вход и создание сессии;
-5. блокировка, disable или удаление.
+1. creation or first login through an IdP;
+2. profile completion and required actions;
+3. group and role assignment;
+4. login and session creation;
+5. lockout, disabling, or deletion.
 
-Удаление пользователя разрывает его сессии и назначения. Для временного запрета
-обычно безопаснее сначала отключить учетную запись.
+Deleting a user terminates their sessions and assignments. For temporary
+access suspension, disabling the account first is usually safer.
 
-## В стенде
+## In This Demo
 
-`demo-user`, `demo-admin`, `demo-manager`, `demo-analyst` и `demo-operator`
-демонстрируют разные роли и группы. Их пароль предназначен только для localhost.
+`demo-user`, `demo-admin`, `demo-manager`, `demo-analyst`, and `demo-operator`
+demonstrate different roles and groups. Their password is for localhost only.
 
-**Документация:** [Managing users](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-users_server_administration_guide)
+**Documentation:** [Managing users](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-users_server_administration_guide)
 

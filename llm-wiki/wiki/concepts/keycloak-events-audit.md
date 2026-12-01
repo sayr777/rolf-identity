@@ -1,59 +1,59 @@
 ---
-title: События и аудит в Keycloak
+title: Events and Auditing in Keycloak
 date: 2026-12-01
 tags: [keycloak, events, audit, observability]
 ---
 
-# События и аудит в Keycloak
+# Events and Auditing in Keycloak
 
-Keycloak различает пользовательские события и административные события.
+Keycloak distinguishes user events from administrative events.
 
-## User events
+## User Events
 
-Примеры:
+Examples:
 
-- login, login error и logout;
-- register;
-- code-to-token и refresh token;
-- reset password;
-- update profile;
+- login, login error, and logout;
+- registration;
+- code-to-token and refresh token;
+- password reset;
+- profile update;
 - identity provider login/link;
-- credential и consent operations.
+- credential and consent operations.
 
-Событие может содержать realm, client, user, IP, session и details. Пароли и
-секреты не должны попадать в журнал.
+An event can include realm, client, user, IP, session, and details. Passwords
+and secrets must not be written to the log.
 
-## Admin events
+## Admin Events
 
-Фиксируют действия через Admin Console или Admin REST API:
+These record operations through the Admin Console or Admin REST API:
 
-- кто выполнил операцию;
-- resource type и path;
-- create/update/delete/action;
-- representation объекта, если ее запись включена.
+- the actor;
+- resource type and path;
+- create, update, delete, or action;
+- the object representation when representation logging is enabled.
 
-Representation может содержать чувствительную конфигурацию, поэтому доступ и
-retention должны быть ограничены.
+Representations can contain sensitive configuration, so access and retention
+must be restricted.
 
-## Event listener
+## Event Listeners
 
-Event Listener SPI отправляет события в журнал, SIEM, очередь или собственный
-обработчик. Встроенный `jboss-logging` пишет события в server log.
+The Event Listener SPI sends events to logs, a SIEM, a queue, or a custom
+handler. The built-in `jboss-logging` listener writes events to the server log.
 
-## Что аудит не заменяет
+## What Auditing Does Not Replace
 
-- бизнес-аудит backend-приложения;
-- инфраструктурные логи reverse proxy;
-- метрики и traces;
-- контроль целостности и retention.
+- application business auditing;
+- reverse proxy infrastructure logs;
+- metrics and traces;
+- integrity control and retention policy.
 
-## Практика
+## Recommended Practice
 
-- Включить login errors и admin events.
-- Синхронизировать время.
-- Определить срок хранения и доступ.
-- Не логировать access/refresh tokens.
-- Коррелировать по session/user/client ID, избегая лишних персональных данных.
+- Enable login errors and admin events.
+- Synchronize system time.
+- Define retention and access rules.
+- Never log access or refresh tokens.
+- Correlate by session/user/client ID while minimizing personal data.
 
-**Документация:** [Configuring auditing to track events](https://www.keycloak.org/docs/latest/server_admin/#configuring-auditing-to-track-events)
+**Documentation:** [Configuring auditing to track events](https://www.keycloak.org/docs/latest/server_admin/#configuring-auditing-to-track-events)
 
