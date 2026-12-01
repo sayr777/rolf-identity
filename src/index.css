@@ -790,7 +790,9 @@
   }
 
   .auth-area > header {
-    min-height: 64px;
+    min-height: calc(72px + env(safe-area-inset-top, 0px));
+    padding-top: max(10px, env(safe-area-inset-top, 0px));
+    padding-bottom: 4px;
   }
 
   .mobile-brand .brand-mark {
