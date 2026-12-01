@@ -150,7 +150,10 @@ export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [twoFactorStep, setTwoFactorStep] = useState<"phone" | "code">("phone");
-  const [phoneNumber, setPhoneNumber] = useState("+7 999 123-45-67");
+  const [phoneNumber, setPhoneNumber] = useState(() => {
+    return window.localStorage.getItem("rolf-identity-phone") || "+7 999 123-45-67";
+  });
+  const [phoneError, setPhoneError] = useState("");
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
   const [biometricConsent, setBiometricConsent] = useState(true);
@@ -174,6 +177,14 @@ export default function App() {
   };
 
   const requestPushCode = () => {
+    const digits = phoneNumber.replace(/\D/g, "");
+    if (!/^[78]\d{10}$/.test(digits)) {
+      setPhoneError("Введите корректный номер телефона в формате +7 999 123-45-67");
+      return;
+    }
+
+    setPhoneError("");
+    window.localStorage.setItem("rolf-identity-phone", phoneNumber);
     setProcessing(true);
     setStatusText("Отправляем push-уведомление…");
     window.setTimeout(() => {
@@ -184,6 +195,14 @@ export default function App() {
   };
 
   const switchMethod = (id: MethodId) => {
+    if (id === "otp" && activeMethod !== "otp") {
+      setTwoFactorStep("phone");
+      setOtp(["", "", "", "", "", ""]);
+      setPhoneError("");
+      setPhoneNumber(
+        window.localStorage.getItem("rolf-identity-phone") || "+7 999 123-45-67",
+      );
+    }
     setActiveMethod(id);
     setStatusText("");
     setProcessing(false);
@@ -294,11 +313,21 @@ export default function App() {
                 type="tel"
                 inputMode="tel"
                 value={phoneNumber}
-                onChange={(event) => setPhoneNumber(event.target.value)}
+                onChange={(event) => {
+                  setPhoneNumber(event.target.value);
+                  if (phoneError) setPhoneError("");
+                }}
                 placeholder="+7 000 000-00-00"
                 autoComplete="tel"
+                aria-invalid={Boolean(phoneError)}
+                aria-describedby={phoneError ? "phone-error" : undefined}
               />
             </label>
+            {phoneError && (
+              <p id="phone-error" className="phone-error" role="alert">
+                {phoneError}
+              </p>
+            )}
             <p className="mt-3 mb-6 text-xs leading-5 text-slate-500">
               Этот номер сохранён в профиле. На него будет отправлено push-уведомление с кодом.
             </p>

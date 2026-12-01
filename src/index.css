@@ -362,6 +362,20 @@
   box-shadow: 0 0 0 3px rgba(220,44,57,.1);
 }
 
+.field-label input[aria-invalid="true"] {
+  border-color: #cf202e;
+  background: #fff8f8;
+  box-shadow: 0 0 0 3px rgba(207,32,46,.08);
+}
+
+.phone-error {
+  margin-top: 7px;
+  color: #b51724;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .eye-button {
   position: absolute;
   top: 50%;
