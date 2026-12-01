@@ -1,6 +1,6 @@
 ---
 title: LLM Wiki Index
-date: 2026-11-30
+date: 2026-12-01
 tags: [index, navigation]
 ---
 
@@ -36,6 +36,23 @@ Catalog of all pages in the wiki. Updated on every ingest.
 - [[entity-andrej-karpathy]] — Andrej Karpathy, AI researcher
 - [[entity-obsidian]] — Obsidian note-taking application
 - [[entity-keycloak]] — Open source Identity and Access Management
+
+## Keycloak
+
+- [[keycloak-entity-map]] — карта сущностей и их связей
+- [[keycloak-realms]] — realms и границы изоляции
+- [[keycloak-users]] — пользователи, профиль и lifecycle
+- [[keycloak-groups]] — группы, membership и иерархия
+- [[keycloak-roles]] — realm, client и composite roles
+- [[keycloak-clients]] — OIDC/SAML приложения и сервисы
+- [[keycloak-client-scopes-mappers]] — client scopes, mappers и claims
+- [[keycloak-identity-providers-federation]] — identity brokering, LDAP и Kerberos
+- [[keycloak-authentication-flows]] — flows, executions и required actions
+- [[keycloak-sessions-tokens-credentials]] — credentials, sessions и tokens
+- [[keycloak-authorization-services]] — resources, scopes, policies и permissions
+- [[keycloak-organizations]] — B2B organizations, members и domains
+- [[keycloak-events-audit]] — user/admin events и аудит
+- [[keycloak-themes]] — темы Login, Account, Admin и Email
 
 ## Analyses
 
