@@ -256,6 +256,16 @@ export default function App() {
     if (activeMethod === "otp") {
       return (
         <div>
+          <label className="field-label mb-4">
+            <span>Номер телефона</span>
+            <input
+              type="tel"
+              inputMode="tel"
+              defaultValue="+7 999 123-45-67"
+              placeholder="+7 000 000-00-00"
+              autoComplete="tel"
+            />
+          </label>
           <div className="method-visual">
             <div className="phone-icon"><Icon name="otp" size={28} /></div>
             <div>
