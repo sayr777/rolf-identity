@@ -299,13 +299,6 @@ export default function App() {
               requestPushCode();
             }}
           >
-            <div className="method-visual mb-5">
-              <div className="phone-icon"><Icon name="otp" size={28} /></div>
-              <div>
-                <p className="text-sm font-semibold text-slate-800">Мобильный 2FA</p>
-                <p className="mt-1 text-xs text-slate-500">Подтвердите сохранённый номер</p>
-              </div>
-            </div>
             <label className="field-label">
               <span>Номер телефона</span>
               <input
