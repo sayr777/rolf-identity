@@ -14,13 +14,13 @@ type IconName =
   | "logout"
   | "shield";
 
-const methods: { id: MethodId; label: string; description: string }[] = [
-  { id: "password", label: "Логин и пароль", description: "Классический вход" },
-  { id: "qr", label: "QR-код", description: "USB / Bluetooth сканер" },
-  { id: "otp", label: "Мобильный 2FA", description: "Одноразовый код" },
-  { id: "face", label: "Face ID", description: "Web и Mobile" },
-  { id: "fingerprint", label: "Отпечаток", description: "Мобильное устройство" },
-  { id: "nfc", label: "NFC-ключ", description: "Аппаратный ключ" },
+const methods: { id: MethodId; label: string; mobileLabel: string; description: string }[] = [
+  { id: "password", label: "Логин и пароль", mobileLabel: "Пароль", description: "Классический вход" },
+  { id: "qr", label: "QR-код", mobileLabel: "QR-код", description: "USB / Bluetooth сканер" },
+  { id: "otp", label: "Мобильный 2FA", mobileLabel: "2FA", description: "Одноразовый код" },
+  { id: "face", label: "Face ID", mobileLabel: "Face ID", description: "Web и Mobile" },
+  { id: "fingerprint", label: "Отпечаток", mobileLabel: "Отпечаток", description: "Мобильное устройство" },
+  { id: "nfc", label: "NFC-ключ", mobileLabel: "NFC", description: "Аппаратный ключ" },
 ];
 
 const iconPaths: Record<IconName, React.ReactNode> = {
@@ -408,6 +408,7 @@ export default function App() {
               >
                 <span className="method-icon"><Icon name={method.id} size={19} /></span>
                 <span className="method-label"><strong>{method.label}</strong><small>{method.description}</small></span>
+                <span className="mobile-method-label">{method.mobileLabel}</span>
                 <Icon name="chevron" size={15} />
               </button>
             ))}

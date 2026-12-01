@@ -282,6 +282,7 @@
 .method-label small { margin-top: 2px; color: #a1a6b0; font-size: 9px; }
 .active .method-label strong { color: #a91622; }
 .active .method-label small { color: #b9767c; }
+.mobile-method-label { display: none; }
 
 .auth-card {
   align-self: center;
@@ -784,15 +785,209 @@
 }
 
 @media (max-width: 700px) {
-  .auth-area > header { min-height: 70px; }
+  .auth-area {
+    padding: 0 16px;
+  }
+
+  .auth-area > header {
+    min-height: 64px;
+  }
+
+  .mobile-brand .brand-mark {
+    width: 29px;
+    height: 29px;
+  }
+
+  .mobile-brand p:first-of-type {
+    font-size: 13px;
+  }
+
+  .mobile-brand p:last-of-type {
+    font-size: 7px;
+  }
+
+  .demo-status {
+    max-width: 125px;
+    justify-content: flex-end;
+    text-align: right;
+    font-size: 7px;
+    line-height: 1.35;
+  }
+
   .help-button { display: none; }
-  .auth-layout { display: block; padding: 24px 0; }
-  .method-nav { display: flex; gap: 7px; overflow-x: auto; margin: 0 -25px 18px; padding: 0 25px 5px; scrollbar-width: none; }
+
+  .auth-layout {
+    display: block;
+    padding: 18px 0 24px;
+  }
+
+  .method-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
   .method-nav > p { display: none; }
-  .method-nav button { width: auto; min-width: 44px; grid-template-columns: 36px; margin: 0; padding: 4px; }
-  .method-nav button > svg, .method-label { display: none; }
-  .auth-card { max-width: 480px; margin: 0 auto; }
-  .card-content { min-height: 300px; padding: 24px 20px; }
-  .otp-input { width: 36px; height: 44px; }
-  .auth-area > footer { flex-direction: column; justify-content: center; gap: 7px; padding: 14px 0; }
+
+  .method-nav button {
+    display: flex;
+    width: 100%;
+    min-height: 58px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .method-nav button > svg,
+  .method-label {
+    display: none;
+  }
+
+  .method-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+  }
+
+  .method-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .mobile-method-label {
+    display: block;
+    color: #5f6470;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .active .mobile-method-label {
+    color: #a91622;
+  }
+
+  .auth-card {
+    max-width: 480px;
+    margin: 0 auto;
+    border-radius: 16px;
+  }
+
+  .card-heading {
+    gap: 11px;
+    padding: 17px 18px;
+  }
+
+  .heading-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+  }
+
+  .card-heading h2 {
+    font-size: 15px;
+  }
+
+  .card-content {
+    min-height: 0;
+    padding: 20px 18px;
+  }
+
+  .field-label input,
+  .primary-button,
+  .secondary-button {
+    height: 48px;
+  }
+
+  .scanner-scene {
+    gap: 18px;
+    padding: 12px 14px;
+  }
+
+  .qr-grid {
+    width: 94px;
+    height: 94px;
+  }
+
+  .otp-input {
+    width: 36px;
+    height: 46px;
+  }
+
+  .face-frame {
+    width: 135px;
+    height: 140px;
+  }
+
+  .fingerprint-sensor {
+    width: 118px;
+    height: 118px;
+  }
+
+  .biometric-consent {
+    padding: 11px;
+    font-size: 9px;
+  }
+
+  .process-status {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+
+  .auth-area > footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 14px 0;
+  }
+
+  .success-page {
+    padding: 16px;
+  }
+
+  .success-card {
+    border-radius: 20px;
+    padding: 30px 22px;
+  }
+
+  .success-card h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 370px) {
+  .auth-area {
+    padding: 0 12px;
+  }
+
+  .method-nav {
+    gap: 5px;
+  }
+
+  .method-nav button {
+    min-height: 54px;
+  }
+
+  .card-content {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .otp-input {
+    width: 32px;
+    height: 43px;
+  }
+
+  .scanner-scene {
+    gap: 10px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .scanner-device {
+    transform: scale(.9) rotate(-8deg);
+  }
 }
