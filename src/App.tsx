@@ -407,7 +407,7 @@ export default function App() {
           <div className="session-info">
             <div><span>Realm</span><strong>rolf-identity-demo</strong></div>
             <div><span>Протокол</span><strong>OpenID Connect</strong></div>
-            <div><span>Роль</span><strong>Employee</strong></div>
+            <div><span>Роль</span><strong>ПК НА на ДЦ Вешки</strong></div>
           </div>
           <button className="primary-button" onClick={() => setAuthenticated(false)}>
             <Icon name="logout" size={18} /> Завершить демо-сессию
