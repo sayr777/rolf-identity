@@ -402,7 +402,7 @@ export default function App() {
         <div className="success-card">
           <div className="success-icon"><Icon name="check" size={28} /></div>
           <div className="status-pill"><span /> Сессия активна</div>
-          <h1>Добро пожаловать,<br />Алекс Морган</h1>
+          <h1>Добро пожаловать,<br />Рольф Рольфович</h1>
           <p>Аутентификация успешно выполнена через <strong>{active.label}</strong>. Токен Keycloak получен.</p>
           <div className="session-info">
             <div><span>Realm</span><strong>rolf-identity-demo</strong></div>
