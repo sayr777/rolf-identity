@@ -1,0 +1,19 @@
+[
+  {"slug":"index","title":"Главная","path":"index.md","section":"Основное"},
+  {"slug":"overview","title":"Обзор LLM Wiki","path":"overview.md","section":"Основное"},
+  {"slug":"conventions","title":"Соглашения","path":"conventions.md","section":"Основное"},
+  {"slug":"concept-rbac","title":"RBAC","path":"concepts/concept-rbac.md","section":"Модели доступа"},
+  {"slug":"concept-abac","title":"ABAC","path":"concepts/concept-abac.md","section":"Модели доступа"},
+  {"slug":"concept-rebac","title":"ReBAC","path":"concepts/concept-rebac.md","section":"Модели доступа"},
+  {"slug":"concept-dac","title":"DAC","path":"concepts/concept-dac.md","section":"Модели доступа"},
+  {"slug":"concept-mac","title":"MAC","path":"concepts/concept-mac.md","section":"Модели доступа"},
+  {"slug":"access-control-comparison","title":"Сравнение моделей","path":"analyses/access-control-comparison.md","section":"Аналитика"},
+  {"slug":"access-control-evolution","title":"Эволюция моделей","path":"analyses/access-control-evolution.md","section":"Аналитика"},
+  {"slug":"analysis-rag-vs-wiki","title":"RAG и LLM Wiki","path":"analyses/analysis-rag-vs-wiki.md","section":"Аналитика"},
+  {"slug":"entity-keycloak","title":"Keycloak","path":"entities/entity-keycloak.md","section":"Сущности"},
+  {"slug":"entity-obsidian","title":"Obsidian","path":"entities/entity-obsidian.md","section":"Сущности"},
+  {"slug":"entity-andrej-karpathy","title":"Andrej Karpathy","path":"entities/entity-andrej-karpathy.md","section":"Сущности"},
+  {"slug":"source-llm-wiki-karpathy","title":"Источник: LLM Wiki","path":"sources/source-llm-wiki-karpathy.md","section":"Источники"},
+  {"slug":"source-backlog-access-control","title":"Очередь источников","path":"source-backlog-access-control.md","section":"Источники"},
+  {"slug":"log","title":"Журнал изменений","path":"log.md","section":"Служебное"}
+]

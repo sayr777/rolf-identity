@@ -19,8 +19,9 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
     },
     plugins: [
-react(),
+      react(),
       tailwindcss(),
+      wikiContentPlugin(),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),
@@ -41,6 +42,9 @@ react(),
       watch: {
         ignored: ['**/.figma/**'],
       },
+      proxy: {
+        '/api': 'http://localhost:3001',
+      },
     },
     preview: {
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
@@ -48,6 +52,41 @@ react(),
     },
   }
 })
+
+function wikiContentPlugin(): Plugin {
+  const wikiRoot = path.resolve(__dirname, 'llm-wiki/wiki')
+
+  function filesIn(directory: string): string[] {
+    return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+      const file = path.join(directory, entry.name)
+      return entry.isDirectory() ? filesIn(file) : [file]
+    })
+  }
+
+  return {
+    name: 'wiki-content',
+    configureServer(server) {
+      server.middlewares.use('/wiki/content/', (request, response, next) => {
+        const relative = decodeURIComponent((request.url || '').split('?')[0]).replace(/^\/+/, '')
+        const file = path.resolve(wikiRoot, relative)
+        if (!file.startsWith(`${wikiRoot}${path.sep}`) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+          return next()
+        }
+        response.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+        response.end(fs.readFileSync(file))
+      })
+    },
+    generateBundle() {
+      for (const file of filesIn(wikiRoot)) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `wiki/content/${path.relative(wikiRoot, file).split(path.sep).join('/')}`,
+          source: fs.readFileSync(file),
+        })
+      }
+    },
+  }
+}
 
 type FigmaSiteConfiguration = {
   title?: string
