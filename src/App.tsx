@@ -153,6 +153,7 @@ export default function App() {
   const [scannerCode, setScannerCode] = useState("");
   const [biometricConsent, setBiometricConsent] = useState(true);
   const [nfcMode, setNfcMode] = useState<"web" | "mobile">("web");
+  const [showPasswordHelp, setShowPasswordHelp] = useState(false);
 
   const active = methods.find((method) => method.id === activeMethod)!;
 
@@ -208,7 +209,11 @@ export default function App() {
               <input type="checkbox" defaultChecked className="accent-red-600" />
               Запомнить меня
             </label>
-            <button type="button" className="font-medium text-red-700 hover:text-red-900">
+            <button
+              type="button"
+              className="font-medium text-red-700 hover:text-red-900"
+              onClick={() => setShowPasswordHelp(true)}
+            >
               Забыли пароль?
             </button>
           </div>
@@ -488,6 +493,45 @@ export default function App() {
           <div><button>Конфиденциальность</button><button>Безопасность</button></div>
         </footer>
       </section>
+
+      {showPasswordHelp && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShowPasswordHelp(false);
+          }}
+        >
+          <section
+            className="support-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="password-help-title"
+          >
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setShowPasswordHelp(false)}
+              aria-label="Закрыть"
+            >
+              <Icon name="close" size={20} />
+            </button>
+            <div className="modal-icon"><Icon name="help" size={25} /></div>
+            <h2 id="password-help-title">Восстановление пароля</h2>
+            <p>
+              Обратитесь к администратору системы по адресу{" "}
+              <a href="mailto:sd@rolf.ru">sd@rolf.ru</a>
+            </p>
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => setShowPasswordHelp(false)}
+            >
+              Понятно
+            </button>
+          </section>
+        </div>
+      )}
     </main>
   );
 }
