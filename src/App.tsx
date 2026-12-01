@@ -149,6 +149,8 @@ export default function App() {
   const [processing, setProcessing] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [twoFactorStep, setTwoFactorStep] = useState<"phone" | "code">("phone");
+  const [phoneNumber, setPhoneNumber] = useState("+7 999 123-45-67");
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
   const [biometricConsent, setBiometricConsent] = useState(true);
@@ -169,6 +171,16 @@ export default function App() {
   const handleLogin = (event: FormEvent) => {
     event.preventDefault();
     authenticate();
+  };
+
+  const requestPushCode = () => {
+    setProcessing(true);
+    setStatusText("Отправляем push-уведомление…");
+    window.setTimeout(() => {
+      setProcessing(false);
+      setTwoFactorStep("code");
+      setStatusText("Push-уведомление отправлено");
+    }, 700);
   };
 
   const switchMethod = (id: MethodId) => {
@@ -260,24 +272,56 @@ export default function App() {
     }
 
     if (activeMethod === "otp") {
+      if (twoFactorStep === "phone") {
+        return (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              requestPushCode();
+            }}
+          >
+            <div className="method-visual mb-5">
+              <div className="phone-icon"><Icon name="otp" size={28} /></div>
+              <div>
+                <p className="text-sm font-semibold text-slate-800">Мобильный 2FA</p>
+                <p className="mt-1 text-xs text-slate-500">Подтвердите сохранённый номер</p>
+              </div>
+            </div>
+            <label className="field-label">
+              <span>Номер телефона</span>
+              <input
+                required
+                type="tel"
+                inputMode="tel"
+                value={phoneNumber}
+                onChange={(event) => setPhoneNumber(event.target.value)}
+                placeholder="+7 000 000-00-00"
+                autoComplete="tel"
+              />
+            </label>
+            <p className="mt-3 mb-6 text-xs leading-5 text-slate-500">
+              Этот номер сохранён в профиле. На него будет отправлено push-уведомление с кодом.
+            </p>
+            <button type="submit" className="primary-button" disabled={processing}>
+              {processing ? "Отправляем…" : "Получить код в push"}
+              {!processing && <Icon name="arrow" size={17} />}
+            </button>
+          </form>
+        );
+      }
+
       return (
         <div>
-          <label className="field-label mb-4">
-            <span>Номер телефона</span>
-            <input
-              type="tel"
-              inputMode="tel"
-              defaultValue="+7 999 123-45-67"
-              placeholder="+7 000 000-00-00"
-              autoComplete="tel"
-            />
-          </label>
           <div className="method-visual">
             <div className="phone-icon"><Icon name="otp" size={28} /></div>
             <div>
               <p className="text-sm font-semibold text-slate-800">Подтвердите вход</p>
-              <p className="mt-1 text-xs text-slate-500">Код отправлен в РОЛЬФ Идентити</p>
+              <p className="mt-1 text-xs text-slate-500">Код отправлен в push на {phoneNumber}</p>
             </div>
+          </div>
+          <div className="mt-5 text-center">
+            <p className="text-xs font-semibold text-slate-700">Введите шестизначный код</p>
+            <p className="mt-1 text-[11px] text-slate-500">Код указан в push-уведомлении РОЛЬФ Идентити</p>
           </div>
           <div className="my-6 flex justify-center gap-2">
             {otp.map((digit, index) => (
@@ -296,8 +340,23 @@ export default function App() {
               />
             ))}
           </div>
-          <button className="primary-button" onClick={() => authenticate("Проверяем одноразовый код…")}>
+          <button
+            className="primary-button"
+            disabled={otp.some((digit) => !digit) || processing}
+            onClick={() => authenticate("Проверяем одноразовый код…")}
+          >
             Подтвердить код <Icon name="arrow" size={17} />
+          </button>
+          <button
+            type="button"
+            className="mx-auto mt-4 block text-xs font-semibold text-red-700 hover:text-red-900"
+            onClick={() => {
+              setTwoFactorStep("phone");
+              setOtp(["", "", "", "", "", ""]);
+              setStatusText("");
+            }}
+          >
+            Изменить номер телефона
           </button>
         </div>
       );
