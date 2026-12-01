@@ -280,7 +280,7 @@
   display: block;
 }
 
-.method-label strong { color: #3a4050; font-size: 13px; font-weight: 700; }
+.method-label strong { color: #3a4050; font-size: 15px; font-weight: 700; }
 .method-label small { margin-top: 3px; color: #9298a5; font-size: 10px; }
 .active .method-label strong { color: #a91622; }
 .active .method-label small { color: #b9767c; }
@@ -337,8 +337,8 @@
 .field-label {
   display: block;
   color: #596071;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .field-label > span { display: block; margin-bottom: 8px; }
