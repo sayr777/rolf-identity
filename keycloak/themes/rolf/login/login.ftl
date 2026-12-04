@@ -117,7 +117,11 @@
 
       <footer class="page-footer">
         <span>© 2026 РОЛЬФ Идентити</span>
-        <span>Конфиденциальность &nbsp;&nbsp; Безопасность</span>
+        <span>
+          <a href="http://localhost:3000/?info=privacy">Конфиденциальность</a>
+          &nbsp;&nbsp;
+          <a href="http://localhost:3000/?info=security">Безопасность</a>
+        </span>
       </footer>
     </section>
   </main>

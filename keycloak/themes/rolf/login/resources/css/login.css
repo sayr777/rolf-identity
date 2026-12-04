@@ -176,6 +176,16 @@ a {
   color: #8990a1;
 }
 
+.page-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-footer a:hover {
+  color: #b01622;
+}
+
 .auth-area > header {
   border-bottom: 1px solid #e6e7eb;
 }

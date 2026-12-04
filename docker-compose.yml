@@ -7,6 +7,9 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:-change-me}
       KC_HTTP_RELATIVE_PATH: /auth
       KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KC_PROXY_HEADERS: none
       KC_HEALTH_ENABLED: "true"
       KC_METRICS_ENABLED: "true"
     command: start-dev --import-realm

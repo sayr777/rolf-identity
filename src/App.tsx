@@ -181,6 +181,13 @@ export default function App() {
   const active = methods.find((method) => method.id === activeMethod)!;
 
   useEffect(() => {
+    const info = new URLSearchParams(window.location.search).get("info");
+    if (info === "privacy" || info === "security") {
+      setInfoModal(info);
+    }
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
 
     if (!Auth.enabled) {
