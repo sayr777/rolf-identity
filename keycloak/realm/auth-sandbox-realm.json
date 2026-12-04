@@ -2,6 +2,7 @@
   "realm": "auth-sandbox",
   "enabled": true,
   "displayName": "Auth Sandbox",
+  "loginTheme": "rolf",
   "registrationAllowed": false,
   "resetPasswordAllowed": true,
   "rememberMe": true,

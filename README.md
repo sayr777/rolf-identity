@@ -26,6 +26,11 @@ docker compose up -d --build --wait
 - API health: <http://localhost:3000/api/health>;
 - Keycloak Admin Console: <http://localhost:8080/auth/admin/>.
 
+Администратор Keycloak задаётся переменными
+`KC_BOOTSTRAP_ADMIN_USERNAME` и `KC_BOOTSTRAP_ADMIN_PASSWORD` в `.env`.
+Демо-пользователи realm `auth-sandbox` не имеют доступа к административной
+консоли.
+
 Демонстрационный пользователь: `demo-user`, пароль: `demo-pass`.
 
 | Пользователь | Realm role | Group claim |
@@ -52,6 +57,10 @@ Browser :3000
 Пароль и коды TOTP вводятся только на странице Keycloak. SPA получает токены
 через Authorization Code Flow с PKCE. API независимо проверяет access token по
 JWKS Keycloak и вычисляет разрешения из ролей и групп.
+
+Экран логина Keycloak оформлен собственной темой `keycloak/themes/rolf`.
+Таким образом, форма совпадает с интерфейсом приложения, но логин и пароль
+обрабатываются только сервером идентификации.
 
 ## Локальная разработка
 

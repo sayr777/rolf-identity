@@ -43,3 +43,16 @@ tags: [log, operations]
 - Verified authoritative NIST and Google Research source locations
 - Added wiki/source-backlog-access-control.md
 - Left raw/ unchanged according to the immutable source-layer rule
+
+## [2026-12-01] ingest — Keycloak entity catalog
+- Added a map of public administrative entities and their relationships
+- Added articles about realms, users, groups, roles and clients
+- Added articles about scopes/mappers, identity providers and federation
+- Added articles about authentication flows, sessions, tokens and credentials
+- Added articles about Authorization Services, organizations, events and themes
+- Linked the catalog from the Keycloak entity page and wiki index
+
+## [2026-12-01] maintenance — English-only wiki
+- Translated the complete Keycloak entity catalog into English
+- Translated wiki navigation, search, loading, and error messages
+- Verified that no Cyrillic text remains in the wiki content or reader UI

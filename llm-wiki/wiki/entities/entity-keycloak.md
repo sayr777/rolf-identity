@@ -1,13 +1,13 @@
 ---
 title: Keycloak
-date: 2026-11-30
+date: 2026-12-01
 tags: [entity, iam, authentication]
 ---
 
 # Keycloak
 
 **Tags:** #iam #identity #authentication #open-source  
-**Related:** [[overview]]
+**Related:** [[keycloak-entity-map]], [[keycloak-realms]]
 
 ## Overview
 
@@ -20,6 +20,19 @@ Keycloak is an open source Identity and Access Management solution for modern ap
 - **User Federation** — integrate with existing directories
 - **Identity Brokering** — social login, SAML, OIDC
 - **Admin Console** — web-based administration
+
+## Entity Model
+
+The main administrative entities are mapped in [[keycloak-entity-map]]:
+
+- [[keycloak-realms]], [[keycloak-users]], [[keycloak-groups]];
+- [[keycloak-roles]], [[keycloak-clients]];
+- [[keycloak-client-scopes-mappers]];
+- [[keycloak-identity-providers-federation]];
+- [[keycloak-authentication-flows]];
+- [[keycloak-sessions-tokens-credentials]];
+- [[keycloak-authorization-services]];
+- [[keycloak-organizations]], [[keycloak-events-audit]], [[keycloak-themes]].
 
 ## Access Control Support
 
