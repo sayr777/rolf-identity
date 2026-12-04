@@ -23,3 +23,5 @@ __pycache__/
 # beside it.
 /.plugins/
 /.opencode-skills/
+access-portal/test-results/
+access-portal/playwright-report/
