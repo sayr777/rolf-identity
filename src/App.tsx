@@ -159,6 +159,7 @@ function QrCode() {
 export default function App() {
   const portalPath = `${import.meta.env.BASE_URL}portal`;
   const [activeMethod, setActiveMethod] = useState<MethodId>("password");
+  const [showPassword, setShowPassword] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [twoFactorStep, setTwoFactorStep] = useState<"phone" | "code">("phone");
@@ -299,8 +300,29 @@ export default function App() {
               autoComplete="username"
             />
           </label>
+          <label className="field-label">
+            <span>Пароль</span>
+            <div className="password-field">
+              <input
+                name="password"
+                required
+                type={showPassword ? "text" : "password"}
+                placeholder="Введите пароль"
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                className="eye-button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
+                aria-pressed={showPassword}
+              >
+                <Icon name="eye" size={18} />
+              </button>
+            </div>
+          </label>
           <p className="credential-note">
-            Пароль вводится только на защищённой странице Keycloak и не передаётся этому приложению.
+            В демо-режиме пароль не сохраняется. В рабочем контуре ввод выполняется на защищённой странице Keycloak.
           </p>
           <div className="flex items-center justify-between text-[13px]">
             <label className="flex cursor-pointer items-center gap-2 text-slate-500">

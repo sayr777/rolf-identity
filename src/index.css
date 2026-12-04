@@ -370,6 +370,14 @@
   box-shadow: 0 0 0 3px rgba(207,32,46,.08);
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 44px;
+}
+
 .phone-error {
   margin-top: 7px;
   color: #b51724;
