@@ -20,7 +20,7 @@ const Auth = {
       initialization = keycloak.init({
         checkLoginIframe: false,
         pkceMethod: "S256",
-        onLoad: "check-sso",
+        onLoad: "login-required",
       });
       keycloak.onTokenExpired = () => {
         void keycloak.updateToken(30);

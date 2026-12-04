@@ -294,7 +294,7 @@ export default function App() {
             <input
               name="username"
               required
-              defaultValue="demo-user"
+              defaultValue="user.demo"
               placeholder="name@company.com"
               autoComplete="username"
             />
@@ -550,7 +550,7 @@ export default function App() {
         <div className="success-card">
           <div className="status-spinner loading-spinner" />
           <h1>Проверяем сессию</h1>
-          <p>Подключаемся к Keycloak и backend API…</p>
+          <p>Перенаправляем на защищённую страницу Keycloak…</p>
         </div>
       </main>
     );
