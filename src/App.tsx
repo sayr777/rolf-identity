@@ -173,6 +173,7 @@ export default function App() {
   const [biometricConsent, setBiometricConsent] = useState(true);
   const [nfcMode, setNfcMode] = useState<"web" | "mobile">("web");
   const [showPasswordHelp, setShowPasswordHelp] = useState(false);
+  const [infoModal, setInfoModal] = useState<"privacy" | "security" | null>(null);
   const [portalOpen, setPortalOpen] = useState(() => window.location.pathname === portalPath);
 
   const active = methods.find((method) => method.id === activeMethod)!;
@@ -705,7 +706,10 @@ export default function App() {
 
         <footer>
           <span>© 2026 РОЛЬФ Идентити</span>
-          <div><button>Конфиденциальность</button><button>Безопасность</button></div>
+          <div>
+            <button onClick={() => setInfoModal("privacy")}>Конфиденциальность</button>
+            <button onClick={() => setInfoModal("security")}>Безопасность</button>
+          </div>
         </footer>
       </section>
 
@@ -747,7 +751,107 @@ export default function App() {
           </section>
         </div>
       )}
+
+      {infoModal && (
+        <InfoModal type={infoModal} onClose={() => setInfoModal(null)} />
+      )}
     </main>
+  );
+}
+
+function InfoModal({
+  type,
+  onClose,
+}: {
+  type: "privacy" | "security";
+  onClose: () => void;
+}) {
+  const isPrivacy = type === "privacy";
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className="support-modal legal-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${type}-modal-title`}
+      >
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Закрыть">
+          <Icon name="close" size={20} />
+        </button>
+        <div className="legal-modal-heading">
+          <div className="modal-icon"><Icon name={isPrivacy ? "lock" : "shield"} size={25} /></div>
+          <div>
+            <span>РОЛЬФ ИДЕНТИТИ</span>
+            <h2 id={`${type}-modal-title`}>
+              {isPrivacy ? "Конфиденциальность" : "Безопасность учётной записи"}
+            </h2>
+          </div>
+        </div>
+
+        {isPrivacy ? (
+          <div className="legal-modal-content">
+            <p>
+              Портал обрабатывает только данные, необходимые для аутентификации,
+              отображения профиля и управления доступами.
+            </p>
+            <div className="legal-points">
+              <article>
+                <strong>Какие данные используются</strong>
+                <span>Логин, ФИО, табельный номер, организационное назначение, роли и история заявок.</span>
+              </article>
+              <article>
+                <strong>Цель обработки</strong>
+                <span>Проверка личности, предоставление согласованных прав и ведение обязательного аудита.</span>
+              </article>
+              <article>
+                <strong>Защита данных</strong>
+                <span>Пароли, токены, биометрические шаблоны и секреты интеграций в портале не отображаются.</span>
+              </article>
+              <article>
+                <strong>Обращения</strong>
+                <span>По вопросам обработки данных обратитесь к администратору: <a href="mailto:sd@rolf.ru">sd@rolf.ru</a>.</span>
+              </article>
+            </div>
+          </div>
+        ) : (
+          <div className="legal-modal-content">
+            <p>
+              Доступ защищён Keycloak, многофакторной аутентификацией и проверкой
+              организационного контекста пользователя.
+            </p>
+            <div className="legal-points">
+              <article>
+                <strong>Не передавайте данные входа</strong>
+                <span>Никому не сообщайте пароль, одноразовый код, refresh token или данные аппаратного ключа.</span>
+              </article>
+              <article>
+                <strong>Проверяйте устройство</strong>
+                <span>Используйте только разрешённые корпоративные устройства и завершайте сессию после работы.</span>
+              </article>
+              <article>
+                <strong>Минимальные привилегии</strong>
+                <span>Запрашивайте только необходимые роли, область доступа и минимальный срок действия.</span>
+              </article>
+              <article>
+                <strong>Сообщите об инциденте</strong>
+                <span>При подозрительной активности завершите сессию и обратитесь в поддержку: <a href="mailto:sd@rolf.ru">sd@rolf.ru</a>.</span>
+              </article>
+            </div>
+          </div>
+        )}
+
+        <button type="button" className="primary-button" onClick={onClose}>
+          Понятно
+        </button>
+      </section>
+    </div>
   );
 }
 
