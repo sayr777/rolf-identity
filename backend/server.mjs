@@ -34,6 +34,9 @@ async function authenticate(request, response, next) {
     if (payload.azp !== clientId) {
       return response.status(403).json({ error: "Token client is not allowed" });
     }
+    if (payload.email && payload.email_verified !== true) {
+      return response.status(403).json({ error: "Corporate email is not verified" });
+    }
     request.identity = payload;
     return next();
   } catch (error) {
@@ -49,6 +52,7 @@ app.get("/api/me", authenticate, (request, response) => {
     username: claims.preferred_username,
     name: claims.name,
     email: claims.email,
+    emailVerified: claims.email_verified === true,
     roles: claims.realm_access?.roles || [],
     groups: claims.groups || [],
     permissions: permissionsForClaims(claims),

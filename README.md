@@ -43,6 +43,26 @@ docker compose up -d --build --wait
 
 Все пользователи используют локальный демонстрационный пароль `demo-pass`.
 
+### Верификация корпоративной почты
+
+Realm требует подтверждённый корпоративный email (`verifyEmail: true`).
+В demo-конфигурации адреса `@example.test` уже отмечены как подтверждённые,
+поэтому тестовые пользователи входят сразу.
+
+Для нового пользователя Keycloak отправляет письмо подтверждения только после
+настройки SMTP в Admin Console:
+
+1. открыть `Realm settings → Email`;
+2. указать SMTP host, port, sender и учётные данные;
+3. проверить отправку тестового письма;
+4. создать пользователя с корпоративным адресом;
+5. выполнить `Send verify email` или назначить required action `Verify email`;
+6. открыть ссылку из письма и повторить вход.
+
+Backend также отклоняет JWT с `email_verified != true`. Не отключайте эту
+проверку для production и не помечайте адрес подтверждённым вручную без
+доверенной проверки корпоративного домена.
+
 ## Отдельный портал управления доступами
 
 Портал реализован как независимый frontend в каталоге `access-portal/`.
@@ -70,6 +90,21 @@ pnpm dev
 
 HTTPS/LAN-ссылка для телефона, если настроены локальные сертификаты:
 <https://192.168.1.24/>.
+
+Ссылки локальных сервисов:
+
+- frontend: <http://localhost:3000>;
+- access portal: <http://localhost:3100>;
+- API health: <http://localhost:3000/api/health>;
+- Keycloak discovery:
+  <http://localhost:8080/auth/realms/auth-sandbox/.well-known/openid-configuration>;
+- Account Console:
+  <http://localhost:8080/auth/realms/auth-sandbox/account>;
+- Admin Console: <http://localhost:8080/auth/admin/>.
+
+Если порты `3000` или `8080` уже заняты другим экземпляром стенда, не запускайте
+второй compose поверх него. Используйте работающие ссылки либо остановите старый
+compose и выполните `docker compose up -d --build --wait` из корня репозитория.
 
 ### Demo credentials
 

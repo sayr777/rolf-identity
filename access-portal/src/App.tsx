@@ -130,7 +130,7 @@ function App() {
             <button className="icon-button" aria-label="Уведомления">♢<i /></button>
             <div className="profile">
               <div className="avatar">{roleInfo[role].initials}</div>
-              <div><b>{roleInfo[role].label}</b><span>demo-user · auth-sandbox</span></div>
+              <div><b>{roleInfo[role].label}</b><span>demo-user@example.test · auth-sandbox</span></div>
               <select value={role} onChange={(event) => selectRole(event.target.value as Role)} aria-label="Выбрать роль">
                 <option value="user">Пользователь</option>
                 <option value="approver">Согласующий</option>

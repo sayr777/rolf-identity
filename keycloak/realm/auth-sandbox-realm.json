@@ -8,6 +8,11 @@
   "rememberMe": true,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
+  "verifyEmail": true,
+  "attributes": {
+    "corporateEmailDomain": "example.test",
+    "corporateEmailRequired": "true"
+  },
   "bruteForceProtected": true,
   "failureFactor": 5,
   "waitIncrementSeconds": 60,

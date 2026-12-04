@@ -15,6 +15,16 @@ class IdentityDemoTests(unittest.TestCase):
         )
         self.assertEqual(realm["realm"], "auth-sandbox")
         self.assertEqual(realm["loginTheme"], "rolf")
+        self.assertEqual(realm["attributes"]["corporateEmailRequired"], "true")
+        self.assertEqual(realm["attributes"]["corporateEmailDomain"], "example.test")
+        self.assertTrue(realm["verifyEmail"])
+        self.assertTrue(
+            all(
+                user.get("email", "").endswith("@example.test")
+                and user.get("emailVerified") is True
+                for user in realm["users"]
+            )
+        )
         client = next(item for item in realm["clients"] if item["clientId"] == "web-client")
         self.assertTrue(client["publicClient"])
         self.assertTrue(client["standardFlowEnabled"])
@@ -38,7 +48,7 @@ class IdentityDemoTests(unittest.TestCase):
         self.assertIn('href="/wiki/"', app)
         self.assertIn('Auth.api<ApiProfile>("/api/me")', app)
         self.assertIn('pkceMethod: "S256"', auth)
-        self.assertIn('onLoad: "check-sso"', auth)
+        self.assertIn('onLoad: "login-required"', auth)
         self.assertNotIn('type="password"', app)
         self.assertIn("keycloak-js", package["dependencies"])
 
@@ -46,6 +56,8 @@ class IdentityDemoTests(unittest.TestCase):
         server = (ROOT / "backend/server.mjs").read_text(encoding="utf-8")
         self.assertIn("jwtVerify(token, jwks, { issuer })", server)
         self.assertIn("payload.azp !== clientId", server)
+        self.assertIn("emailVerified", server)
+        self.assertIn("Corporate email is not verified", server)
         self.assertIn('app.get("/api/me"', server)
 
     def test_compose_connects_all_services(self):
@@ -113,6 +125,30 @@ class WikiTests(unittest.TestCase):
         manifest_paths = {item["path"] for item in manifest}
         wiki_paths = {page.relative_to(self.wiki).as_posix() for page in self.pages}
         self.assertEqual(manifest_paths, wiki_paths)
+
+    def test_wiki_manifest_has_unique_slugs_and_paths(self):
+        manifest = json.loads(
+            (ROOT / "public/wiki/manifest.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(len(manifest), len({item["slug"] for item in manifest}))
+        self.assertEqual(len(manifest), len({item["path"] for item in manifest}))
+
+    def test_wiki_mermaid_blocks_are_closed(self):
+        unclosed = []
+        for page in self.pages:
+            mermaid_count = sum(
+                1
+                for line in page.read_text(encoding="utf-8").splitlines()
+                if line.strip() == "```mermaid"
+            )
+            closing_count = sum(
+                1
+                for line in page.read_text(encoding="utf-8").splitlines()
+                if line.strip() == "```"
+            )
+            if mermaid_count and closing_count < mermaid_count:
+                unclosed.append(str(page.relative_to(self.wiki)))
+        self.assertEqual(unclosed, [])
 
 
 if __name__ == "__main__":

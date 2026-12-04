@@ -43,8 +43,10 @@ Keycloak.
 ## In This Demo
 
 The `auth-sandbox` realm uses the `rolf` login theme. It reproduces the ROLF
-screen, but the username and password fields are hosted at `localhost:8080` and
-processed by Keycloak. Docker Compose mounts the theme read-only.
+screen, but the username and password fields are hosted by Keycloak under
+`/auth`. Locally this is `http://localhost:8080/auth`; in the LAN HTTPS setup it
+is proxied through `https://192.168.1.24/auth`. Docker Compose mounts the theme
+read-only.
 
 ## Development
 

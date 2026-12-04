@@ -21,6 +21,7 @@ type ApiProfile = {
   username?: string;
   name?: string;
   email?: string;
+  emailVerified?: boolean;
   roles: string[];
   groups: string[];
   permissions: { permission: string; allowed: boolean }[];
@@ -904,7 +905,7 @@ function AccessPortal({
         </nav>
         <div className="portal-profile">
           <span>РР</span>
-          <div><strong>{displayName}</strong><small>{displayLogin}</small></div>
+          <div><strong>{displayName}</strong><small>{displayLogin} · {profile?.email || "email не указан"} {profile?.emailVerified ? "· подтверждён" : "· не подтверждён"}</small></div>
         </div>
       </aside>
 

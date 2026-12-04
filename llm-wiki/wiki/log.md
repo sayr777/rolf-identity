@@ -6,6 +6,11 @@ tags: [log, operations]
 
 # Wiki Log — Chronological Record
 
+## [2026-12-04] audit — Wiki correctness review
+- Verified frontmatter, manifest coverage, wikilinks and Mermaid diagrams
+- Documented the access portal architecture and DFD
+- Added the corporate email contract and corrected LAN/HTTPS Keycloak URLs
+
 ## [2026-11-30] init — LLM Wiki initialized
 - Created wiki structure following Karpathy's pattern
 - Three-layer architecture: raw/, wiki/, CLAUDE.md
