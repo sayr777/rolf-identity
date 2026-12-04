@@ -167,7 +167,7 @@ export default function App() {
   });
   const [phoneError, setPhoneError] = useState("");
   const [authState, setAuthState] = useState<"loading" | "anonymous" | "authenticated" | "error">("loading");
-  const [, setApiProfile] = useState<ApiProfile | null>(null);
+  const [apiProfile, setApiProfile] = useState<ApiProfile | null>(null);
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
   const [biometricConsent, setBiometricConsent] = useState(true);
@@ -559,6 +559,7 @@ export default function App() {
     if (portalOpen) {
       return (
         <AccessPortal
+          profile={apiProfile}
           onBack={() => {
             window.history.pushState({}, "", import.meta.env.BASE_URL);
             setPortalOpen(false);
@@ -750,7 +751,22 @@ export default function App() {
   );
 }
 
-function AccessPortal({ onBack, onLogout }: { onBack: () => void; onLogout: () => void }) {
+function AccessPortal({
+  profile,
+  onBack,
+  onLogout,
+}: {
+  profile: ApiProfile | null;
+  onBack: () => void;
+  onLogout: () => void;
+}) {
+  const [selectedScope, setSelectedScope] = useState("dc-veshki-new-sales");
+  const [branchesOpen, setBranchesOpen] = useState(true);
+  const [veshkiOpen, setVeshkiOpen] = useState(true);
+  const displayName = profile?.name || "Рольф Рольфович";
+  const displayLogin = profile?.username || "user.demo";
+  const displayRole = profile?.roles[0] || "ПК НА на ДЦ Вешки";
+
   return (
     <main className="portal-shell">
       <aside className="portal-sidebar">
@@ -762,7 +778,7 @@ function AccessPortal({ onBack, onLogout }: { onBack: () => void; onLogout: () =
         </nav>
         <div className="portal-profile">
           <span>РР</span>
-          <div><strong>Рольф Рольфович</strong><small>user.demo</small></div>
+          <div><strong>{displayName}</strong><small>{displayLogin}</small></div>
         </div>
       </aside>
 
@@ -770,7 +786,7 @@ function AccessPortal({ onBack, onLogout }: { onBack: () => void; onLogout: () =
         <header className="portal-header">
           <div>
             <p>ПОРТАЛ УПРАВЛЕНИЯ ДОСТУПАМИ</p>
-            <h1>Добро пожаловать, Рольф</h1>
+            <h1>Добро пожаловать, {displayName.split(" ")[0]}</h1>
           </div>
           <div className="portal-header-actions">
             <button onClick={onBack}>Вернуться к профилю</button>
@@ -785,7 +801,9 @@ function AccessPortal({ onBack, onLogout }: { onBack: () => void; onLogout: () =
               <h2>Ваши права под контролем</h2>
               <p>Просматривайте активные доступы и следите за статусом заявок в едином пространстве.</p>
             </div>
-            <button><Icon name="arrow" size={18} /> Создать заявку</button>
+            <button onClick={() => document.getElementById("access-tree")?.scrollIntoView({ behavior: "smooth" })}>
+              <Icon name="arrow" size={18} /> Создать заявку
+            </button>
           </section>
 
           <section className="portal-metrics" aria-label="Сводка">
@@ -795,6 +813,32 @@ function AccessPortal({ onBack, onLogout }: { onBack: () => void; onLogout: () =
           </section>
 
           <div className="portal-grid">
+            <section className="portal-panel user-context-panel">
+              <div className="portal-panel-heading">
+                <div><h2>Текущий пользователь</h2><p>Данные сотрудника и активное назначение</p></div>
+                <span className="source-badge">{profile ? "KEYCLOAK / API" : "SAP HR · DEMO"}</span>
+              </div>
+              <div className="user-context-head">
+                <span>РР</span>
+                <div>
+                  <strong>{displayName}</strong>
+                  <p>{displayLogin} · Табельный номер SYN-1008</p>
+                </div>
+                <span className="assignment-status">Назначение активно</span>
+              </div>
+              <dl className="user-context-grid">
+                <div><dt>Юридическое лицо</dt><dd>АО «Рольф»</dd></div>
+                <div><dt>Филиал</dt><dd>Московский филиал</dd></div>
+                <div><dt>Дилерский центр</dt><dd>ДЦ «Вешки»</dd></div>
+                <div><dt>Подразделение</dt><dd>Продажи новых автомобилей</dd></div>
+                <div><dt>Направление</dt><dd>Продажа новых автомобилей</dd></div>
+                <div><dt>Бренды</dt><dd>BMW · MINI</dd></div>
+                <div className="wide"><dt>Активная роль</dt><dd>{displayRole}</dd></div>
+                <div><dt>График</dt><dd>5/2 · 09:00–18:00</dd></div>
+                <div><dt>Тип устройства</dt><dd>Офисный ПК</dd></div>
+              </dl>
+            </section>
+
             <section className="portal-panel">
               <div className="portal-panel-heading">
                 <div><h2>Текущие доступы</h2><p>Назначенные системы и роли</p></div>
@@ -824,6 +868,106 @@ function AccessPortal({ onBack, onLogout }: { onBack: () => void; onLogout: () =
               </div>
             </section>
           </div>
+
+          <section className="portal-panel access-tree-panel" id="access-tree">
+            <div className="portal-panel-heading">
+              <div>
+                <h2>Выбор области доступа</h2>
+                <p>Выберите организацию, ДЦ и подразделение для новой заявки</p>
+              </div>
+              <span className="tree-step">ШАГ 1 ИЗ 4</span>
+            </div>
+            <div className="access-tree-layout">
+              <div className="access-tree" role="tree" aria-label="Организационная структура АО Рольф">
+                <div className="tree-node root" role="treeitem" aria-expanded="true">
+                  <span className="tree-toggle open"><Icon name="chevron" size={13} /></span>
+                  <span className="tree-symbol">Р</span>
+                  <span><strong>АО «Рольф»</strong><small>Холдинг</small></span>
+                </div>
+                <div className="tree-children">
+                  <button
+                    className="tree-node"
+                    role="treeitem"
+                    aria-expanded={branchesOpen}
+                    onClick={() => setBranchesOpen((open) => !open)}
+                  >
+                    <span className={`tree-toggle ${branchesOpen ? "open" : ""}`}><Icon name="chevron" size={13} /></span>
+                    <span className="tree-symbol neutral">Ф</span>
+                    <span><strong>Филиалы</strong><small>Дилерские и сервисные центры</small></span>
+                  </button>
+                  {branchesOpen && (
+                    <div className="tree-children">
+                      <button
+                        className="tree-node"
+                        role="treeitem"
+                        aria-expanded={veshkiOpen}
+                        onClick={() => setVeshkiOpen((open) => !open)}
+                      >
+                        <span className={`tree-toggle ${veshkiOpen ? "open" : ""}`}><Icon name="chevron" size={13} /></span>
+                        <span className="tree-symbol neutral">ДЦ</span>
+                        <span><strong>ДЦ «Вешки»</strong><small>DC-002 · Московский филиал</small></span>
+                      </button>
+                      {veshkiOpen && (
+                        <div className="tree-children leaf-list">
+                          {[
+                            ["dc-veshki-new-sales", "Продажи новых автомобилей", "new_sales"],
+                            ["dc-veshki-used-sales", "Продажа автомобилей с пробегом", "used_sales"],
+                            ["dc-veshki-service", "Сервис", "service"],
+                            ["dc-veshki-parts", "Отдел запчастей", "parts_sales"],
+                            ["dc-veshki-warehouse", "Склад", "warehouse"],
+                          ].map(([id, label, code]) => (
+                            <button
+                              key={id}
+                              className={`tree-node leaf ${selectedScope === id ? "selected" : ""}`}
+                              role="treeitem"
+                              aria-selected={selectedScope === id}
+                              onClick={() => setSelectedScope(id)}
+                            >
+                              <span className="tree-radio">{selectedScope === id && <span />}</span>
+                              <span><strong>{label}</strong><small>{code}</small></span>
+                              {selectedScope === id && <Icon name="check" size={16} />}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      <button
+                        className="tree-node"
+                        role="treeitem"
+                        aria-selected={selectedScope === "dc-pulkovo"}
+                        onClick={() => setSelectedScope("dc-pulkovo")}
+                      >
+                        <span className="tree-toggle" />
+                        <span className="tree-symbol neutral">ДЦ</span>
+                        <span><strong>ДЦ «Пулково»</strong><small>DC-001 · Санкт-Петербургский филиал</small></span>
+                      </button>
+                    </div>
+                  )}
+                  <button
+                    className="tree-node"
+                    role="treeitem"
+                    aria-selected={selectedScope === "head-office"}
+                    onClick={() => setSelectedScope("head-office")}
+                  >
+                    <span className="tree-toggle" />
+                    <span className="tree-symbol neutral">ГО</span>
+                    <span><strong>Головная организация</strong><small>Контакт-центр, безопасность, HR, IT и финансы</small></span>
+                  </button>
+                </div>
+              </div>
+              <aside className="scope-summary">
+                <span className="scope-summary-label">ВЫБРАННАЯ ОБЛАСТЬ</span>
+                <h3>{selectedScope === "dc-veshki-new-sales" ? "Продажи новых автомобилей" : "Организационная единица"}</h3>
+                <dl>
+                  <div><dt>Организация</dt><dd>АО «Рольф»</dd></div>
+                  <div><dt>ДЦ</dt><dd>{selectedScope === "head-office" ? "Не применяется" : selectedScope === "dc-pulkovo" ? "Пулково" : "Вешки"}</dd></div>
+                  <div><dt>Код области</dt><dd>{selectedScope}</dd></div>
+                  <div><dt>Текущая роль</dt><dd>{displayRole}</dd></div>
+                </dl>
+                <p><Icon name="shield" size={15} /> Роль и срок будут выбраны на следующем шаге. Доступ выдаётся только после согласования.</p>
+                <button>Продолжить к выбору роли <Icon name="arrow" size={16} /></button>
+              </aside>
+            </div>
+          </section>
         </div>
       </section>
     </main>
