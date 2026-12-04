@@ -177,6 +177,14 @@ export default function App() {
 
   useEffect(() => {
     let mounted = true;
+
+    if (!Auth.enabled) {
+      setAuthState("anonymous");
+      return () => {
+        mounted = false;
+      };
+    }
+
     Auth.init()
       .then(async (authenticated) => {
         if (!mounted) return;
@@ -211,6 +219,16 @@ export default function App() {
   ) => {
     setProcessing(true);
     setStatusText(message);
+
+    if (!Auth.enabled) {
+      window.setTimeout(() => {
+        setProcessing(false);
+        setStatusText("");
+        setAuthState("authenticated");
+      }, 700);
+      return;
+    }
+
     try {
       await Auth.login(loginHint);
     } catch (error) {
@@ -543,10 +561,29 @@ export default function App() {
             <div><span>Роль</span><strong>ПК НА на ДЦ Вешки</strong></div>
           </div>
           {statusText && <p className="api-warning">{statusText}</p>}
-          <button className="secondary-button mb-3" onClick={() => void Auth.account()}>
+          <button
+            className="secondary-button mb-3"
+            onClick={() => {
+              if (Auth.enabled) {
+                void Auth.account();
+              } else {
+                setStatusText("Настройка методов входа недоступна в демонстрационном режиме.");
+              }
+            }}
+          >
             Настроить методы входа
           </button>
-          <button className="primary-button" onClick={() => void Auth.logout()}>
+          <button
+            className="primary-button"
+            onClick={() => {
+              if (Auth.enabled) {
+                void Auth.logout();
+              } else {
+                setStatusText("");
+                setAuthState("anonymous");
+              }
+            }}
+          >
             <Icon name="logout" size={18} /> Завершить сессию
           </button>
         </div>
