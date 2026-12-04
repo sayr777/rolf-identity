@@ -157,6 +157,7 @@ function QrCode() {
 }
 
 export default function App() {
+  const portalPath = `${import.meta.env.BASE_URL}portal`;
   const [activeMethod, setActiveMethod] = useState<MethodId>("password");
   const [processing, setProcessing] = useState(false);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -172,6 +173,7 @@ export default function App() {
   const [biometricConsent, setBiometricConsent] = useState(true);
   const [nfcMode, setNfcMode] = useState<"web" | "mobile">("web");
   const [showPasswordHelp, setShowPasswordHelp] = useState(false);
+  const [portalOpen, setPortalOpen] = useState(() => window.location.pathname === portalPath);
 
   const active = methods.find((method) => method.id === activeMethod)!;
 
@@ -212,6 +214,12 @@ export default function App() {
       mounted = false;
     };
   }, []);
+
+  useEffect(() => {
+    const handleNavigation = () => setPortalOpen(window.location.pathname === portalPath);
+    window.addEventListener("popstate", handleNavigation);
+    return () => window.removeEventListener("popstate", handleNavigation);
+  }, [portalPath]);
 
   const authenticate = async (
     message = "Перенаправляем на защищённую страницу Keycloak…",
@@ -548,6 +556,27 @@ export default function App() {
   }
 
   if (authState === "authenticated") {
+    if (portalOpen) {
+      return (
+        <AccessPortal
+          onBack={() => {
+            window.history.pushState({}, "", import.meta.env.BASE_URL);
+            setPortalOpen(false);
+          }}
+          onLogout={() => {
+            if (Auth.enabled) {
+              void Auth.logout();
+            } else {
+              window.history.replaceState({}, "", import.meta.env.BASE_URL);
+              setPortalOpen(false);
+              setStatusText("");
+              setAuthState("anonymous");
+            }
+          }}
+        />
+      );
+    }
+
     return (
       <main className="success-page">
         <div className="success-card">
@@ -561,6 +590,17 @@ export default function App() {
             <div><span>Роль</span><strong>ПК НА на ДЦ Вешки</strong></div>
           </div>
           {statusText && <p className="api-warning">{statusText}</p>}
+          <a
+            className="primary-button mb-3"
+            href={portalPath}
+            onClick={(event) => {
+              event.preventDefault();
+              window.history.pushState({}, "", portalPath);
+              setPortalOpen(true);
+            }}
+          >
+            Перейти в портал <Icon name="arrow" size={18} />
+          </a>
           <button
             className="secondary-button mb-3"
             onClick={() => {
@@ -706,6 +746,86 @@ export default function App() {
           </section>
         </div>
       )}
+    </main>
+  );
+}
+
+function AccessPortal({ onBack, onLogout }: { onBack: () => void; onLogout: () => void }) {
+  return (
+    <main className="portal-shell">
+      <aside className="portal-sidebar">
+        <Brand />
+        <nav aria-label="Навигация портала">
+          <button className="active"><Icon name="shield" size={18} /> Обзор</button>
+          <button><Icon name="lock" size={18} /> Мои доступы</button>
+          <button><Icon name="arrow" size={18} /> Мои заявки</button>
+        </nav>
+        <div className="portal-profile">
+          <span>РР</span>
+          <div><strong>Рольф Рольфович</strong><small>user.demo</small></div>
+        </div>
+      </aside>
+
+      <section className="portal-content">
+        <header className="portal-header">
+          <div>
+            <p>ПОРТАЛ УПРАВЛЕНИЯ ДОСТУПАМИ</p>
+            <h1>Добро пожаловать, Рольф</h1>
+          </div>
+          <div className="portal-header-actions">
+            <button onClick={onBack}>Вернуться к профилю</button>
+            <button className="portal-logout" onClick={onLogout}><Icon name="logout" size={17} /> Выйти</button>
+          </div>
+        </header>
+
+        <div className="portal-body">
+          <section className="portal-welcome">
+            <div>
+              <span className="portal-eyebrow">ЦЕНТР ДОСТУПА</span>
+              <h2>Ваши права под контролем</h2>
+              <p>Просматривайте активные доступы и следите за статусом заявок в едином пространстве.</p>
+            </div>
+            <button><Icon name="arrow" size={18} /> Создать заявку</button>
+          </section>
+
+          <section className="portal-metrics" aria-label="Сводка">
+            <article><span>Активные доступы</span><strong>12</strong><small>в 4 системах</small></article>
+            <article><span>Заявки в работе</span><strong>2</strong><small>На согласовании</small></article>
+            <article><span>Истекают скоро</span><strong>1</strong><small>в течение 14 дней</small></article>
+          </section>
+
+          <div className="portal-grid">
+            <section className="portal-panel">
+              <div className="portal-panel-heading">
+                <div><h2>Текущие доступы</h2><p>Назначенные системы и роли</p></div>
+                <button>Все доступы</button>
+              </div>
+              <div className="access-row">
+                <span className="access-logo">К</span>
+                <div><strong>Корпоративный портал</strong><small>ПК НА на ДЦ Вешки</small></div>
+                <span className="access-status">Активен</span>
+              </div>
+              <div className="access-row">
+                <span className="access-logo muted">1С</span>
+                <div><strong>1С: Документооборот</strong><small>Пользователь</small></div>
+                <span className="access-status">Активен</span>
+              </div>
+            </section>
+
+            <section className="portal-panel">
+              <div className="portal-panel-heading">
+                <div><h2>Последние заявки</h2><p>Текущий статус обработки</p></div>
+              </div>
+              <div className="request-card">
+                <div><span>REQ-2026-0142</span><time>12 марта 2026</time></div>
+                <strong>Доступ к CRM</strong>
+                <p>Роль: Менеджер по продажам</p>
+                <span className="request-status">На согласовании</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
