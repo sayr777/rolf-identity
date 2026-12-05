@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth Sandbox — Multi-Method Authentication Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="help-link" href="wiki/index.html" aria-label="Открыть базу знаний">❓ Помощь</a>
+  <a class="help-link access-link" href="http://localhost:3001/" aria-label="Открыть Портал управления доступами">🔐 Портал управления доступами</a>
+  <div id="app">
+    <!-- ===== LOGIN SCREEN ===== -->
+    <div id="login-screen" class="screen active">
+      <div class="login-card">
+        <div class="logo">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="url(#grad1)" stroke-width="3"/>
+            <path d="M20 32 L28 40 L44 24" fill="none" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6366f1"/>
+                <stop offset="100%" style="stop-color:#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>Auth Sandbox</h1>
+        <p class="subtitle">Демонстрация всех видов аутентификации</p>
+
+        <!-- Tabs for auth methods -->
+        <div class="auth-tabs">
+          <button class="tab active" data-tab="password">
+            <span class="tab-icon">🔑</span> Вход Keycloak
+          </button>
+          <button class="tab" data-tab="2fa-totp">
+            <span class="tab-icon">📱</span> 2FA (TOTP)
+          </button>
+          <button class="tab" data-tab="2fa-face">
+            <span class="tab-icon">😊</span> 2FA (Лицо)
+          </button>
+          <button class="tab" data-tab="2fa-fingerprint">
+            <span class="tab-icon">👆</span> 2FA (Отпечаток)
+          </button>
+          <button class="tab" data-tab="nfc">
+            <span class="tab-icon">💳</span> NFC / RFID
+          </button>
+        </div>
+
+        <!-- Password Login Form -->
+        <form id="form-password" class="auth-form active">
+          <div class="input-group">
+            <label for="username">Логин</label>
+            <input type="text" id="username" placeholder="demo-user" autocomplete="username" required>
+          </div>
+          <div class="input-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" placeholder="demo-pass" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span class="btn-text">Продолжить в Keycloak</span>
+            <span class="btn-loader" style="display:none">⏳</span>
+          </button>
+          <p class="hint">Пароль будет запрошен повторно защищённой формой Keycloak и не передаётся этому SPA.</p>
+        </form>
+
+        <!-- 2FA TOTP Form -->
+        <form id="form-2fa-totp" class="auth-form">
+          <div class="auth-info">
+            <div class="icon-circle">📱</div>
+             <p>TOTP проверяется на защищённой странице Keycloak после ввода пароля</p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span class="btn-text">Перейти к проверке</span>
+            <span class="btn-loader" style="display:none">⏳</span>
+          </button>
+        </form>
+
+        <!-- 2FA Face Recognition Form -->
+        <form id="form-2fa-face" class="auth-form">
+          <div class="auth-info">
+            <div class="icon-circle">😊</div>
+            <p>Поднесите лицо к камере для распознавания</p>
+            <div class="supported-platforms">
+              <span class="platform-badge" title="iOS 11+">iOS Face ID</span>
+              <span class="platform-badge" title="Windows 10+">Windows Hello Face</span>
+              <span class="platform-badge" title="Android 9+">Android Face Unlock</span>
+              <span class="platform-badge" title="Webcam + WebAuthn">Webcam</span>
+            </div>
+          </div>
+          <div class="face-preview" id="face-preview" style="display:none">
+            <video id="face-video" autoplay playsinline></video>
+            <canvas id="face-canvas" style="display:none"></canvas>
+          </div>
+          <button type="button" id="btn-2fa-face" class="btn btn-primary btn-full">
+            <span class="btn-text">😊 Распознать лицо</span>
+          </button>
+          <p class="hint">WebAuthn не раскрывает сайту тип биометрии; проверку выполняет устройство</p>
+        </form>
+
+        <!-- 2FA Fingerprint Form -->
+        <form id="form-2fa-fingerprint" class="auth-form">
+          <div class="auth-info">
+            <div class="icon-circle">👆</div>
+            <p>Приложите палец к сканеру для подтверждения</p>
+            <div class="supported-platforms">
+              <span class="platform-badge" title="iOS 11+">iOS Touch ID</span>
+              <span class="platform-badge" title="Windows 10+">Windows Hello Fingerprint</span>
+              <span class="platform-badge" title="Android 9+">Android Fingerprint</span>
+              <span class="platform-badge" title="External USB/ NFC">External Reader</span>
+            </div>
+          </div>
+          <div class="fingerprint-preview" id="fp-preview" style="display:none">
+            <div class="fp-icon-animated">👆</div>
+          </div>
+          <button type="button" id="btn-2fa-fingerprint" class="btn btn-primary btn-full">
+            <span class="btn-text">👆 Приложить палец</span>
+          </button>
+          <p class="hint">Регистрация и проверка WebAuthn выполняются через Keycloak</p>
+        </form>
+
+        <!-- NFC/RFID Form -->
+        <form id="form-nfc" class="auth-form">
+          <div class="auth-info">
+            <div class="icon-circle">💳</div>
+            <p>Приложите NFC-карту к считывателю</p>
+            <div class="supported-cards">
+              <span class="card-badge">MIFARE Classic</span>
+              <span class="card-badge">MIFARE DESFire</span>
+              <span class="card-badge">NTAG 213/215</span>
+              <span class="card-badge">FIDO2 Security Key</span>
+            </div>
+          </div>
+          <button type="button" id="btn-nfc" class="btn btn-primary btn-full">
+            <span class="btn-text">📡 Сканировать NFC карту</span>
+          </button>
+          <p class="hint">Для аутентификации используется FIDO2-ключ; чтение произвольных NFC-карт не выполняется</p>
+        </form>
+
+        <div id="login-error" class="error-message" style="display:none"></div>
+
+        <div class="demo-credentials">
+          <strong>Демо-пользователь:</strong>
+          <code>demo-user / demo-pass</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="dashboard" class="screen">
+      <header class="dash-header">
+        <div class="header-left">
+          <h1>🛡️ Панель управления</h1>
+        </div>
+        <div class="header-right">
+          <span id="user-display" class="user-badge"></span>
+          <button id="btn-logout" class="btn btn-ghost">Выйти</button>
+        </div>
+      </header>
+
+      <div class="dash-content">
+        <!-- Token Display -->
+        <section class="card">
+          <h2>🔑 JWT Token</h2>
+          <div class="token-viewer">
+            <div class="token-tabs">
+              <button class="token-tab active" data-token="access">Access Token</button>
+              <button class="token-tab" data-token="id">ID Token</button>
+              <button class="token-tab" data-token="refresh">Refresh Token</button>
+            </div>
+            <pre id="token-display" class="token-content"></pre>
+            <button id="btn-copy-token" class="btn btn-small">📋 Копировать</button>
+          </div>
+        </section>
+
+        <!-- Auth Methods Status -->
+        <section class="card">
+          <h2>✅ Активные методы аутентификации</h2>
+          <div class="auth-methods-grid">
+            <div class="method-card enabled">
+              <div class="method-icon">🔑</div>
+              <h3>Логин / Пароль</h3>
+              <p>Стандартная аутентификация</p>
+              <span class="status-badge active">Активен</span>
+            </div>
+            <div class="method-card" id="method-2fa-totp-card">
+              <div class="method-icon">📱</div>
+              <h3>2FA (TOTP)</h3>
+              <p>Код из authenticator</p>
+              <span class="status-badge inactive">Настроить</span>
+            </div>
+            <div class="method-card" id="method-2fa-face-card">
+              <div class="method-icon">😊</div>
+              <h3>2FA (Лицо)</h3>
+              <p>Face ID / Windows Hello Face</p>
+              <span class="status-badge inactive">Настроить</span>
+            </div>
+            <div class="method-card" id="method-2fa-fingerprint-card">
+              <div class="method-icon">👆</div>
+              <h3>2FA (Отпечаток)</h3>
+              <p>Touch ID / Fingerprint</p>
+              <span class="status-badge inactive">Настроить</span>
+            </div>
+            <div class="method-card" id="method-nfc-card">
+              <div class="method-icon">💳</div>
+              <h3>NFC / RFID</h3>
+              <p>Бесконтактная карта / FIDO2 Key</p>
+              <span class="status-badge inactive">Настроить</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- User Info -->
+        <section class="card">
+          <h2>👤 Информация о пользователе</h2>
+          <div id="user-info" class="user-info-grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>🔐 Проверка авторизации по JWT</h2>
+          <div id="authorization-result" class="user-info-grid"></div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="card">
+          <h2>⚡ Быстрые действия</h2>
+          <div class="action-buttons">
+            <button id="btn-refresh-token" class="btn btn-outline">🔄 Обновить токен</button>
+            <button id="btn-decode-jwt" class="btn btn-outline">🔍 Декодировать JWT</button>
+            <button id="btn-enable-2fa-totp" class="btn btn-outline">📱 Включить TOTP</button>
+            <button id="btn-register-face" class="btn btn-outline">😊 Зарег. лицо</button>
+            <button id="btn-register-fingerprint" class="btn btn-outline">👆 Зарег. отпечаток</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== WELCOME SCREEN ===== -->
+    <div id="welcome-screen" class="screen">
+      <div class="login-card">
+        <div class="logo" style="font-size:2.5rem">🎉</div>
+        <h2>Добро пожаловать, <span id="welcome-user">Пользователь</span></h2>
+        <p class="subtitle">Вы вошли через Keycloak.</p>
+        <div id="welcome-info" class="user-info-grid"></div>
+        <div class="action-buttons">
+          <a href="http://localhost:3001/" class="btn btn-primary btn-full">
+            <span class="btn-text">🔐 Перейти в портал</span>
+          </a>
+          <button id="btn-configure-methods" class="btn btn-outline btn-full">
+            <span class="btn-text">⚙️ Настроить методы входа</span>
+          </button>
+          <button id="btn-show-jwt" class="btn btn-outline btn-full">
+            <span class="btn-text">🔑 Показать JWT</span>
+          </button>
+          <button id="btn-welcome-logout" class="btn btn-ghost btn-full">
+            <span class="btn-text">Завершить сессию</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JWT MODAL ===== -->
+    <div id="jwt-screen" class="screen">
+      <div class="login-card" style="max-width:640px">
+        <div class="logo" style="font-size:2rem">🔑</div>
+        <h2>JWT Token</h2>
+        <div class="token-viewer">
+          <div class="token-tabs">
+            <button class="token-tab active" data-token="access">Access Token</button>
+            <button class="token-tab" data-token="id">ID Token</button>
+            <button class="token-tab" data-token="refresh">Refresh Token</button>
+          </div>
+          <pre id="jwt-display" class="token-content"></pre>
+          <button id="btn-copy-jwt" class="btn btn-small btn-outline">📋 Копировать</button>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-jwt-close" class="btn btn-ghost btn-full">
+            <span class="btn-text">Закрыть</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Заголовок</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

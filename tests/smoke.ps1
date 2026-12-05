@@ -1,5 +1,7 @@
 $ErrorActionPreference = "Stop"
 
+$origin = if ($env:IDENTITY_ORIGIN) { $env:IDENTITY_ORIGIN } else { "https://192.168.1.24" }
+
 $services = docker compose ps --format json | ConvertFrom-Json
 if (-not $services) {
     throw "Compose services are not running"
@@ -21,22 +23,22 @@ if ($backend.State -ne "running") {
 }
 
 $discovery = Invoke-RestMethod `
-    -Uri "http://localhost:8080/auth/realms/auth-sandbox/.well-known/openid-configuration"
-if ($discovery.issuer -ne "http://localhost:8080/auth/realms/auth-sandbox") {
+    -Uri "$origin/auth/realms/auth-sandbox/.well-known/openid-configuration"
+if ($discovery.issuer -ne "$origin/auth/realms/auth-sandbox") {
     throw "Unexpected OIDC issuer: $($discovery.issuer)"
 }
 
-$response = Invoke-WebRequest -Uri "http://localhost:3000/" -UseBasicParsing
+$response = Invoke-WebRequest -Uri "$origin/" -UseBasicParsing
 if ($response.StatusCode -ne 200 -or $response.Content -notmatch 'id="root"') {
     throw "Web client smoke check failed"
 }
 
-$health = Invoke-RestMethod -Uri "http://localhost:3000/api/health"
+$health = Invoke-RestMethod -Uri "$origin/api/health"
 if ($health.status -ne "ok") {
     throw "Backend health check failed"
 }
 
-$wiki = Invoke-WebRequest -Uri "http://localhost:3000/wiki/" -UseBasicParsing
+$wiki = Invoke-WebRequest -Uri "$origin/wiki/" -UseBasicParsing
 if ($wiki.StatusCode -ne 200 -or $wiki.Content -notmatch 'id="wiki-navigation"') {
     throw "Wiki smoke check failed"
 }

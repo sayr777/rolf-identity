@@ -1,0 +1,2356 @@
+{
+  "realm": "rolf-local",
+  "enabled": true,
+  "displayName": "Auth Sandbox",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "sslRequired": "external",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "roles": {
+    "realm": [
+      {
+        "name": "sandbox-admin",
+        "description": "Sandbox administrator"
+      },
+      {
+        "name": "manager",
+        "description": "Team manager"
+      },
+      {
+        "name": "analyst",
+        "description": "Read and analyze data"
+      },
+      {
+        "name": "operator",
+        "description": "Operate sandbox workflows"
+      },
+      {
+        "name": "viewer",
+        "description": "Read-only access"
+      },
+      {
+        "name": "crm.car.read",
+        "description": "Read vehicle cards in CRM"
+      },
+      {
+        "name": "crm.car.new.sell",
+        "description": "Sell new vehicles"
+      },
+      {
+        "name": "crm.car.used.sell",
+        "description": "Sell used vehicles"
+      },
+      {
+        "name": "crm.car.used.buyout",
+        "description": "Buy out used vehicles"
+      },
+      {
+        "name": "crm.customer.read",
+        "description": "Read customer data"
+      },
+      {
+        "name": "crm.finance.offer.create",
+        "description": "Create finance offers"
+      },
+      {
+        "name": "crm.parts.order.create",
+        "description": "Create parts orders"
+      },
+      {
+        "name": "crm.warehouse.stock.read",
+        "description": "Read warehouse stock"
+      },
+      {
+        "name": "crm.warehouse.stock.update",
+        "description": "Update warehouse stock"
+      },
+      {
+        "name": "crm.service.order.read",
+        "description": "Read service orders"
+      },
+      {
+        "name": "crm.service.order.update",
+        "description": "Update service orders"
+      },
+      {
+        "name": "crm.pre-sale.status.update",
+        "description": "Update pre-sale preparation status"
+      },
+      {
+        "name": "crm.contact-center.request.update",
+        "description": "Process contact-center requests"
+      },
+      {
+        "name": "crm.report.read",
+        "description": "Read CRM reports"
+      },
+      {
+        "name": "crm.audit.read",
+        "description": "Read CRM audit data"
+      },
+      {
+        "name": "auditor",
+        "description": "Read-only business and operational audit"
+      },
+      {
+        "name": "security_officer",
+        "description": "Security monitoring and user oversight"
+      },
+      {
+        "name": "assistant",
+        "description": "Assistant with delegated CRM access"
+      },
+      {
+        "name": "document_manager",
+        "description": "Document registration and routing"
+      },
+      {
+        "name": "crm.parts.procurement.create",
+        "description": "Create parts procurement requests"
+      },
+      {
+        "name": "crm.documents.manage",
+        "description": "Manage CRM documents"
+      },
+      {
+        "name": "crm.security.monitor",
+        "description": "Monitor CRM security events"
+      },
+      {
+        "name": "crm.branch.manage",
+        "description": "Manage branch CRM operations"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "teams",
+      "subGroups": [
+        {
+          "name": "platform"
+        },
+        {
+          "name": "data"
+        },
+        {
+          "name": "operations"
+        }
+      ]
+    },
+    {
+      "name": "external",
+      "subGroups": [
+        {
+          "name": "demo"
+        }
+      ]
+    },
+    {
+      "name": "operational-groups",
+      "subGroups": [
+        {
+          "name": "og-dc-001-01-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-001-01-01"
+            ],
+            "dealer_center_code": [
+              "DC-001"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-NEW-SALES"
+            ],
+            "position_code": [
+              "POS-SALESMAN"
+            ],
+            "brand_codes": [
+              "BMW"
+            ],
+            "direction_code": [
+              "new_sales"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-tablet"
+            ]
+          },
+          "realmRoles": [
+            "crm.car.read",
+            "crm.car.new.sell",
+            "crm.customer.read",
+            "crm.report.read"
+          ]
+        },
+        {
+          "name": "og-dc-002-01-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-002-01-01"
+            ],
+            "dealer_center_code": [
+              "DC-VESHKI"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-NEW-SALES"
+            ],
+            "position_code": [
+              "POS-SALESMAN"
+            ],
+            "brand_codes": [
+              "TOYOTA"
+            ],
+            "direction_code": [
+              "new_sales"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-tablet"
+            ]
+          },
+          "realmRoles": [
+            "crm.car.read",
+            "crm.car.new.sell",
+            "crm.customer.read"
+          ]
+        },
+        {
+          "name": "og-dc-001-02-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-001-02-01"
+            ],
+            "dealer_center_code": [
+              "DC-001"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-USED-SALES"
+            ],
+            "position_code": [
+              "POS-USED-SALESMAN"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "used_sales"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-tablet"
+            ]
+          },
+          "realmRoles": [
+            "crm.car.read",
+            "crm.car.used.sell",
+            "crm.customer.read"
+          ]
+        },
+        {
+          "name": "og-dc-001-03-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-001-03-01"
+            ],
+            "dealer_center_code": [
+              "DC-001"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-BUYOUT"
+            ],
+            "position_code": [
+              "POS-BUYER"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "used_buyout"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-tablet"
+            ]
+          },
+          "realmRoles": [
+            "crm.car.read",
+            "crm.car.used.buyout",
+            "crm.customer.read"
+          ]
+        },
+        {
+          "name": "og-dc-002-04-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-002-04-01"
+            ],
+            "dealer_center_code": [
+              "DC-VESHKI"
+            ],
+            "organization_code": [
+              "ORG-ROLF-FINANCE"
+            ],
+            "department_code": [
+              "DEPT-FINANCE"
+            ],
+            "position_code": [
+              "POS-FINANCE-SPECIALIST"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "finance"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-tablet"
+            ]
+          },
+          "realmRoles": [
+            "crm.customer.read",
+            "crm.finance.offer.create"
+          ]
+        },
+        {
+          "name": "og-dc-001-05-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-001-05-01"
+            ],
+            "dealer_center_code": [
+              "DC-001"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-PARTS-WAREHOUSE"
+            ],
+            "position_code": [
+              "POS-WAREHOUSE-WORKER"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "warehouse"
+            ],
+            "application_types": [
+              "crm-tablet",
+              "crm-kiosk",
+              "crm-mobile"
+            ]
+          },
+          "realmRoles": [
+            "crm.parts.order.create",
+            "crm.warehouse.stock.read",
+            "crm.warehouse.stock.update"
+          ]
+        },
+        {
+          "name": "og-dc-003-06-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-003-06-01"
+            ],
+            "dealer_center_code": [
+              "DC-003"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-SERVICE"
+            ],
+            "position_code": [
+              "POS-MECHANIC"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "service"
+            ],
+            "application_types": [
+              "crm-tablet",
+              "crm-mobile"
+            ]
+          },
+          "realmRoles": [
+            "crm.service.order.read",
+            "crm.service.order.update"
+          ]
+        },
+        {
+          "name": "og-dc-001-07-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-001-07-01"
+            ],
+            "dealer_center_code": [
+              "DC-001"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-PRE-SALE"
+            ],
+            "position_code": [
+              "POS-PRE-SALE-SPECIALIST"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "pre_sale"
+            ],
+            "application_types": [
+              "crm-tablet",
+              "crm-mobile"
+            ]
+          },
+          "realmRoles": [
+            "crm.car.read",
+            "crm.pre-sale.status.update"
+          ]
+        },
+        {
+          "name": "og-hq-000-08-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-HQ-000-08-01"
+            ],
+            "dealer_center_code": [
+              "DC-001",
+              "DC-002",
+              "DC-003"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-CONTACT-CENTER"
+            ],
+            "position_code": [
+              "POS-CONTACT-OPERATOR"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "contact_center"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-backoffice"
+            ]
+          },
+          "realmRoles": [
+            "crm.customer.read",
+            "crm.contact-center.request.update"
+          ]
+        },
+        {
+          "name": "og-dc-001-09-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-001-09-01"
+            ],
+            "dealer_center_code": [
+              "DC-001"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-PARTS-PROCUREMENT"
+            ],
+            "position_code": [
+              "POS-PARTS-BUYER"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "parts_procurement"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-tablet"
+            ]
+          },
+          "realmRoles": [
+            "crm.parts.order.create",
+            "crm.parts.procurement.create",
+            "crm.report.read"
+          ]
+        },
+        {
+          "name": "og-dc-002-10-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-002-10-01"
+            ],
+            "dealer_center_code": [
+              "DC-VESHKI"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-DOCUMENTS"
+            ],
+            "position_code": [
+              "POS-DOCUMENT-MANAGER"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "back_office"
+            ],
+            "application_types": [
+              "crm-web",
+              "crm-backoffice"
+            ]
+          },
+          "realmRoles": [
+            "crm.documents.manage"
+          ]
+        },
+        {
+          "name": "og-dc-001-11-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-DC-001-11-01"
+            ],
+            "dealer_center_code": [
+              "DC-001"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-SECURITY"
+            ],
+            "position_code": [
+              "POS-SECURITY-GUARD"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "security"
+            ],
+            "work_schedule_code": [
+              "SHIFT_1_3_24H"
+            ],
+            "application_types": [
+              "crm-mobile",
+              "crm-kiosk"
+            ]
+          },
+          "realmRoles": [
+            "crm.security.monitor"
+          ]
+        },
+        {
+          "name": "og-br-001-12-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-BR-001-12-01"
+            ],
+            "dealer_center_code": [
+              "DC-001",
+              "DC-002",
+              "DC-003"
+            ],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-BRANCH-MANAGEMENT"
+            ],
+            "position_code": [
+              "POS-BRANCH-MANAGER"
+            ],
+            "brand_codes": [
+              "BMW",
+              "TOYOTA",
+              "KIA",
+              "LADA",
+              "MOSKVICH"
+            ],
+            "direction_code": [
+              "back_office"
+            ],
+            "application_types": [
+              "crm-backoffice"
+            ]
+          },
+          "realmRoles": [
+            "crm.branch.manage",
+            "crm.report.read"
+          ]
+        },
+        {
+          "name": "og-hq-000-13-01",
+          "attributes": {
+            "operational_group_code": [
+              "OG-HQ-000-13-01"
+            ],
+            "dealer_center_code": [],
+            "organization_code": [
+              "ORG-ROLF"
+            ],
+            "department_code": [
+              "DEPT-HR-IT"
+            ],
+            "position_code": [
+              "POS-HR-IT-SPECIALIST"
+            ],
+            "brand_codes": [],
+            "direction_code": [
+              "back_office"
+            ],
+            "application_types": [
+              "crm-backoffice"
+            ]
+          },
+          "realmRoles": [
+            "crm.report.read",
+            "crm.audit.read"
+          ]
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "web-client",
+      "name": "Auth Sandbox Web Client",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:3000",
+      "baseUrl": "http://localhost:3000/",
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "groups",
+            "full.path": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "multivalued": "true",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "personnel-number",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "personnel_number",
+            "claim.name": "personnel_number",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "organization-code",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "organization_code",
+            "claim.name": "organization_code",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "department-code",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "department_code",
+            "claim.name": "department_code",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "position-code",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "position_code",
+            "claim.name": "position_code",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "brand-codes",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "brand_codes",
+            "claim.name": "brand_codes",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "multivalued": "true",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "work-schedule-code",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "work_schedule_code",
+            "claim.name": "work_schedule_code",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "application-types",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "application_types",
+            "claim.name": "application_types",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "multivalued": "true",
+            "jsonType.label": "String"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "email"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "demo-user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "User",
+      "email": "demo-user@example.test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "viewer",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/external/demo"
+      ]
+    },
+    {
+      "username": "demo-admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Admin",
+      "email": "demo-admin@example.test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "sandbox-admin",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/platform"
+      ]
+    },
+    {
+      "username": "demo-manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Max",
+      "lastName": "Manager",
+      "email": "demo-manager@example.test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "manager",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/platform"
+      ]
+    },
+    {
+      "username": "demo-analyst",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Anna",
+      "lastName": "Analyst",
+      "email": "demo-analyst@example.test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "analyst",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/data"
+      ]
+    },
+    {
+      "username": "demo-operator",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Oscar",
+      "lastName": "Operator",
+      "email": "demo-operator@example.test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/operations"
+      ]
+    },
+    {
+      "username": "synth-sales-bmw",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Sales BMW",
+      "email": "synth-sales-bmw@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1001"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-NEW-SALES"
+        ],
+        "position_code": [
+          "POS-SALESMAN"
+        ],
+        "brand_codes": [
+          "BMW"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-tablet"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-01-01"
+      ]
+    },
+    {
+      "username": "synth-sales-toyota",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Sales Toyota",
+      "email": "synth-sales-toyota@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1002"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-NEW-SALES"
+        ],
+        "position_code": [
+          "POS-SALESMAN"
+        ],
+        "brand_codes": [
+          "TOYOTA"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-tablet"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-002-01-01"
+      ]
+    },
+    {
+      "username": "synth-used-sales",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Used Sales",
+      "email": "synth-used-sales@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1003"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-USED-SALES"
+        ],
+        "position_code": [
+          "POS-USED-SALESMAN"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-02-01"
+      ]
+    },
+    {
+      "username": "synth-buyout",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Buyout",
+      "email": "synth-buyout@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1004"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-BUYOUT"
+        ],
+        "position_code": [
+          "POS-BUYER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-tablet"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-03-01"
+      ]
+    },
+    {
+      "username": "synth-finance",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Finance",
+      "email": "synth-finance@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1005"
+        ],
+        "organization_code": [
+          "ORG-ROLF-FINANCE"
+        ],
+        "department_code": [
+          "DEPT-FINANCE"
+        ],
+        "position_code": [
+          "POS-FINANCE-SPECIALIST"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-002-04-01"
+      ]
+    },
+    {
+      "username": "synth-warehouse-1",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Warehouse One",
+      "email": "synth-warehouse-1@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1006"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-PARTS-WAREHOUSE"
+        ],
+        "position_code": [
+          "POS-WAREHOUSE-WORKER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_TWO_TWO"
+        ],
+        "application_types": [
+          "crm-tablet",
+          "crm-kiosk"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-05-01"
+      ]
+    },
+    {
+      "username": "synth-warehouse-2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Warehouse Two",
+      "email": "synth-warehouse-2@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1007"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-PARTS-WAREHOUSE"
+        ],
+        "position_code": [
+          "POS-WAREHOUSE-WORKER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_TWO_TWO"
+        ],
+        "application_types": [
+          "crm-tablet",
+          "crm-mobile"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-05-01"
+      ]
+    },
+    {
+      "username": "synth-mechanic-1",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Mechanic One",
+      "email": "synth-mechanic-1@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1008"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-SERVICE"
+        ],
+        "position_code": [
+          "POS-MECHANIC"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_CUSTOM"
+        ],
+        "application_types": [
+          "crm-tablet",
+          "crm-mobile"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-003-06-01"
+      ]
+    },
+    {
+      "username": "synth-mechanic-2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Mechanic Two",
+      "email": "synth-mechanic-2@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1009"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-SERVICE"
+        ],
+        "position_code": [
+          "POS-MECHANIC"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_CUSTOM"
+        ],
+        "application_types": [
+          "crm-tablet"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-003-06-01"
+      ]
+    },
+    {
+      "username": "synth-pre-sale",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Pre Sale",
+      "email": "synth-pre-sale@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1010"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-PRE-SALE"
+        ],
+        "position_code": [
+          "POS-PRE-SALE-SPECIALIST"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-tablet",
+          "crm-mobile"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-07-01"
+      ]
+    },
+    {
+      "username": "synth-contact-1",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Contact One",
+      "email": "synth-contact-1@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1011"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-CONTACT-CENTER"
+        ],
+        "position_code": [
+          "POS-CONTACT-OPERATOR"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "CONTACT_SHIFTS"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-hq-000-08-01"
+      ]
+    },
+    {
+      "username": "synth-contact-2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Contact Two",
+      "email": "synth-contact-2@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1012"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-CONTACT-CENTER"
+        ],
+        "position_code": [
+          "POS-CONTACT-OPERATOR"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "CONTACT_SHIFTS"
+        ],
+        "application_types": [
+          "crm-web"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-hq-000-08-01"
+      ]
+    },
+    {
+      "username": "synth-security",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Security",
+      "email": "synth-security@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1013"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-SECURITY"
+        ],
+        "position_code": [
+          "POS-SECURITY-OFFICER"
+        ],
+        "work_schedule_code": [
+          "DUTY_24_7"
+        ],
+        "application_types": [
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "security_officer",
+        "crm.audit.read",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/platform"
+      ]
+    },
+    {
+      "username": "synth-auditor",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Auditor",
+      "email": "synth-auditor@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1014"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-INTERNAL-CONTROL"
+        ],
+        "position_code": [
+          "POS-AUDITOR"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "auditor",
+        "crm.audit.read",
+        "crm.report.read",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/data"
+      ]
+    },
+    {
+      "username": "synth-analyst",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Analyst",
+      "email": "synth-analyst@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1015"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-ANALYTICS"
+        ],
+        "position_code": [
+          "POS-ANALYST"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "analyst",
+        "crm.report.read",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/data"
+      ]
+    },
+    {
+      "username": "synth-assistant",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Assistant",
+      "email": "synth-assistant@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1016"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-ADBMWSTRATION"
+        ],
+        "position_code": [
+          "POS-ASSISTANT"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "assistant",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/platform",
+        "/operational-groups/og-dc-001-01-01"
+      ]
+    },
+    {
+      "username": "synth-document-manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Document Manager",
+      "email": "synth-document-manager@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1017"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-DOCUMENTS"
+        ],
+        "position_code": [
+          "POS-DOCUMENT-MANAGER"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "document_manager",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/platform"
+      ]
+    },
+    {
+      "username": "synth-dc-manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "DC Manager",
+      "email": "synth-dc-manager@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1018"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-DC-MANAGEMENT"
+        ],
+        "position_code": [
+          "POS-DC-MANAGER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "BMW",
+          "MULTI"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-backoffice"
+        ]
+      },
+      "realmRoles": [
+        "manager",
+        "crm.report.read",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-01-01",
+        "/operational-groups/og-dc-001-02-01",
+        "/operational-groups/og-dc-001-03-01"
+      ]
+    },
+    {
+      "username": "synth-regional-manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Regional Manager",
+      "email": "synth-regional-manager@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1019"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-REGIONAL-MANAGEMENT"
+        ],
+        "position_code": [
+          "POS-REGIONAL-MANAGER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-backoffice"
+        ]
+      },
+      "realmRoles": [
+        "manager",
+        "analyst",
+        "crm.report.read",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/data"
+      ]
+    },
+    {
+      "username": "synth-multi-dc-specialist",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Multi DC Specialist",
+      "email": "synth-multi-dc@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1020"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-NEW-SALES"
+        ],
+        "position_code": [
+          "POS-SALESMAN"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_CUSTOM"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-tablet"
+        ]
+      },
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-01-01",
+        "/operational-groups/og-dc-002-01-01"
+      ]
+    },
+    {
+      "username": "synth-parts-procurement",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Parts Procurement",
+      "email": "synth-parts-procurement@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1021"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-PARTS-PROCUREMENT"
+        ],
+        "position_code": [
+          "POS-PARTS-BUYER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-tablet"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-09-01"
+      ]
+    },
+    {
+      "username": "synth-dc-documents",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "DC Documents",
+      "email": "synth-dc-documents@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1022"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-DOCUMENTS"
+        ],
+        "position_code": [
+          "POS-DOCUMENT-MANAGER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-web",
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "document_manager",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-002-10-01"
+      ]
+    },
+    {
+      "username": "synth-security-guard",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Security Guard",
+      "email": "synth-security-guard@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1023"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-SECURITY"
+        ],
+        "position_code": [
+          "POS-SECURITY-GUARD"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_1_3_24H"
+        ],
+        "application_types": [
+          "crm-mobile",
+          "crm-kiosk"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-11-01"
+      ]
+    },
+    {
+      "username": "synth-security-guard-2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Security Guard Two",
+      "email": "synth-security-guard-2@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1024"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-SECURITY"
+        ],
+        "position_code": [
+          "POS-SECURITY-GUARD"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_1_3_24H"
+        ],
+        "application_types": [
+          "crm-mobile"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-001-11-01"
+      ]
+    },
+    {
+      "username": "synth-branch-manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Branch Manager",
+      "email": "synth-branch-manager@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1025"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-BRANCH-MANAGEMENT"
+        ],
+        "position_code": [
+          "POS-BRANCH-MANAGER"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "manager",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-br-001-12-01"
+      ]
+    },
+    {
+      "username": "synth-service-advisor",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Service Advisor",
+      "email": "synth-service-advisor@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1026"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-SERVICE"
+        ],
+        "position_code": [
+          "POS-SERVICE-ADVISOR"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_TWO_TWO"
+        ],
+        "application_types": [
+          "crm-tablet",
+          "crm-mobile"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-003-06-01"
+      ]
+    },
+    {
+      "username": "synth-contact-night",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Contact Night",
+      "email": "synth-contact-night@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1027"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-CONTACT-CENTER"
+        ],
+        "position_code": [
+          "POS-CONTACT-OPERATOR"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "CONTACT_NIGHT"
+        ],
+        "application_types": [
+          "crm-web"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-hq-000-08-01"
+      ]
+    },
+    {
+      "username": "synth-hr-it",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "HR IT",
+      "email": "synth-hr-it@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1028"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-HR-IT"
+        ],
+        "position_code": [
+          "POS-HR-IT-SPECIALIST"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "employee",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-hq-000-13-01"
+      ]
+    },
+    {
+      "username": "synth-branch-analyst",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Branch Analyst",
+      "email": "synth-branch-analyst@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1029"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-BRANCH-ANALYTICS"
+        ],
+        "position_code": [
+          "POS-ANALYST"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "FIVE_TWO"
+        ],
+        "application_types": [
+          "crm-backoffice"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "analyst",
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/teams/data"
+      ]
+    },
+    {
+      "username": "synth-shift-mechanic",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Synthetic",
+      "lastName": "Shift Mechanic",
+      "email": "synth-shift-mechanic@example.test",
+      "attributes": {
+        "personnel_number": [
+          "SYN-1030"
+        ],
+        "organization_code": [
+          "ORG-ROLF"
+        ],
+        "department_code": [
+          "DEPT-SERVICE"
+        ],
+        "position_code": [
+          "POS-MECHANIC"
+        ],
+        "brand_codes": [
+          "BMW",
+          "TOYOTA",
+          "KIA",
+          "LADA",
+          "MOSKVICH"
+        ],
+        "work_schedule_code": [
+          "SHIFT_2_2"
+        ],
+        "application_types": [
+          "crm-tablet"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-pass",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-rolf-local"
+      ],
+      "groups": [
+        "/operational-groups/og-dc-003-06-01"
+      ]
+    }
+  ]
+}

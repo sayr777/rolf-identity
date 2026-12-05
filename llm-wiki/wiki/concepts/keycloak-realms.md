@@ -21,7 +21,7 @@ groups, roles, clients, authentication methods, sessions, keys, and policies.
 The issuer includes the realm name:
 
 ```text
-http://localhost:8080/auth/realms/auth-sandbox
+https://192.168.1.24/auth/realms/auth-sandbox
 ```
 
 A token from one realm must not automatically be trusted in another.

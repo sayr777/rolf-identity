@@ -1,5 +1,5 @@
 {
-  "name": "figma-make-app",
+  "name": "rolf-identity",
   "private": true,
   "version": "1.0.0",
   "packageManager": "pnpm@10.33.2",
@@ -15,6 +15,7 @@
     "format": "oxfmt"
   },
   "dependencies": {
+    "centrifuge": "^5.8.0",
     "express": "^5.3.0",
     "jose": "^6.2.19",
     "keycloak-js": "^26.2.5",

@@ -152,9 +152,9 @@ Keycloak не должен хранить заявки на доступ или 
 
 В локальной версии:
 
-- основной frontend работает на `localhost:3000`;
+- основной frontend работает на `https://192.168.1.24/`;
 - Access Portal запускается отдельно на `localhost:3100`;
-- Keycloak доступен на `localhost:8080/auth`;
+- Keycloak доступен на `https://192.168.1.24/auth`;
 - backend доступен через `/api` основного frontend;
 - demo-данные access portal находятся в состоянии браузера.
 

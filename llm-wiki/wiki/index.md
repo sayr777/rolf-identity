@@ -8,6 +8,14 @@ tags: [index, navigation]
 
 Catalog of all pages in the wiki. Updated on every ingest.
 
+## ROLF Identity
+
+- [[access-ui]] — адреса портала, интерфейсы, realm и демонстрационные учётные записи.
+- [[kafka-topics]] — как посмотреть топики и получить личные уведомления.
+- [[container-capacity]] — CPU и память каждого контейнера для 100, 1 000 и 10 000 подключений.
+- [[entity-rolf-keycloak-realm]] — seed и целевая структура синтетической песочницы.
+- [[rolf-access-control-model]] — проектная модель, включая SAP HR и CRM.
+
 ## Overview
 
 - [[overview]] — High-level introduction to LLM Wiki pattern

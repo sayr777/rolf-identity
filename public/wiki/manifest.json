@@ -1,5 +1,10 @@
 [
   {"slug":"index","title":"Home","path":"index.md","section":"Core"},
+  {"slug":"access-ui","title":"Интерфейсы и вход","path":"access-ui.md","section":"Стенд"},
+  {"slug":"kafka-topics","title":"Kafka и уведомления","path":"kafka-topics.md","section":"Стенд"},
+  {"slug":"container-capacity","title":"Ресурсы контейнеров","path":"analyses/container-capacity.md","section":"Стенд"},
+  {"slug":"entity-rolf-keycloak-realm","title":"Синтетический realm песочницы","path":"entities/entity-rolf-keycloak-realm.md","section":"Стенд"},
+  {"slug":"rolf-access-control-model","title":"Проектная модель доступа","path":"analyses/rolf-access-control-model.md","section":"Стенд"},
   {"slug":"overview","title":"LLM Wiki Overview","path":"overview.md","section":"Core"},
   {"slug":"conventions","title":"Conventions","path":"conventions.md","section":"Core"},
   {"slug":"concept-rbac","title":"RBAC","path":"concepts/concept-rbac.md","section":"Access Models"},

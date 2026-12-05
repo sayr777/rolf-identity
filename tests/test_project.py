@@ -22,7 +22,7 @@ class IdentityDemoTests(unittest.TestCase):
             all(
                 user.get("email", "").endswith("@example.test")
                 and user.get("emailVerified") is True
-                for user in realm["users"]
+                for user in realm["users"] if not user.get("serviceAccountClientId")
             )
         )
         client = next(item for item in realm["clients"] if item["clientId"] == "web-client")
@@ -31,7 +31,9 @@ class IdentityDemoTests(unittest.TestCase):
         self.assertFalse(client["directAccessGrantsEnabled"])
         self.assertFalse(client["implicitFlowEnabled"])
         self.assertEqual(client["attributes"]["pkce.code.challenge.method"], "S256")
-        self.assertEqual(len(realm["users"]), 5)
+        self.assertEqual(len([u for u in realm["users"] if not u.get("serviceAccountClientId")]), 5)
+        collector = next(u for u in realm["users"] if u.get("serviceAccountClientId") == "event-collector")
+        self.assertEqual(collector["clientRoles"], {"realm-management": ["view-events"]})
         mapper = next(
             item for item in client["protocolMappers"] if item["name"] == "groups"
         )
@@ -48,9 +50,29 @@ class IdentityDemoTests(unittest.TestCase):
         self.assertIn('href="/wiki/"', app)
         self.assertIn('Auth.api<ApiProfile>("/api/me")', app)
         self.assertIn('pkceMethod: "S256"', auth)
-        self.assertIn('onLoad: "login-required"', auth)
+        self.assertIn('onLoad: "check-sso"', auth)
+        self.assertIn('url: configuredUrl || `${window.location.origin}/auth`', auth)
+        self.assertIn("Подключить FreeOTP+ впервые", app)
+        self.assertIn("Открываем проверку TOTP Keycloak", app)
+        self.assertNotIn("Получить код в push", app)
         self.assertNotIn('type="password"', app)
         self.assertIn("keycloak-js", package["dependencies"])
+
+    def test_https_proxy_keeps_oidc_on_https(self):
+        proxy = (ROOT / "nginx/https.conf").read_text(encoding="utf-8")
+        compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+        self.assertIn("listen 443 ssl", proxy)
+        self.assertIn("proxy_set_header X-Forwarded-Proto https", proxy)
+        self.assertIn("proxy_set_header X-Forwarded-Port $public_port", proxy)
+        self.assertIn("KC_PROXY_HEADERS: xforwarded", compose)
+        self.assertIn("KC_HOSTNAME: ${IDENTITY_ORIGIN:-https://192.168.1.24}", compose)
+        self.assertNotIn("KC_PROXY_HEADERS: none", compose)
+
+    def test_account_console_is_not_misconfigured_with_missing_theme(self):
+        realm = json.loads(
+            (ROOT / "keycloak/realm/auth-sandbox-realm.json").read_text(encoding="utf-8")
+        )
+        self.assertNotIn("accountTheme", realm)
 
     def test_backend_validates_jwt(self):
         server = (ROOT / "backend/server.mjs").read_text(encoding="utf-8")

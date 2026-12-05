@@ -2,10 +2,10 @@ import Keycloak, { type KeycloakProfile, type KeycloakTokenParsed } from "keyclo
 
 const configuredUrl = import.meta.env.VITE_KEYCLOAK_URL?.trim();
 const isLocalApp = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
-const enabled = Boolean(configuredUrl || isLocalApp);
+const enabled = Boolean(configuredUrl || isLocalApp || import.meta.env.VITE_KEYCLOAK_ENABLED === "true");
 
 const keycloak = new Keycloak({
-  url: configuredUrl || "http://localhost:8080/auth",
+  url: configuredUrl || `${window.location.origin}/auth`,
   realm: import.meta.env.VITE_KEYCLOAK_REALM || "auth-sandbox",
   clientId: import.meta.env.VITE_KEYCLOAK_CLIENT_ID || "web-client",
 });
@@ -20,7 +20,7 @@ const Auth = {
       initialization = keycloak.init({
         checkLoginIframe: false,
         pkceMethod: "S256",
-        onLoad: "login-required",
+        onLoad: "check-sso",
       });
       keycloak.onTokenExpired = () => {
         void keycloak.updateToken(30);
@@ -52,6 +52,10 @@ const Auth = {
     return keycloak.accountManagement();
   },
 
+  configureTotp() {
+    return keycloak.login({ action: "CONFIGURE_TOTP", redirectUri: `${window.location.origin}/` });
+  },
+
   async refresh() {
     if (!enabled) return;
 
@@ -79,6 +83,10 @@ const Auth = {
 
   get authenticated() {
     return Boolean(keycloak.authenticated);
+  },
+
+  get accessToken() {
+    return keycloak.token || "";
   },
 
   get enabled() {

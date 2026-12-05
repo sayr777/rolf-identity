@@ -1,0 +1,11 @@
+{
+  "title": "РОЛЬФ Идентити",
+  "description": "Демонстрация мультиплатформенной аутентификации на React, Keycloak и Node.js.",
+  "language": "ru",
+  "robots": {
+    "index": false
+  },
+  "icons": {
+    "icon": "/favicon.png"
+  }
+}

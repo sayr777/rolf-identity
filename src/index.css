@@ -1568,3 +1568,29 @@
     transform: scale(.9) rotate(-8deg);
   }
 }
+.notification-center {
+  position: fixed;
+  z-index: 20;
+  top: max(.5rem, env(safe-area-inset-top));
+  right: .75rem;
+  max-width: min(24rem, 94vw);
+  text-align: right;
+}
+.notification-center > button, .notification-center section, .notification-center [role=status] {
+  background: white;
+  color: #24292f;
+  border: 1px solid #ddd;
+  border-radius: .75rem;
+  padding: .5rem .85rem;
+  box-shadow: 0 3px 12px #0001;
+}
+.notification-center section, .notification-center [role=status] {
+  margin-top: .4rem;
+  max-height: 65vh;
+  overflow: auto;
+  text-align: left;
+}
+.notification-center small, .access-requests label { display: block; }
+.notification-center li, .access-requests li { padding-block: .4rem; border-top: 1px solid #eee; }
+.access-requests button, .notification-center section button { color: #951c20; padding: .4rem; }
+.access-requests input, .access-requests select { border: 1px solid #aaa; border-radius: .35rem; padding: .3rem; }

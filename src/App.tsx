@@ -1,6 +1,8 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 import Auth from "./auth";
+import Notifications from "./Notifications";
+import AccessRequests from "./AccessRequests";
 
 type MethodId = "password" | "qr" | "otp" | "face" | "fingerprint" | "nfc";
 
@@ -170,6 +172,8 @@ export default function App() {
   const [phoneError, setPhoneError] = useState("");
   const [authState, setAuthState] = useState<"loading" | "anonymous" | "authenticated" | "error">("loading");
   const [apiProfile, setApiProfile] = useState<ApiProfile | null>(null);
+  const tokenDialog = useRef<HTMLDialogElement>(null);
+  const [visibleToken, setVisibleToken] = useState("");
   const [statusText, setStatusText] = useState("");
   const [scannerCode, setScannerCode] = useState("");
   const [biometricConsent, setBiometricConsent] = useState(true);
@@ -303,13 +307,13 @@ export default function App() {
             <input
               name="username"
               required
-              defaultValue="user.demo"
+               defaultValue="demo-user"
               placeholder="name@company.com"
               autoComplete="username"
             />
           </label>
-          <label className="field-label">
-            <span>Пароль</span>
+          {!Auth.enabled && <label className="field-label">
+             <span>Пароль</span>
             <div className="password-field">
               <input
                 name="password"
@@ -328,7 +332,7 @@ export default function App() {
                 <Icon name="eye" size={18} />
               </button>
             </div>
-          </label>
+          </label>}
           <p className="credential-note">
             В демо-режиме пароль не сохраняется. В рабочем контуре ввод выполняется на защищённой странице Keycloak.
           </p>
@@ -388,94 +392,33 @@ export default function App() {
     }
 
     if (activeMethod === "otp") {
-      if (twoFactorStep === "phone") {
-        return (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              requestPushCode();
-            }}
-          >
-            <label className="field-label">
-              <span>Номер телефона</span>
-              <input
-                required
-                type="tel"
-                inputMode="tel"
-                value={phoneNumber}
-                onChange={(event) => {
-                  setPhoneNumber(event.target.value);
-                  if (phoneError) setPhoneError("");
-                }}
-                placeholder="+7 000 000-00-00"
-                autoComplete="tel"
-                aria-invalid={Boolean(phoneError)}
-                aria-describedby={phoneError ? "phone-error" : undefined}
-              />
-            </label>
-            {phoneError && (
-              <p id="phone-error" className="phone-error" role="alert">
-                {phoneError}
-              </p>
-            )}
-            <p className="mt-3 mb-6 text-xs leading-5 text-slate-500">
-              Этот номер сохранён в профиле. На него будет отправлено push-уведомление с кодом.
-            </p>
-            <button type="submit" className="primary-button" disabled={processing}>
-              {processing ? "Отправляем…" : "Получить код в push"}
-              {!processing && <Icon name="arrow" size={17} />}
-            </button>
-          </form>
-        );
-      }
-
       return (
-        <div>
+        <div className="text-center">
           <div className="method-visual">
             <div className="phone-icon"><Icon name="otp" size={28} /></div>
             <div>
-              <p className="text-sm font-semibold text-slate-800">Подтвердите вход</p>
-              <p className="mt-1 text-xs text-slate-500">Код отправлен в push на {phoneNumber}</p>
+              <p className="text-sm font-semibold text-slate-800">Одноразовый код TOTP</p>
+              <p className="mt-1 text-xs text-slate-500">Код проверит Keycloak после ввода пароля</p>
             </div>
           </div>
-          <div className="mt-5 text-center">
-            <p className="text-xs font-semibold text-slate-700">Введите шестизначный код</p>
-            <p className="mt-1 text-[11px] text-slate-500">Код указан в push-уведомлении РОЛЬФ Идентити</p>
-          </div>
-          <div className="my-6 flex justify-center gap-2">
-            {otp.map((digit, index) => (
-              <input
-                key={index}
-                aria-label={`Цифра ${index + 1}`}
-                inputMode="numeric"
-                maxLength={1}
-                value={digit}
-                onChange={(event) => {
-                  const next = [...otp];
-                  next[index] = event.target.value.replace(/\D/g, "");
-                  setOtp(next);
-                }}
-                className="otp-input"
-              />
-            ))}
-          </div>
+          <p className="mx-auto my-6 max-w-sm text-xs leading-5 text-slate-500">
+            Телефон уже подключён? Войдите с текущим кодом из FreeOTP+.
+            QR-код нужен только при подключении устройства.
+          </p>
           <button
-            className="primary-button"
-            disabled={otp.some((digit) => !digit) || processing}
-            onClick={() => authenticate("Проверяем одноразовый код…")}
+            className="primary-button mb-3"
+            disabled={processing || !Auth.enabled}
+             onClick={() => void authenticate("Открываем проверку TOTP Keycloak…")}
           >
-            Подтвердить код <Icon name="arrow" size={17} />
+            Войти с TOTP <Icon name="arrow" size={17} />
           </button>
           <button
             type="button"
-            className="mx-auto mt-4 block text-xs font-semibold text-red-700 hover:text-red-900"
-            onClick={() => {
-              setTwoFactorStep("phone");
-              setOtp(["", "", "", "", "", ""]);
-              setStatusText("");
-            }}
+            className="secondary-button mx-auto"
+            disabled={!Auth.enabled || processing}
+            onClick={() => void Auth.configureTotp()}
           >
-            Изменить номер телефона
+            Подключить FreeOTP+ впервые
           </button>
         </div>
       );
@@ -587,8 +530,10 @@ export default function App() {
   }
 
   if (authState === "authenticated") {
+    const notifications = apiProfile && <Notifications key={apiProfile.subject} subject={apiProfile.subject} inPortal={portalOpen} />;
     if (portalOpen) {
       return (
+        <>{notifications}
         <AccessPortal
           profile={apiProfile}
           onBack={() => {
@@ -605,21 +550,21 @@ export default function App() {
               setAuthState("anonymous");
             }
           }}
-        />
+        /></>
       );
     }
 
     return (
-      <main className="success-page">
+      <>{notifications}<main className="success-page">
         <div className="success-card">
           <div className="success-icon"><Icon name="check" size={28} /></div>
           <div className="status-pill"><span /> Сессия активна</div>
-          <h1>Добро пожаловать,<br />Рольф Рольфович</h1>
-          <p>Аутентификация успешно выполнена через <strong>{active.label}</strong>.</p>
+          <h1>Добро пожаловать,<br />{Auth.enabled ? (apiProfile?.name || Auth.profile.name || Auth.profile.preferred_username) : "Рольф Рольфович"}</h1>
+          <p>{Auth.enabled ? "Вы вошли через Keycloak." : `Демонстрационный вход: ${active.label}.`}</p>
           <div className="session-info">
             <div><span>Realm</span><strong>auth-sandbox</strong></div>
             <div><span>Протокол</span><strong>OpenID Connect</strong></div>
-            <div><span>Роль</span><strong>ПК НА на ДЦ Вешки</strong></div>
+            <div><span>Пользователь</span><strong>{Auth.enabled ? Auth.profile.preferred_username : "Демо"}</strong></div>
           </div>
           {statusText && <p className="api-warning">{statusText}</p>}
           <a
@@ -631,8 +576,19 @@ export default function App() {
               setPortalOpen(true);
             }}
           >
-            Перейти в портал <Icon name="arrow" size={18} />
+            Управление доступами <Icon name="arrow" size={18} />
           </a>
+          {apiProfile && <>
+            <button className="secondary-button mb-3" onClick={() => {
+              setVisibleToken(Auth.accessToken); tokenDialog.current?.showModal();
+            }}>Показать JWT</button>
+            <dialog ref={tokenDialog} aria-labelledby="token-title" onClose={() => setVisibleToken("")}
+              className="m-auto max-w-[90vw] rounded-xl p-5 backdrop:bg-black/40">
+              <h2 id="token-title">JWT текущей сессии · Access Token</h2>
+              <pre className="max-h-64 max-w-xl overflow-auto whitespace-pre-wrap break-all">{visibleToken}</pre>
+              <form method="dialog"><button className="secondary-button">Закрыть</button></form>
+            </dialog>
+          </>}
           <button
             className="secondary-button mb-3"
             onClick={() => {
@@ -659,7 +615,7 @@ export default function App() {
             <Icon name="logout" size={18} /> Завершить сессию
           </button>
         </div>
-      </main>
+      </main></>
     );
   }
 
@@ -929,6 +885,7 @@ function AccessPortal({
         </header>
 
         <div className="portal-body">
+          {profile?.username && <AccessRequests login={profile.username} approver={profile.roles.includes("access.approver")} />}
           <section className="portal-welcome">
             <div>
               <span className="portal-eyebrow">ЦЕНТР ДОСТУПА</span>

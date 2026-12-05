@@ -6,6 +6,9 @@ tags: [log, operations]
 
 # Wiki Log — Chronological Record
 
+## [2026-12-05] update — FreeOTP+ on the local portal
+- Documented first-time QR or manual setup, returning-user sign-in and the Account Console audience check in [[keycloak-authentication-flows]].
+
 ## [2026-12-04] audit — Wiki correctness review
 - Verified frontmatter, manifest coverage, wikilinks and Mermaid diagrams
 - Documented the access portal architecture and DFD
@@ -61,3 +64,8 @@ tags: [log, operations]
 - Translated the complete Keycloak entity catalog into English
 - Translated wiki navigation, search, loading, and error messages
 - Verified that no Cyrillic text remains in the wiki content or reader UI
+
+## [2026-12-05] Consolidation — ROLF Identity
+- The portal, Figma demo and sandbox share the same articles and browser catalog.
+- Added [[access-ui]], [[kafka-topics]] and [[container-capacity]]; distinguished deployed services from CRM design and prototype screens.
+- Preserved sandbox source notes separately from the published handbook.

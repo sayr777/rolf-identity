@@ -1,0 +1,15 @@
+.git
+.github
+.figma/design-context
+node_modules
+dist
+build
+.cache
+.env
+.env.*
+tests/__pycache__
+*.pyc
+*.log
+persons.json
+
+.local-certs

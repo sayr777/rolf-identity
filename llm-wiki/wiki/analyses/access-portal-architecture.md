@@ -161,10 +161,10 @@ sequenceDiagram
 
 | Компонент | URL | Назначение |
 |---|---|---|
-| Основное приложение | `http://localhost:3000` | OIDC demo и JWT viewer |
+| Основное приложение | `https://192.168.1.24` | OIDC-вход и портал |
 | Access Portal | `http://localhost:3100` | Управление заявками |
-| Keycloak | `http://localhost:8080/auth` | Аутентификация и realm |
-| Backend health | `http://localhost:3000/api/health` | Проверка API через nginx |
+| Keycloak | `https://192.168.1.24/auth` | Аутентификация и realm |
+| Backend health | `https://192.168.1.24/api/health` | Проверка API через nginx |
 
 Два compose-проекта нельзя запускать одновременно на одинаковых host-портах.
 Если `3000` или `8080` уже заняты, используйте работающий экземпляр или

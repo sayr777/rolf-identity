@@ -2,21 +2,25 @@
 
 import base64
 import hashlib
+import hmac
 import json
+import os
 import secrets
 import sys
 import time
 import urllib.parse
 import urllib.request
 from urllib.error import HTTPError
-from http.cookiejar import CookieJar, DefaultCookiePolicy
+from http.cookiejar import CookieJar
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 
 
-KEYCLOAK = "http://localhost:8080/auth"
+ORIGIN = os.getenv("IDENTITY_ORIGIN", "https://192.168.1.24").rstrip("/")
+KEYCLOAK = f"{ORIGIN}/auth"
 REALM = "auth-sandbox"
 CLIENT_ID = "web-client"
-REDIRECT_URI = "http://localhost:3000/"
+REDIRECT_URI = f"{ORIGIN}/"
 
 
 class LoginFormParser(HTMLParser):
@@ -47,6 +51,29 @@ def decode_jwt_payload(token):
     payload = token.split(".")[1]
     payload += "=" * (-len(payload) % 4)
     return json.loads(base64.urlsafe_b64decode(payload))
+
+
+def finish_login(opener, request, username):
+    with opener.open(request, timeout=20) as response:
+        form = LoginFormParser()
+        form.feed(response.read().decode("utf-8"))
+        if "otp" not in form.fields:
+            return response.geturl()
+        timestamp = parsedate_to_datetime(response.headers["Date"]).timestamp()
+    secret = os.environ.get("TEST_DEMO_USER_TOTP_SECRET")
+    if username != "demo-user" or not secret:
+        raise RuntimeError(f"{username}: OTP required; supply the test account's TOTP secret")
+    key = base64.b32decode(secret + "=" * (-len(secret) % 8), casefold=True)
+    # Use a fresh time slot, including when both smoke suites run back to back.
+    delay = 31 - timestamp % 30
+    time.sleep(delay)
+    counter = int((timestamp + delay) // 30)
+    digest = hmac.digest(key, counter.to_bytes(8, "big"), "sha1")
+    offset = digest[-1] & 15
+    value = int.from_bytes(digest[offset:offset + 4], "big") & 0x7fffffff
+    form.fields["otp"] = f"{value % 1000000:06d}"
+    with opener.open(form.action, urllib.parse.urlencode(form.fields).encode(), timeout=20) as response:
+        return response.geturl()
 
 
 def expect_http_error(opener, request, status):
@@ -81,11 +108,8 @@ def main():
         }
     )
 
-    # Browsers treat localhost as a potentially trustworthy origin and accept
-    # Keycloak's Secure session cookies there. Match that browser behavior.
-    cookie_policy = DefaultCookiePolicy(secure_protocols=("https", "http"))
     opener = urllib.request.build_opener(
-        urllib.request.HTTPCookieProcessor(CookieJar(policy=cookie_policy))
+        urllib.request.HTTPCookieProcessor(CookieJar())
     )
 
     direct_grant_request = urllib.request.Request(
@@ -161,13 +185,11 @@ def main():
         data=urllib.parse.urlencode(parser.fields).encode("utf-8"),
         method="POST",
     )
-    with opener.open(login_request, timeout=15) as response:
-        callback_url = response.geturl()
-        response.read()
+    callback_url = finish_login(opener, login_request, "demo-user")
 
     callback = urllib.parse.parse_qs(urllib.parse.urlparse(callback_url).query)
     if callback.get("state") != [state] or "code" not in callback:
-        raise RuntimeError(f"Invalid authorization callback: {callback_url}")
+        raise RuntimeError("Invalid authorization callback")
 
     token_request = urllib.request.Request(
         f"{realm_url}/protocol/openid-connect/token",
@@ -221,7 +243,7 @@ def main():
         raise RuntimeError("UserInfo has no demo group")
 
     backend_request = urllib.request.Request(
-        "http://localhost:3000/api/me",
+        f"{ORIGIN}/api/me",
         headers={"Authorization": f"Bearer {tokens['access_token']}"},
     )
     with opener.open(backend_request, timeout=15) as response:

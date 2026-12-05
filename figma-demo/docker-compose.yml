@@ -1,0 +1,70 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1.0
+    restart: unless-stopped
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:-}
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+    command: start-dev --import-realm
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak/realm:/opt/keycloak/data/import:ro
+      - ./keycloak/themes:/opt/keycloak/themes:ro
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9000'"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks:
+      - identity-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    environment:
+      API_PORT: "3001"
+      KEYCLOAK_ISSUER: http://localhost:8080/auth/realms/auth-sandbox
+      KEYCLOAK_ISSUERS: http://localhost:8080/auth/realms/auth-sandbox,http://192.168.1.24:8080/auth/realms/auth-sandbox,https://192.168.1.24/auth/realms/auth-sandbox
+      KEYCLOAK_JWKS_URL: http://keycloak:8080/auth/realms/auth-sandbox/protocol/openid-connect/certs
+      KEYCLOAK_CLIENT_ID: web-client
+    ports:
+      - "3001:3001"
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    networks:
+      - identity-net
+
+  web-client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        wiki: ../llm-wiki/wiki
+        assets: ../public
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+      - "443:443"
+    volumes:
+      - ./.local-certs/server.crt:/etc/nginx/tls/server.crt:ro
+      - ./.local-certs/server.key:/etc/nginx/tls/server.key:ro
+      - ./.local-certs/ca.crt:/usr/share/nginx/html/local-ca.crt:ro
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - identity-net
+
+networks:
+  identity-net:
+    driver: bridge

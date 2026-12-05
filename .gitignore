@@ -25,3 +25,16 @@ __pycache__/
 /.opencode-skills/
 access-portal/test-results/
 access-portal/playwright-report/
+tls/*.key
+tls/openssl.cnf
+tls/*.crt
+otp-uri.txt
+
+.pytest_cache/
+*.key
+*.db
+*.sqlite*
+photos/
+# Local source notes from the sandbox, not part of the published handbook.
+llm-wiki/notes/Без названия*.md
+llm-wiki/raw/Без названия.md

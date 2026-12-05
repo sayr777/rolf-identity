@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROLF — Портал управления доступами</title>
+<style>
+body{font-family:system-ui;max-width:1100px;margin:0 auto;padding:24px;background:#f5f7fb;color:#172033}
+header,.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px #17203312}
+button,select,input,textarea{padding:9px;border:1px solid #ccd3e0;border-radius:8px}button{cursor:pointer;background:#4056d6;color:white;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.muted{color:#667085}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #edf0f5}.danger{background:#b42318}
+</style></head>
+<body>
+<header><h1>🛡️ Портал управления доступами</h1><p id="identity" class="muted">Проверка сессии…</p>
+<a href="/auth/login">Войти через Keycloak</a> · <a href="/auth/logout">Выйти</a></header>
+<main id="app"></main>
+<script>
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(url,opt){let r=await fetch(url,{headers:{'Content-Type':'application/json'},...opt});if(!r.ok)throw Error(await r.text());return r.json()}
+async function load(){try{let [m,g,r]=await Promise.all([api('/api/me'),api('/api/groups'),api('/api/requests')]);identity.textContent=`${m.user.full_name} · ${m.user.login} · ${m.user.phone||'телефон не указан'}`;let html=`<section class=card><h2>Мой текущий доступ</h2><div class=grid><div><b>Организация</b><br>${esc(m.user.organization)}</div><div><b>ДЦ</b><br>${esc(m.user.dealer_center)}</div><div><b>Операционная группа</b><br>${esc(m.user.group_code)}</div><div><b>Бренды</b><br>${esc(m.user.brands.join(', '))}</div><div><b>Роли</b><br>${esc(m.user.roles.join(', '))}</div><div><b>Email</b><br>${esc(m.user.email)}</div></div></section><section class=card><h2>Запросить доступ</h2><form id=req><select name=requested_group>${g.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} — ${esc(x.name)} (${esc(x.dealer_center)})</option>`)}</select><select name=request_type><option value=temporary>Временно</option><option value=permanent>Постоянно</option></select><input name=valid_from type=datetime-local placeholder="Начало"><input name=valid_to type=datetime-local placeholder="Окончание"><textarea name=reason required placeholder="Обоснование"></textarea><button>Отправить на согласование</button></form></section><section class=card><h2>Мои заявки</h2><table><tr><th>ID</th><th>Группа</th><th>Тип</th><th>Статус</th><th>Дата</th></tr>${r.map(x=>`<tr><td>${x.id}</td><td>${esc(x.requested_group)}</td><td>${esc(x.request_type)}</td><td>${esc(x.status)}</td><td>${esc(x.created_at)}</td></tr>`).join('')}</table></section>`;app.innerHTML=html;req.onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(req));await api('/api/requests',{method:'POST',body:JSON.stringify(o)});load()};}catch(e){identity.textContent='Для просмотра войдите через Keycloak или используйте demo_user для локальной проверки.';app.innerHTML='<section class=card><p>'+esc(e.message)+'</p><p>Локальная проверка: <a href="?demo_user=demo-user">пользователь</a> · <a href="?demo_user=demo-manager">согласующий</a></p></section>'}}
+load()
+</script></body></html>

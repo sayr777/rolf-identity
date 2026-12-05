@@ -50,6 +50,19 @@ OTP, WebAuthn, and recovery codes are configured in Keycloak. Browser
 applications must not validate passwords or TOTP themselves. WebAuthn does not
 tell the application whether a face, fingerprint, or PIN was used.
 
+## FreeOTP+ in the local portal
+
+| Situation | What to do |
+|---|---|
+| First registration | From the [portal](https://192.168.1.24/) select mobile 2FA, then first-time setup. After sign-in, Keycloak runs `CONFIGURE_TOTP`. |
+| QR shown on a computer | Scan it with FreeOTP+ on the phone. Enter the first six-digit code in the browser and submit the device form to finish enrollment. |
+| Browser and authenticator on the same phone | Select manual entry. Add the displayed key in FreeOTP+ using TOTP, SHA-1, six digits and a 30-second period. Return to the browser to confirm the code. |
+| Already registered | Select TOTP sign-in. Enter the password in Keycloak, then the current code in **One-time code**. Successful login returns to the portal welcome screen. No QR is needed. |
+
+The QR and the manual key encode the same secret. Do not include them in logs, wiki pages or test screenshots. If fresh codes are rejected, check the selected account and the phone's automatic clock.
+
+Direct Account Console login leads to the profile rather than the portal welcome screen. If the profile API returns `401` after token issuance, check the `account` audience and the user's `manage-account` and `view-profile` roles on the `account` client.
+
 ## Recommended Practice
 
 - Copy a built-in flow before modifying it.

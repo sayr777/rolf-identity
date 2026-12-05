@@ -3,6 +3,8 @@
   "enabled": true,
   "displayName": "Auth Sandbox",
   "loginTheme": "rolf",
+  "eventsEnabled": true,
+  "eventsExpiration": 604800,
   "registrationAllowed": false,
   "resetPasswordAllowed": true,
   "rememberMe": true,
@@ -24,6 +26,7 @@
   "otpPolicyPeriod": 30,
   "roles": {
     "realm": [
+      {"name": "access.approver", "description": "Review assigned access requests"},
       {
         "name": "sandbox-admin",
         "description": "Sandbox administrator"
@@ -71,6 +74,7 @@
     }
   ],
   "clients": [
+    {"clientId":"event-collector","secret":"${COLLECTOR_SECRET}","enabled":true,"publicClient":false,"serviceAccountsEnabled":true,"standardFlowEnabled":false,"directAccessGrantsEnabled":false},
     {
       "clientId": "web-client",
       "name": "Auth Sandbox Web Client",
@@ -84,14 +88,17 @@
       "rootUrl": "http://localhost:3000",
       "baseUrl": "http://localhost:3000/",
       "redirectUris": [
-        "http://localhost:3000/*"
+        "http://localhost:3000/*",
+        "${IDENTITY_ORIGIN}/",
+        "${IDENTITY_ORIGIN}/portal"
       ],
       "webOrigins": [
-        "http://localhost:3000"
+        "http://localhost:3000",
+        "${IDENTITY_ORIGIN}"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:3000/*"
+        "post.logout.redirect.uris": "http://localhost:3000/*##https://192.168.1.24/"
       },
       "protocolMappers": [
         {
@@ -111,6 +118,7 @@
         }
       ],
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "acr",
         "roles",
@@ -120,6 +128,7 @@
     }
   ],
   "users": [
+    {"username":"service-account-event-collector","enabled":true,"serviceAccountClientId":"event-collector","clientRoles":{"realm-management":["view-events"]}},
     {
       "username": "demo-user",
       "enabled": true,
@@ -137,6 +146,7 @@
       "realmRoles": [
         "viewer"
       ],
+      "clientRoles": { "account": ["manage-account", "view-profile"] },
       "groups": [
         "/external/demo"
       ]
@@ -158,6 +168,7 @@
       "realmRoles": [
         "sandbox-admin"
       ],
+      "clientRoles": { "account": ["manage-account", "view-profile"] },
       "groups": [
         "/teams/platform"
       ]
@@ -177,8 +188,10 @@
         }
       ],
       "realmRoles": [
-        "manager"
+        "manager",
+        "access.approver"
       ],
+      "clientRoles": { "account": ["manage-account", "view-profile"] },
       "groups": [
         "/teams/platform"
       ]
@@ -200,6 +213,7 @@
       "realmRoles": [
         "analyst"
       ],
+      "clientRoles": { "account": ["manage-account", "view-profile"] },
       "groups": [
         "/teams/data"
       ]
@@ -221,6 +235,7 @@
       "realmRoles": [
         "operator"
       ],
+      "clientRoles": { "account": ["manage-account", "view-profile"] },
       "groups": [
         "/teams/operations"
       ]

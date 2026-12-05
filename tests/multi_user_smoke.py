@@ -7,14 +7,14 @@ import json
 import secrets
 import urllib.parse
 import urllib.request
-from http.cookiejar import CookieJar, DefaultCookiePolicy
+from http.cookiejar import CookieJar
 from html.parser import HTMLParser
 
 
-KEYCLOAK = "http://localhost:8080/auth"
+from oidc_smoke import CLIENT_ID, KEYCLOAK, REDIRECT_URI, finish_login
+
+
 REALM_URL = f"{KEYCLOAK}/realms/auth-sandbox"
-CLIENT_ID = "web-client"
-REDIRECT_URI = "http://localhost:3000/"
 USERS = {
     "demo-admin": ("sandbox-admin", "/teams/platform"),
     "demo-manager": ("manager", "/teams/platform"),
@@ -74,9 +74,8 @@ def simulate_user(username, expected_role, expected_group):
         }
     )
 
-    policy = DefaultCookiePolicy(secure_protocols=("https", "http"))
     opener = urllib.request.build_opener(
-        urllib.request.HTTPCookieProcessor(CookieJar(policy=policy))
+        urllib.request.HTTPCookieProcessor(CookieJar())
     )
 
     with opener.open(
@@ -95,9 +94,7 @@ def simulate_user(username, expected_role, expected_group):
         data=urllib.parse.urlencode(parser.fields).encode("utf-8"),
         method="POST",
     )
-    with opener.open(request, timeout=20) as response:
-        callback_url = response.geturl()
-        response.read()
+    callback_url = finish_login(opener, request, username)
 
     callback = urllib.parse.parse_qs(urllib.parse.urlparse(callback_url).query)
     if callback.get("state") != [state] or "code" not in callback:

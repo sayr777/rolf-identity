@@ -1,0 +1,10 @@
+.env
+keycloak/data/
+
+# Export with personal employee data. Keep it outside version control.
+persons.json
+photos/
+
+__pycache__/
+*.pyc
+.pytest_cache/

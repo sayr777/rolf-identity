@@ -379,7 +379,7 @@ form input:focus {
   margin: 0;
 }
 
-#kc-login {
+#kc-login, #saveTOTPBtn {
   display: flex;
   width: 100%;
   height: 48px;
@@ -396,6 +396,37 @@ form input:focus {
   font-weight: 700;
   cursor: pointer;
 }
+
+.otp-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: radial-gradient(ellipse at top, #fae7e9, #f5f6f8 65%);
+}
+
+.otp-card { width: min(100%, 440px); }
+.otp-header {
+  padding: 28px;
+  color: white;
+  background: linear-gradient(120deg, #211719, #602029);
+}
+.otp-brand { color: #ffb8bf; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+.otp-header h1 { margin: 18px 0 4px; font-size: 32px; }
+.otp-header p { margin: 0; color: #f0ccd1; }
+.otp-account { border-bottom: 1px solid #ececf0; padding-bottom: 18px; margin-bottom: 20px; }
+.otp-account span, #otp-hint { color: #596071; font-size: 13px; }
+.otp-account strong { display: block; margin-top: 5px; overflow-wrap: anywhere; }
+.otp-card form input#otp { font: 600 22px monospace; letter-spacing: .2em; }
+#otp-hint { margin: -6px 0 22px; }
+.otp-setup h2 { margin: 0 0 8px; font-size: 18px; }
+.otp-setup a + h2 { margin-top: 28px; }
+.otp-setup p { color: #596071; line-height: 1.5; }
+.otp-setup a { color: #a91622; text-underline-offset: 3px; }
+#kc-totp-secret-qr-code { display: block; width: min(100%, 240px); height: auto; margin: 16px auto; image-rendering: pixelated; }
+#kc-totp-secret-key { display: block; padding: 14px; background: #f5f6f8; overflow-wrap: anywhere; }
+.otp-setup #kc-form-options { margin: 18px 0; font-size: 14px; }
+#cancelTOTPBtn { display: block; margin: 14px auto 0; padding: 8px; border: 0; background: transparent; color: #596071; cursor: pointer; }
 
 .alert {
   margin-bottom: 16px;

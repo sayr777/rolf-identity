@@ -11,3 +11,10 @@ tests/__pycache__
 *.pyc
 *.log
 persons.json
+tls
+access-portal/node_modules
+
+access-portal/test-results
+sandbox
+figma-demo
+**/*.key
